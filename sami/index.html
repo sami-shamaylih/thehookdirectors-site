@@ -12,7 +12,7 @@
 <style>
 /* VOICE a personal page that pitches: clean, confident, a little playful where it shows skill
    IDEA a director's notebook: white paper, black ink, one lime highlighter; the films get a dark screening room
-   PICTURE a phone playing his real ads in the hero; a 3D ring of skills orbiting his monogram
+   PICTURE his portrait in a circle, a rotating ring of his roles, his own ads orbiting like planets
    COLOUR white ground, ink #0c0c0d, lime #c6f432 used as highlighter, black band for films
    TYPE Inter Tight light/bold display + Inter text; JetBrains Mono for small labels
    LAYOUT laptop: name left, phone right; phone: name, phone, buttons */
@@ -51,124 +51,67 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 </style>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><i></i>Sami Shamaylih</a>
-<ul><li><a href="#skills">Skills</a></li><li><a href="#strategy">Strategy</a></li><li><a href="#films">Films</a></li><li><a href="#ads">Ads</a></li><li><a href="#story">Story</a></li></ul>
+<ul><li><a href="#films">Films</a></li><li><a href="#ads">Ads</a></li><li><a href="#how">How I work</a></li><li><a href="#story">Story</a></li></ul>
 <a class="btn" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV ↓</a>
 </div></nav>
 
 <style>
-.hero{padding-block:clamp(28px,4vw,64px) clamp(48px,6vw,88px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(60px,8.2vw,124px);font-weight:200;line-height:.92;letter-spacing:-.05em}
+.hero{padding-block:clamp(36px,5vw,72px) clamp(40px,5vw,72px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(58px,8vw,124px);font-weight:200;line-height:.92;letter-spacing:-.05em}
 .hero h1 b{display:block;font-weight:700}
-.lede{font-size:clamp(18px,1.7vw,22px);color:#38383c;max-width:30em;margin:24px 0 28px}
+.lede{font-size:clamp(18px,1.7vw,22px);color:#38383c;max-width:26em;margin:22px 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px);padding-top:20px;border-top:1px solid var(--line)}
-.nums b{display:block;font-family:var(--D);font-weight:300;font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;white-space:nowrap}
-.nums span{font-size:13px;color:var(--soft)}
-.me{position:relative;margin:0}
-.me img{display:block;width:100%;height:auto;aspect-ratio:853/1133;object-fit:cover;border-radius:28px;filter:contrast(1.05)}
-.me figcaption{position:absolute;left:18px;bottom:18px;font:500 12px var(--M);background:#fff;padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px -8px #0004}
-.me figcaption i{width:8px;height:8px;border-radius:50%;background:#2fbf4a}
-.me::after{content:"";position:absolute;top:-14px;right:-14px;width:84px;height:84px;border-radius:50%;background:var(--acc);z-index:-1}
-@media(max-width:860px){.hero{padding-top:0}.hero .wrap{grid-template-columns:minmax(0,1fr);padding:0}
- .me{order:-1}.me img{border-radius:0;aspect-ratio:4/4.4;object-position:50% 30%}.me::after{display:none}
- .me img{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
- .hero .wrap>div{padding:0 max(5vw,16px);margin-top:-56px;position:relative}
- .hero h1{font-size:clamp(58px,16vw,96px)}}
-@media(max-width:560px){.lede{font-size:17px}.btns .btn{flex:1;justify-content:center}.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.me figcaption{bottom:auto;top:16px;left:16px}}
+.orb{position:relative;width:min(100%,560px);aspect-ratio:1;margin:0 auto;--sz:min(100%,560px)}
+.orb .pic{position:absolute;inset:22%;border-radius:50%;overflow:hidden;box-shadow:0 30px 70px -25px #0007;z-index:2}
+.orb .pic img{width:100%;height:100%;object-fit:cover;object-position:42% 40%;display:block}
+.orb .ringtxt{position:absolute;inset:11%;z-index:1;animation:spin 40s linear infinite}
+.orb .ringtxt text{font:600 11px "JetBrains Mono",monospace;fill:#0c0c0d;text-transform:uppercase}
+.orb .track{position:absolute;border:1px dashed #d6d6d1;border-radius:50%}
+.orb .t1{inset:4%}.orb .t2{inset:-6%}
+.sat{position:absolute;inset:4%;z-index:3;animation:spin 28s linear infinite}
+.sat.b{inset:-6%;animation-duration:46s;animation-direction:reverse}
+.sat button{all:unset;cursor:pointer;position:absolute;width:clamp(48px,13%,74px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 10px 24px -8px #0006;transform:translate(-50%,-50%)}
+.sat button img{width:100%;height:100%;object-fit:cover;display:block;animation:spin 28s linear infinite reverse}
+.sat.b button img{animation:spin 46s linear infinite}
+.sat button:hover,.sat button:focus-visible{border-color:var(--acc)}
+.dotacc{position:absolute;z-index:3;right:20%;bottom:22%;width:22px;height:22px;border-radius:50%;background:var(--acc);border:3px solid #fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb:hover .ringtxt,.orb:hover .sat,.orb:hover .sat img{animation-play-state:paused}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.orb{order:-1;width:min(70vw,400px);margin:28px auto 36px}.hero .wrap>div:first-child{text-align:left}}
+@media(max-width:560px){.lede{font-size:17px;margin:16px 0 22px}.btns .btn{flex:1;justify-content:center}.hero h1{font-size:clamp(54px,16vw,84px)}.orb .ringtxt text{font-size:11.5px}}
 </style>
 <header class="hero" id="top"><div class="wrap">
 <div>
 <span class="lab">Media buyer · Ad maker · Account lead · Amman</span>
 <h1>Sami <b>Shamaylih</b></h1>
-<p class="lede">I write the hook, <mark>make the ad</mark>, buy the media and read the numbers. Trained in film, six years in digital marketing, in Arabic and English.</p>
-<div class="btns"><a class="btn" href="#reel">Watch the work</a><a class="btn alt" href="#contact">Get in touch</a></div>
-<div class="nums">
-<div><b>6+ yrs</b><span>Digital marketing</span></div>
-<div><b>40+</b><span>Ads designed</span></div>
-<div><b>20</b><span>Consultants trained</span></div>
-<div><b>AR · EN</b><span>Bilingual work</span></div>
+<p class="lede">I write the hook, <mark>make the ad</mark>, buy the media and read the numbers.</p>
+<div class="btns"><a class="btn" href="#films">Watch the work</a><a class="btn alt" href="#contact">Get in touch</a></div>
 </div>
+<div class="orb" aria-label="Portrait of Sami with his ads orbiting around it">
+<span class="track t1"></span><span class="track t2"></span>
+<svg class="ringtxt" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text textLength="512" lengthAdjust="spacing"><textPath href="#circ" textLength="512" lengthAdjust="spacing">Media buyer · Ad maker · Storyteller · Strategist ·</textPath></text></svg>
+<div class="pic"><img src="img/sami-circle.jpg" alt="Sami Shamaylih" width="900" height="900" fetchpriority="high"></div>
+<span class="dotacc" aria-hidden="true"></span>
+<div class="sat a" id="satA"></div><div class="sat b" id="satB"></div>
 </div>
-<figure class="me"><img src="img/sami.jpg" alt="Sami Shamaylih" width="853" height="1133" fetchpriority="high"><figcaption><i></i>Open to work · Amman or remote</figcaption></figure>
 </div></header>
 
 <style>
-.reelb{position:relative;background:#0c0c0d;color:#fff;overflow:hidden;isolation:isolate}
-.wallv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;height:clamp(520px,62vw,820px)}
-.wallv div{position:relative;overflow:hidden;background:#151517}
-.wallv video,.wallv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.wallv div:nth-child(even){transform:translateY(-5%)}
-.reelb::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0c0c0dcc 0%,transparent 28%,transparent 62%,#0c0c0de6 100%)}
-.reelb .cap{position:absolute;left:0;right:0;z-index:2;padding:0 max(5vw,16px)}
-.reelb .top{top:clamp(28px,4vw,48px)}.reelb .bot{bottom:clamp(24px,4vw,44px);display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.reelb h2{font-size:clamp(36px,5vw,64px)}
-.reelb .lab{color:var(--acc)}
-.now{font:500 12px var(--M);display:flex;align-items:center;gap:8px;background:#0c0c0d99;backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px}
-.now i{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:bl 1.2s steps(2) infinite}
-@keyframes bl{50%{opacity:.2}}
-.reelb .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
-@media(max-width:860px){.wallv{grid-template-columns:repeat(2,minmax(0,1fr));height:min(125vw,760px)}.wallv div:nth-child(n+3){display:none}}
+.numsb{border-block:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nums div{padding:clamp(24px,3vw,40px) clamp(12px,2vw,28px);border-left:1px solid var(--line)}
+.nums div:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font-family:var(--D);font-weight:200;font-size:clamp(44px,6vw,88px);letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.nums b i{font-style:normal;color:#a6c62a}
+.nums span{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){border-left:0;padding-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
-<section class="reelb" id="reel">
-<div class="wallv" id="wallv" aria-hidden="true"></div>
-<div class="cap top"><span class="lab">Showreel</span><h2>Ads I <b>made.</b></h2></div>
-<div class="cap bot"><span class="now"><i></i><span id="nowt">Now playing</span></span><a class="btn" href="#films">See them all</a></div>
-</section>
-
-<style>
-.skills{background:var(--tint);border-block:1px solid var(--line)}
-.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:clamp(28px,4vw,48px)}
-.stage{position:relative;height:clamp(380px,40vw,480px);display:grid;place-items:center}
-.core{position:relative;z-index:2;width:clamp(120px,13vw,160px);aspect-ratio:1;border-radius:50%;background:#0c0c0d;color:#fff;display:grid;place-items:center;font-family:var(--D);font-weight:600;font-size:clamp(34px,4vw,48px);letter-spacing:-.04em;box-shadow:0 0 0 8px #fff,0 0 0 9px var(--line),0 30px 60px -20px #0005;overflow:hidden}
-.core img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.core::after{content:"";position:absolute;right:16%;bottom:16%;width:14px;height:14px;border-radius:50%;background:var(--acc)}
-.ring{position:absolute;inset:0}
-.stage::before{content:"";position:absolute;left:4%;right:4%;top:50%;height:46%;transform:translateY(-50%);border:1px dashed #cfcfca;border-radius:50%}
-.tag{all:unset;cursor:pointer;position:absolute;top:0;left:0;will-change:transform;white-space:nowrap;font:600 14px Inter,sans-serif;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid #d9d9d5;box-shadow:0 8px 20px -10px #0003;min-height:20px}
-.tag:hover,.tag[aria-pressed=true]{background:var(--acc);border-color:#0c0c0d}
-.tag:focus-visible{outline:2px solid var(--ink)}
-.pick{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px)}
-.pick h3{font-size:clamp(28px,3vw,38px);font-weight:600;margin-bottom:12px}
-.pick p{color:#3d3d41;font-size:17px}
-.pick .ev{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-.pick .ev b{color:var(--ink);font-weight:600}
-.list{display:none;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.list .tag{position:static}
-@media(max-width:860px){.sk{grid-template-columns:minmax(0,1fr)}.stage{display:none}.list{display:flex}}
-</style>
-<section class="band skills" id="skills"><div class="wrap">
-<span class="lab">What I can do</span>
-<h2>One person, <b>the whole campaign.</b></h2>
-<div class="sk">
-<div class="stage" id="stage"><div class="ring" id="ring"></div><div class="core" aria-hidden="true"><img src="img/sami.jpg" alt="" style="object-position:50% 25%"></div></div>
-<div><div class="list" id="list"></div><div class="pick" id="pick" aria-live="polite"></div></div>
-</div>
-</div></section>
-
-<style>
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(28px,4vw,40px) 0 24px}
-.tab{all:unset;cursor:pointer;font-weight:600;font-size:15px;padding:11px 18px;border-radius:999px;border:1px solid #d4d4d0;min-height:20px}
-.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.plan{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
-.plan img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;border:1px solid var(--line);display:block}
-.rows{display:grid;grid-template-columns:150px minmax(0,1fr);border-top:1.5px solid var(--ink)}
-.rows dt,.rows dd{padding:14px 0;border-bottom:1px solid var(--line)}
-.rows dt{font:500 12px var(--M);color:var(--soft);padding-top:17px}
-.rows dd{font-size:16px}
-.rows dd b{font-weight:600}
-.note{font-size:13px;color:var(--soft);margin-top:14px}
-@media(max-width:820px){.plan{grid-template-columns:minmax(0,1fr)}.plan img{max-width:420px}}
-@media(max-width:480px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{border:0;padding-bottom:0}}
-</style>
-<section class="band" id="strategy"><div class="wrap">
-<span class="lab">How I think</span>
-<h2>Every brand gets <b>its own plan.</b></h2>
-<p style="color:#3d3d41;font-size:18px;max-width:40em;margin-top:18px">There is no standard budget split. I start from who the brand is for, what they need to believe, and where they actually spend their attention. Pick a brand to see how I'd approach it.</p>
-<div class="tabs" role="tablist" id="tabs"></div>
-<div class="plan" id="plan"></div>
-<p class="note">Illustrative plans written for this page, built on brands I've designed for.</p>
+<section class="numsb"><div class="wrap nums" id="nums">
+<div><b data-n="6">6<i>+</i></b><span>Years in digital marketing</span></div>
+<div><b data-n="40">40<i>+</i></b><span>Ads designed</span></div>
+<div><b data-n="8">8</b><span>Industries</span></div>
+<div><b data-n="20">20</b><span>Consultants trained</span></div>
 </div></section>
 
 <style>
@@ -216,20 +159,29 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 </div></section>
 
 <style>
-.docs{background:var(--tint);border-block:1px solid var(--line)}
-.ix{margin-top:clamp(28px,4vw,40px);border-top:1.5px solid var(--ink)}
-.ix a{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:20px;align-items:center;padding:17px 4px;border-bottom:1px solid #dcdcd8;text-decoration:none;transition:background .2s,padding .2s}
-.ix a:hover{background:#fff;padding-inline:14px}
-.ix em{font:500 12px var(--M);font-style:normal;color:var(--soft)}
-.ix b{font-family:var(--D);font-weight:500;font-size:clamp(18px,1.9vw,22px);letter-spacing:-.02em}
-.ix span{font-size:14px;color:var(--soft);white-space:nowrap}
-.ix a:hover span{color:var(--ink)}
-@media(max-width:640px){.ix a{grid-template-columns:minmax(0,1fr);gap:2px}}
+.how{background:#0c0c0d;color:#fff}
+.how .lab{color:#9b9ba0}
+.how h2 b{color:var(--acc)}
+.vis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(32px,4vw,48px)}
+.card{background:#151517;border:1px solid #26262a;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;min-height:400px}
+.card h3{font-size:22px;font-weight:600}
+.card small{color:#9b9ba0;font-size:13px}
+.fig{position:relative;flex:1;min-height:260px}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.inds{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.inds span{border:1px solid #2e2e33;border-radius:999px;padding:8px 14px;font-size:14px;color:#dcdce0}
+.inds b{background:var(--acc);color:#0c0c0d;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+@media(max-width:980px){.vis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vis .card:last-child{grid-column:1/-1}}
+@media(max-width:640px){.vis{grid-template-columns:minmax(0,1fr)}.card{min-height:360px}}
 </style>
-<section class="band docs" id="docs"><div class="wrap">
-<span class="lab">Strategy, case studies and research</span>
-<h2>The thinking <b>behind the ads.</b></h2>
-<div class="ix" id="ix"></div>
+<section class="band how" id="how"><div class="wrap">
+<span class="lab">How I work</span>
+<h2>Strategy, <b>in three pictures.</b></h2>
+<div class="vis">
+<div class="card"><h3>Where I buy</h3><div class="fig"><svg id="vb" role="img" aria-label="Ad platforms sized by my hands-on experience: Meta largest, then YouTube, Google Search and LinkedIn; Snapchat and TikTok certified"></svg></div><small>Filled: campaigns I've run · Outline: certified</small></div>
+<div class="card"><h3>How a campaign flows</h3><div class="fig"><svg id="vf" role="img" aria-label="Campaign funnel: Stop the scroll with video ads, build interest with statics and retargeting, then convert on single-goal landing pages and lead forms"></svg></div><small>Every stage gets its own ad, not one ad for everything</small></div>
+<div class="card"><h3>Where I've worked</h3><div class="fig"><svg id="vm" role="img" aria-label="Map of links from Amman to Doha, the GCC, Kyrenia and the US"></svg></div><small>Based in Amman · Arabic and English</small></div>
+</div>
+<div class="inds"><b>8 industries</b><span>Food &amp; restaurants</span><span>Healthcare</span><span>Finance</span><span>Fitness</span><span>Real estate</span><span>Retail</span><span>Esports</span><span>Consulting</span></div>
 </div></section>
 
 <style>
@@ -256,6 +208,23 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 <div><b>Digital Advertising</b><span>HubSpot</span></div>
 <div><b>Content Strategy</b><span>HubSpot</span></div>
 </div>
+</div></section>
+
+<style>
+.docs{background:var(--tint);border-block:1px solid var(--line)}
+.ix{margin-top:clamp(28px,4vw,40px);border-top:1.5px solid var(--ink)}
+.ix a{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:20px;align-items:center;padding:17px 4px;border-bottom:1px solid #dcdcd8;text-decoration:none;transition:background .2s,padding .2s}
+.ix a:hover{background:#fff;padding-inline:14px}
+.ix em{font:500 12px var(--M);font-style:normal;color:var(--soft)}
+.ix b{font-family:var(--D);font-weight:500;font-size:clamp(18px,1.9vw,22px);letter-spacing:-.02em}
+.ix span{font-size:14px;color:var(--soft);white-space:nowrap}
+.ix a:hover span{color:var(--ink)}
+@media(max-width:640px){.ix a{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band docs" id="docs"><div class="wrap">
+<span class="lab">Strategy, case studies and research</span>
+<h2>The thinking <b>behind the ads.</b></h2>
+<div class="ix" id="ix"></div>
 </div></section>
 
 <style>
@@ -290,60 +259,33 @@ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=id=>`https://drive.google.com/file/d/${id}/view`;
 
-/* hero video wall */
-const R=[["quilty","Mrs. Quilty"],["corner","Corner Market"],["cash","Cash Offer"],["ctrl","CTRL+"],["pause","PauseAI"],["launch2","The Hook Directors"],["ctrl2","CTRL+ II"]];
-const wallv=document.getElementById('wallv'),nowt=document.getElementById('nowt');
-const cols=()=>innerWidth<=860?2:4;
-wallv.innerHTML=[0,1,2,3].map(i=>`<div><img src="/media/p-${R[i][0]}.jpg" alt=""><video muted playsinline loop preload="none"></video></div>`).join('');
-const cells=[...wallv.children];let off=0;
-const load=(c,k)=>{const v=c.querySelector('video'),im=c.querySelector('img');im.src=`/media/p-${R[k][0]}.jpg`;if(rm)return;v.src=`/media/h-${R[k][0]}.mp4`;v.play().catch(()=>{})};
-const start=()=>{const n=cols();cells.forEach((c,i)=>{if(i<n)load(c,(off+i)%R.length);else{const v=c.querySelector('video');v.removeAttribute('src');v.load()}});nowt.textContent='Now playing · '+R[off%R.length][1]};
-start();
-if(!rm)setInterval(()=>{off=(off+1)%R.length;const n=cols();{const i=Math.floor(Math.random()*n);load(cells[i],(off+i+3)%R.length);nowt.textContent='Now playing · '+R[(off+i+3)%R.length][1]}},5000);
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(start,300)});
-
-/* skills */
-const S=[
- ["Media buying","I plan and run paid campaigns on Meta, Google Search, YouTube and LinkedIn, set up Pixel and conversion tracking, and move budget toward what performs. I'm also certified on Snapchat and TikTok Ads.","In-house paid media at a bank, plus campaigns for clinics, restaurants and my own studio's clients."],
- ["Static ads","Concept, copy and art direction for social and display, built as a system so a brand looks like itself everywhere.","40+ designs for restaurants, clinics, gyms, consultancies and concept brands."],
- ["Video ads","I write the hook and script, then produce and edit the ad myself, with cut-downs for each platform.","Mrs. Quilty, Corner Market, Cash Offer, CTRL+ and PauseAI below."],
- ["Short films","Story first: a degree in TV, Cinema and Radio, and short films made for YouTube and social.","Connected, a short film about loneliness in the phone age."],
- ["Explainers","Turning a product or an idea into a clear 30 to 90 seconds.","The Base 360 product explainer."],
- ["AI avatars","Real-person and animated avatars that present, explain and sell, with designed voices.","Hairball Tonight's cat anchor and the Farah explainer."],
- ["Market research","Market, competitor and audience research that ends in a decision, not just a report.","US feasibility study for Al Bayrouty; market study for Venus Chemicals."],
- ["Strategy decks","Strategy, pitch and reporting presentations for clients, managers and investors.","PauseAI communication strategy, the Tajroba and Couch Shift pitch decks."],
- ["Client management","Calls, meetings, follow-ups and clear reports, so clients always know where things stand.","Several accounts at once at MarTech Agency, including Kuluud, S Clinic and Sheen."],
- ["Training","Teaching digital marketing so it sticks.","Trained and coached 20 consultants under USAID × Iqlaa, who supported 200 businesses."],
- ["Landing pages","Single-goal pages that turn a click into the action the campaign was built for.","Pages built for app downloads, lead capture and sign-ups."]
-];
-const ring=document.getElementById('ring'),pick=document.getElementById('pick'),list=document.getElementById('list');
-const stage=document.getElementById('stage');
-const btn=(s,i)=>`<button class="tag" data-i="${i}" aria-pressed="false">${esc(s[0])}</button>`;
-ring.innerHTML=S.map(btn).join('');list.innerHTML=S.map(btn).join('');
-const tg=[...ring.children];let ang=0,paused=false,last=0;
-stage.addEventListener('mouseenter',()=>paused=true);stage.addEventListener('mouseleave',()=>paused=false);
-const frame=t=>{const dt=last?Math.min(t-last,50):16;last=t;if(!paused&&!rm)ang+=dt*0.00012;
- const W=stage.clientWidth,H=stage.clientHeight,rx=W*.42,ry=H*.23;
- tg.forEach((el,i)=>{const a=ang+i*2*Math.PI/S.length;const z=Math.sin(a);const x=W/2+Math.cos(a)*rx-el.offsetWidth/2;const y=H/2+z*ry-el.offsetHeight/2;
-  const sc=.78+.22*(z+1)/2;el.style.transform=`translate(${x}px,${y}px) scale(${sc})`;el.style.zIndex=z>0?3:1;el.style.opacity=.45+.55*(z+1)/2});
- requestAnimationFrame(frame)};
-requestAnimationFrame(frame);
-const show=i=>{const s=S[i];pick.innerHTML=`<span class="lab">${String(i+1).padStart(2,'0')} / ${S.length}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><p class="ev"><b>Proof:</b> ${esc(s[2])}</p>`;
- document.querySelectorAll('.tag').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.i===i))};
-document.addEventListener('click',e=>{const t=e.target.closest('.tag');if(t)show(+t.dataset.i)});show(0);
-
-/* strategy */
-const P=[
- {n:"Sheen",k:"Restaurant",img:"sheen",rows:[["Audience","Couples and friend groups in West Amman, 25 to 45, who book a dinner out for an occasion"],["Segments","Date nights · family weekends · corporate dinners"],["Objective","<b>Table bookings</b> on Thursday to Saturday nights"],["Platforms","Instagram Reels and Stories for appetite, Google Search and Maps for “dinner near me” moments"],["Message","Slow food is the whole point: lead with the six-hour lamb, not the discount"],["Measure","Cost per booking, and repeat bookings within 60 days"]]},
- {n:"S Clinic",k:"Skin clinic",img:"sclinic",rows:[["Audience","Women 24 to 45 who already spend on skincare and want expert advice"],["Segments","First-time visitors · treatment returners · referrals"],["Objective","<b>Booked consultations</b>, not likes"],["Platforms","Instagram for trust and before-after education, Meta lead ads with a short form, retargeting to site visitors"],["Message","Calm and clinical: your skin keeps its own schedule, so start with a conversation"],["Measure","Cost per consultation and show-up rate"]]},
- {n:"Hive Fit Nation",k:"Gym",img:"hive",rows:[["Audience","People 20 to 38 within a 15-minute drive who have tried a gym before and quit"],["Segments","January restarters · students · after-work regulars"],["Objective","<b>Free trial sign-ups</b> that convert to memberships"],["Platforms","Reels and TikTok-style video for energy, Meta lead ads for the trial, YouTube shorts for reach"],["Message","Show up anyway: real people mid-workout, not perfect bodies"],["Measure","Cost per trial and trial-to-member rate"]]},
- {n:"Tajroba",k:"Experiences app",img:"tajroba",rows:[["Audience","Young Ammanis and expats who say there is nothing to do this weekend"],["Segments","Food lovers · culture seekers · night-outers"],["Objective","<b>App installs</b> and a first booking within a week"],["Platforms","Instagram and TikTok for discovery, Google App campaigns for installs, creator partnerships"],["Message","Amman after dark: the city has more going on than you think"],["Measure","Cost per install and cost per first booking"]]}
-];
-const tabs=document.getElementById('tabs'),plan=document.getElementById('plan');
-tabs.innerHTML=P.map((p,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(p.n)}</button>`).join('');
-const showP=i=>{const p=P[i];plan.innerHTML=`<img src="img/${p.img}.jpg" alt="${esc(p.n)} ad I designed" width="900" height="900"><div><span class="lab">${esc(p.k)}</span><dl class="rows">${p.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${r[1].includes('<b>')?r[1]:esc(r[1])}</dd>`).join('')}</dl></div>`;
- [...tabs.children].forEach((t,j)=>t.setAttribute('aria-selected',j===i))};
-tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)showP(+t.dataset.i)});showP(0);
+/* hero satellites */
+const SA=[["sheen","Sheen"],["hive","Hive Fit Nation"],["tajroba","Tajroba"]],SB=[["sclinic","S Clinic"],["ctrl","CTRL+"],["quilty","Mrs. Quilty"],["cornermarket","Corner Market"]];
+const sat=(el,arr,off)=>{el.innerHTML=arr.map((a,i)=>{const t=off+i*2*Math.PI/arr.length;const x=50+50*Math.cos(t),y=50+50*Math.sin(t);return `<button style="left:${x}%;top:${y}%" data-k="${a[0]}" aria-label="See the ${esc(a[1])} ad"><img src="img/${a[0]}.jpg" alt=""></button>`}).join('')};
+sat(document.getElementById('satA'),SA,-.5);sat(document.getElementById('satB'),SB,.4);
+document.querySelectorAll('.sat').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(b)document.getElementById('ads').scrollIntoView({behavior:rm?'auto':'smooth'})}));
+/* count up */
+const nums=document.querySelectorAll('#nums b');
+if(!rm){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,n=+b.dataset.n,plus=b.querySelector('i');let t0;const step=t=>{t0??=t;const p=Math.min((t-t0)/1100,1);b.firstChild.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);setTimeout(()=>{b.firstChild.textContent=n},1400)})},{threshold:.6});nums.forEach(b=>io.observe(b))}
+/* strategy visuals */
+const NS='http://www.w3.org/2000/svg';
+const drawB=()=>{const s=document.getElementById('vb'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const P=[["Meta",1,.30,.52,.48],["YouTube",1,.21,.86,.24],["Google",1,.17,.18,.8],["LinkedIn",1,.15,.84,.8],["Snapchat",0,.12,.12,.16],["TikTok",0,.11,.34,.1]];
+ const m=Math.min(W,H);s.innerHTML=P.map(p=>{const r=p[2]*m*.8,x=Math.min(Math.max(p[3]*W,r+2),W-r-2),y=Math.min(Math.max(p[4]*H,r+2),H-r-2);return p[1]?`<circle cx="${x}" cy="${y}" r="${r}" fill="#c6f432" opacity="${p[0]==='Meta'?1:.85}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="${p[0]==='Meta'?17:13}" font-weight="700" fill="#0c0c0d" font-family="Inter,sans-serif">${p[0]}</text>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#c6f432" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" fill="#c6f432" font-family="Inter,sans-serif">${p[0]}</text>`}).join('')};
+const drawF=()=>{const s=document.getElementById('vf'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const L=[["Stop the scroll","Video ads · Reels · YouTube"],["Build interest","Statics · carousels · retargeting"],["Convert","Landing pages · lead forms"]];
+ const h=H/3;let g='';L.forEach((l,i)=>{const w0=W*(1-i*.17),w1=W*(1-(i+1)*.17),y=i*h,x0=(W-w0)/2,x1=(W-w1)/2;
+  g+=`<path d="M${x0},${y+3} L${x0+w0},${y+3} L${x1+w1},${y+h-3} L${x1},${y+h-3}Z" fill="${['#2a2a2e','#3c4a12','#c6f432'][i]}"/><text x="${W/2}" y="${y+h/2-3}" text-anchor="middle" font-size="15" font-weight="700" fill="${i===2?'#0c0c0d':'#fff'}" font-family="Inter,sans-serif">${l[0]}</text><text x="${W/2}" y="${y+h/2+15}" text-anchor="middle" font-size="12" fill="${i===2?'#2a3306':'#b9b9be'}" font-family="Inter,sans-serif">${l[1]}</text>`});
+ if(!rm)for(let k=0;k<6;k++)g+=`<circle r="3" fill="#fff" opacity="0"><set attributeName="opacity" to=".8" begin="${k*.55}s"/><animateMotion dur="${3+k*.4}s" begin="${k*.55}s" repeatCount="indefinite" path="M${W/2+(k-2.5)*W*.07},0 L${W/2+(k-2.5)*W*.02},${H}"/></circle>`;
+ s.innerHTML=g};
+const drawM=()=>{const s=document.getElementById('vm'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const A=[W*.5,H*.55];const D=[["Doha","Kuluud Pharmacy",.86,.72],["GCC","Agency clients",.8,.32],["Kyrenia","Film school",.18,.3],["United States","Market research",.12,.8]];
+ let g='';for(let i=0;i<70;i++){const x=(i*37%97)/97*W,y=((i*53)%89)/89*H;g+=`<circle cx="${x}" cy="${y}" r="1.2" fill="#2e2e33"/>`}
+ D.forEach((d,i)=>{const x=d[2]*W,y=d[3]*H,cx=(A[0]+x)/2,cy=Math.min(A[1],y)-H*.22;
+  g+=`<path d="M${A[0]},${A[1]} Q${cx},${cy} ${x},${y}" fill="none" stroke="#c6f432" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7">${rm?'':`<animate attributeName="stroke-dashoffset" from="40" to="0" dur="2s" repeatCount="indefinite"/>`}</path><circle cx="${x}" cy="${y}" r="5" fill="#fff"/><text x="${x}" y="${y+22}" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="Inter,sans-serif">${d[0]}</text><text x="${x}" y="${y+37}" text-anchor="middle" font-size="11" fill="#9b9ba0" font-family="Inter,sans-serif">${d[1]}</text>`});
+ g+=`<circle cx="${A[0]}" cy="${A[1]}" r="16" fill="#c6f432" opacity=".18">${rm?'':'<animate attributeName="r" values="10;22;10" dur="2.4s" repeatCount="indefinite"/>'}</circle><circle cx="${A[0]}" cy="${A[1]}" r="7" fill="#c6f432"/><text x="${A[0]}" y="${A[1]-16}" text-anchor="middle" font-size="15" font-weight="700" fill="#c6f432" font-family="Inter,sans-serif">Amman</text>`;
+ s.innerHTML=g};
+const roV=new ResizeObserver(()=>{drawB();drawF();drawM()});['vb','vf','vm'].forEach(id=>roV.observe(document.getElementById(id)));
 
 /* films */
 const F=[["quilty","Mrs. Quilty","Main ad · heirloom quilts"],["corner","Corner Market","Concept ad · retail"],["cash","Cash Offer","Real estate ad"],["ctrl","CTRL+","Esports & gaming"],["ctrl2","CTRL+ II","Esports & gaming"],["pause","PauseAI","Global advocacy"],["launch2","The Hook Directors","Studio launch"]];
@@ -357,7 +299,7 @@ const M=[["Couch Shift","Show intro","1EU9duOFlO5Ag_oSEQWeDVOMNk_elZWzZ"],["Hair
 document.getElementById('more').innerHTML=M.map(m=>`<a href="${D(m[2])}" target="_blank" rel="noopener"><span><b>${esc(m[0])}</b><small>${esc(m[1])}</small></span><span aria-hidden="true">↗</span></a>`).join('');
 
 /* ad wall */
-const A=[["quilty","Mrs. Quilty · quilts"],["sheen","Sheen · restaurant"],["duja","DUJA · oud"],["hive","Hive Fit Nation · gym"],["tajroba","Tajroba · app"],["sclinic","S Clinic · skin"],["cashoffer","Cash Offer · real estate"],["education","Education campaign"],["ctrl","CTRL+ · esports"],["kuluud","Kuluud · pharmacy"],["cornermarket","Corner Market · retail"],["tasdeer","Tasdeer · consulting"]];
+const A=[["quilty","Mrs. Quilty · quilts"],["sheen","Sheen · restaurant"],["hive","Hive Fit Nation · gym"],["tajroba","Tajroba · app"],["sclinic","S Clinic · skin"],["cashoffer","Cash Offer · real estate"],["education","Education campaign"],["ctrl","CTRL+ · esports"],["kuluud","Kuluud · pharmacy"],["cornermarket","Corner Market · retail"],["tasdeer","Tasdeer · consulting"],["startup","The Startup Festival · events"]];
 document.getElementById('wall').innerHTML=A.map(a=>`<figure class="ad"><img src="img/${a[0]}.jpg" alt="${esc(a[1])} ad" loading="lazy" width="900" height="900"><figcaption>${esc(a[1])}</figcaption></figure>`).join('');
 
 /* docs */
