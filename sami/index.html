@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Sami Shamaylih</title>
+<title>Sami Shamaylih · Portfolio</title>
 <meta name="description" content="Sami Shamaylih: media buyer, ad maker and account lead in Amman.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -496,7 +496,7 @@ const h=T.map(t=>`<span><b>${t[0]}</b>${esc(t[1])}</span>`).join('');document.ge
 
 /* films */
 const F=[["launch2","The Hook Directors","Studio launch","Own brand"],["ctrl2","CTRL+ II","Esports & gaming","Client ad"],["odyssey","Arabian Odyssey","Sign-up ad","Client ad"],["quilty","Mrs. Quilty","Heirloom quilts","Concept ad"],["corner","Corner Market","Retail","Concept ad"],["cash","Cash Offer","Real estate","Concept ad"],["ctrl","CTRL+","Esports & gaming","Client ad"],["pause","PauseAI","Global advocacy","Awareness"]];
-const loopSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`/media/h-${k}.mp4`,fullSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`/media/f-${k}.mp4`,posterSrc=k=>k==='odyssey'?'img/odyssey-film.jpg':`/media/p-${k}.jpg`;
+const loopSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`media/h-${k}.mp4`,fullSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`media/f-${k}.mp4`,posterSrc=k=>k==='odyssey'?'img/odyssey-film.jpg':`media/p-${k}.jpg`;
 const fg=document.getElementById('fg');
 fg.innerHTML=F.map(f=>`<button class="fm" data-v="${f[0]}" aria-label="Play ${esc(f[1])} with sound"><video class="lp" muted loop playsinline preload="none" poster="${posterSrc(f[0])}" data-src="${loopSrc(f[0])}"></video><span class="pb" aria-hidden="true"></span><span class="snd" aria-hidden="true">🔊 Tap for sound</span><span class="ft"><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></button>`).join('');
 const lps=[...fg.querySelectorAll('video.lp')];
@@ -541,10 +541,10 @@ const SW=[["","thehookdirectors.com","The Hook Directors","My studio's website",
 ["","tajroba.app","Tajroba","Experiences app · MVP","https://tajroba.app","img/site-tajroba.jpg"],
 ["","ctrlplus.jo","CTRL+","Esports & events website","https://claude.ai/artifact/Ux1YqkUTn9F3zgeWaE4hHA","img/site-ctrl.jpg"],
 ["","couchshift.com","Couch Shift","My show's website","https://couchshift.com","img/site-couchshift.jpg"],
-["","Concept","Take the Floor","Landing page · public speaking","/concepts/take-the-floor.html","/media/lp-take-the-floor-2.jpg"],
-["","Concept","Founder Reset","Landing page · 1:1 coaching","/concepts/founder-reset.html","/media/lp-founder-reset.jpg"],
-["","Concept","Course in 14","Landing page · live workshop","/concepts/course-in-14.html","/media/lp-course-in-14.jpg"],
-["","Concept","Lumen","Landing page · free consultation","/concepts/free-consultation.html","/media/lp-free-consultation.jpg"]];
+["","Concept","Take the Floor","Landing page · public speaking","concepts/take-the-floor.html","media/lp-take-the-floor-2.jpg"],
+["","Concept","Founder Reset","Landing page · 1:1 coaching","concepts/founder-reset.html","media/lp-founder-reset.jpg"],
+["","Concept","Course in 14","Landing page · live workshop","concepts/course-in-14.html","media/lp-course-in-14.jpg"],
+["","Concept","Lumen","Landing page · free consultation","concepts/free-consultation.html","media/lp-free-consultation.jpg"]];
 document.getElementById('sg').innerHTML=SW.map(w=>`<a class="sw ${w[0]}" href="${w[4]}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${esc(w[1])}</span></div><div class="shot">${w[5]?`<img src="${w[5]}" alt="${esc(w[2])} page" loading="lazy">`:`<span class="ph ${esc(w[2]).replace(/[^a-z]/gi,'').toLowerCase()}">${esc(w[2])}</span>`}</div><div class="cap"><b>${esc(w[2])}</b><small>${esc(w[3])}</small></div></a>`).join('');
 /* tools */
 const TL=[["◎","Paid media",["Meta Ads Manager","Google Ads","YouTube Ads","LinkedIn Ads","Snapchat Ads","TikTok Ads","Meta Pixel"]],["∿","Analytics & CRM",["Google Analytics 4","Google Tag Manager","HubSpot","Metricool"]],["✎","Creative",["Premiere Pro","DaVinci Resolve","Canva","BandLab"]],["✦","AI production",["ChatGPT","Claude","Gemini","Seedance","Kling","Higgsfield","HeyGen","ElevenLabs","Suno","Artlist"]]];
