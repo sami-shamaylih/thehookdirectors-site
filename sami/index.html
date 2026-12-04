@@ -76,7 +76,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 </style>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><img class="av" src="img/sami-circle.jpg" alt="" width="34" height="34">Sami Shamaylih</a>
-<ul><li><a href="#work">Work</a></li><li><a href="#films">Films</a></li><li><a href="#ads">Ads</a></li><li><a href="#sites">Websites</a></li><li><a href="#world">Markets</a></li><li><a href="#tools">Toolkit</a></li><li><a href="#about">About</a></li><li><a href="#story">Story</a></li></ul>
+<ul><li><a href="#work">Work</a></li><li><a href="#films">Video ads</a></li><li><a href="#ads">Statics</a></li><li><a href="#sites">Websites</a></li><li><a href="#beyond">Films</a></li><li><a href="#world">Markets</a></li><li><a href="#about">About</a></li></ul>
 <a class="btn" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV ↓</a>
 </div></nav>
 
@@ -243,6 +243,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 <section class="band films" id="films"><div class="wrap">
 <span class="lab">Video ads</span>
 <h2>Made to be <b>watched.</b></h2>
+<p class="vsub">Client ads, my own brand and concept ads, each one labelled. Tap any to play with sound.</p>
 <div class="fg" id="fg"></div>
 </div></section>
 
@@ -265,11 +266,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 @media(max-width:560px){.bc.wide{grid-column:auto;aspect-ratio:16/11}}
 @media(max-width:560px){.bg{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band films beyond" id="beyond"><div class="wrap">
-<span class="lab">Beyond ads</span>
-<h2>Explainers, shows <b>&amp; AI avatars.</b></h2>
-<div class="bg" id="bg"></div>
-</div></section>
+
 
 <style>
 .wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(32px,4vw,48px)}
@@ -282,7 +279,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 </style>
 <section class="band" id="ads"><div class="wrap">
 <span class="lab">Static ads and art direction</span>
-<h2>Forty-plus ads, <b>a dozen worlds.</b></h2>
+<h2>Sixty-plus ads, <b>a dozen worlds.</b></h2>
 <div class="wall" id="wall"></div>
 </div></section>
 
@@ -312,6 +309,11 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 <h2>Pages built to <b>convert.</b></h2>
 <div class="sg" id="sg"></div>
 <p class="note">Concept landing pages use fictional brands and offers.</p>
+</div></section>
+<section class="band films beyond fs" id="beyond"><div class="wrap">
+<span class="lab">Films &amp; shows</span>
+<h2>Stories, <b>not just ads.</b></h2>
+<div class="bg" id="bg"></div>
 </div></section>
 
 <style>
@@ -358,12 +360,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 @media(max-width:980px){.tb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tb{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band tools" id="tools"><div class="wrap">
-<span class="lab">Toolkit</span>
-<h2>The tools <b>I work in.</b></h2>
-<div class="tcount"><b id="tn">0</b><span>tools across ads, analytics, creative, AI and building</span></div>
-<div class="tb" id="tb"></div>
-</div></section>
+
 
 <style>
 .tl{position:relative;margin-top:clamp(36px,5vw,56px);padding-left:72px}
@@ -394,7 +391,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 <ul class="abf"><li><em>Based in</em>Amman, Jordan</li><li><em>Languages</em>Arabic &amp; English</li><li><em>Open to</em>Remote &amp; on-site</li><li><em>Off the clock</em>Short films, a YouTube show hosted by a cat, too many app ideas</li></ul>
 <div class="abb"><a class="btn" href="#contact">Say hello</a><a class="btn alt" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">Download CV</a></div>
 </div></div></section>
-<section class="band" id="story"><div class="wrap">
+<section class="band story2" id="story"><div class="wrap">
 <span class="lab">The story so far</span>
 <h2>Film school first. <b>Then the numbers.</b></h2>
 <div class="tl" id="tl"></div>
@@ -404,6 +401,12 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 <div><b>Digital Advertising</b><span>HubSpot</span></div>
 <div><b>Content Strategy</b><span>HubSpot</span></div>
 </div>
+</div></section>
+<section class="band tools" id="tools"><div class="wrap">
+<span class="lab">Toolkit</span>
+<h3 class="tkh">The tools I work in</h3>
+<div class="tcount"><b id="tn">0</b><span>tools across ads, analytics, creative, AI and building</span></div>
+<div class="tb" id="tb"></div>
 </div></section>
 
 <style>
@@ -491,10 +494,10 @@ const h=T.map(t=>`<span><b>${t[0]}</b>${esc(t[1])}</span>`).join('');document.ge
 /* trainers dots */
 
 /* films */
-const F=[["launch2","The Hook Directors","Studio launch"],["ctrl2","CTRL+ II","Esports & gaming"],["odyssey","Arabian Odyssey","Social experiment ad"],["quilty","Mrs. Quilty","Main ad · heirloom quilts"],["corner","Corner Market","Concept ad · retail"],["cash","Cash Offer","Real estate ad"],["ctrl","CTRL+","Esports & gaming"],["pause","PauseAI","Global advocacy"]];
+const F=[["launch2","The Hook Directors","Studio launch","Own brand"],["ctrl2","CTRL+ II","Esports & gaming","Client ad"],["odyssey","Arabian Odyssey","Sign-up ad","Client ad"],["quilty","Mrs. Quilty","Heirloom quilts","Concept ad"],["corner","Corner Market","Retail","Concept ad"],["cash","Cash Offer","Real estate","Concept ad"],["ctrl","CTRL+","Esports & gaming","Client ad"],["pause","PauseAI","Global advocacy","Awareness"]];
 const loopSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`/media/h-${k}.mp4`,fullSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`/media/f-${k}.mp4`,posterSrc=k=>k==='odyssey'?'img/odyssey-film.jpg':`/media/p-${k}.jpg`;
 const fg=document.getElementById('fg');
-fg.innerHTML=F.map(f=>`<button class="fm" data-v="${f[0]}" aria-label="Play ${esc(f[1])} with sound"><video class="lp" muted loop playsinline preload="none" poster="${posterSrc(f[0])}" data-src="${loopSrc(f[0])}"></video><span class="pb" aria-hidden="true"></span><span class="snd" aria-hidden="true">🔊 Tap for sound</span><span class="ft"><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></button>`).join('');
+fg.innerHTML=F.map(f=>`<button class="fm" data-v="${f[0]}" aria-label="Play ${esc(f[1])} with sound"><video class="lp" muted loop playsinline preload="none" poster="${posterSrc(f[0])}" data-src="${loopSrc(f[0])}"></video><span class="pb" aria-hidden="true"></span><span class="snd" aria-hidden="true">🔊 Tap for sound</span><span class="vt vt-${f[3].split(' ')[0].toLowerCase()}">${esc(f[3])}</span><span class="ft"><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></button>`).join('');
 const lps=[...fg.querySelectorAll('video.lp')];
 if(!rm){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});lps.forEach(v=>io.observe(v))}
 fg.addEventListener('click',e=>{const b=e.target.closest('button.fm');if(!b||b.classList.contains('playing'))return;
@@ -548,5 +551,14 @@ document.getElementById('tb').innerHTML=TL.map(t=>`<div class="tbc"><div class="
 {const n=TL.reduce((a,t)=>a+t[2].length,0),el=document.getElementById('tn');el.textContent=n;if(!rm){const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();let t0;const st=t=>{t0??=t;const p=Math.min((t-t0)/900,1);el.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)});io.observe(el)}}
 }
 </script>
+<style>.vsub{color:#9b9ba0;margin-top:14px;max-width:52ch}
+.vt{position:absolute;top:14px;left:14px;z-index:2;font:600 11px var(--M);padding:5px 9px;border-radius:999px;background:#ffffffeb;color:#0c0c0d;letter-spacing:.02em}
+.vt-concept{background:#0c0c0dcc;color:#fff;border:1px solid #ffffff55}.vt-own{background:var(--acc)}.vt-awareness{background:#e8e8ff}
+.fs{padding-top:clamp(64px,9vw,128px)}
+.story2{background:var(--tint);padding-top:0}
+.tools{padding-block:clamp(40px,5vw,64px)}.tools .tkh{font-family:var(--D);font-size:clamp(22px,2.4vw,30px);font-weight:300;letter-spacing:-.02em}
+.tools .tcount{display:none}.tools .tb{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}.tools .tbc{padding:16px}.tools .tbc h3{font-size:15px}.tools .tbc .hd2{margin-bottom:10px}.tools .tbc .hd2 i{width:28px;height:28px;border-radius:8px;font-size:13px}.tools .tbc li{font-size:12px;padding:4px 9px}
+@media(max-width:980px){.tools .tb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </body>
 </html>
