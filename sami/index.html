@@ -114,7 +114,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 .chip:hover{background:var(--acc);border-color:var(--ink);animation-play-state:paused}
 .chip:hover .ar{transform:translate(2px,-2px);color:var(--ink)}
 .chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.c1{top:6%;right:-4%}.c2{top:42%;left:-12%;animation-delay:-1.2s}.c3{bottom:8%;right:-2%;animation-delay:-2.5s}.c4{bottom:-3%;left:16%;animation-delay:-3.6s}
+.c1{top:6%;right:-4%}.c2{top:42%;left:-12%;animation-delay:-1.2s}.c3{bottom:8%;right:-2%;animation-delay:-2.5s}.c4{bottom:-3%;left:16%;animation-delay:-3.6s}.c5{top:16%;left:-10%;animation-delay:-4.4s}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.port{order:-1;width:min(76vw,400px);margin:10px auto 26px}.c2{left:-6%}.c1{right:-2%}}
 @media(max-width:560px){.tag2{display:none}.chip{font-size:13px;padding:6px 12px 6px 6px;gap:7px}.chip .ic{width:26px;height:26px;font-size:12px}.c2{left:-9%}.c4{left:8%}.btns .btn{flex:1;justify-content:center}.hero h1{font-size:clamp(50px,14.5vw,76px)}}
@@ -134,8 +134,9 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 <div class="port">
 <span class="halo" aria-hidden="true"></span><img class="headimg" src="img/brain-head.jpg" alt="Cartoon of Sami with a split brain: strategy on one side, creativity on the other" width="1000" height="1000" fetchpriority="high"><span class="tag2 tl">Strategy</span><span class="tag2 tr2">Creativity</span>
 <a class="chip c1" href="#work"><span class="ic">★</span>Campaigns<span class="ar">↗</span></a>
-<a class="chip c2" href="#films"><span class="ic">▶</span>Films<span class="ar">↗</span></a>
+<a class="chip c2" href="#films"><span class="ic">▶</span>Video ads<span class="ar">↗</span></a>
 <a class="chip c3" href="#ads"><span class="ic">◼</span>Ads<span class="ar">↗</span></a>
+<a class="chip c5" href="#about"><span class="ic">☺</span>About me<span class="ar">↗</span></a>
 <a class="chip c4" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener"><span class="ic">↓</span>CV<span class="ar">↗</span></a>
 </div>
 </div></header>
@@ -243,7 +244,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 <section class="band films" id="films"><div class="wrap">
 <span class="lab">Video ads</span>
 <h2>Made to be <b>watched.</b></h2>
-<p class="vsub">Client ads, my own brand and concept ads, each one labelled. Tap any to play with sound.</p>
+<p class="vsub">Tap any to play with sound.</p>
 <div class="fg" id="fg"></div>
 </div></section>
 
@@ -381,8 +382,8 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 @media(max-width:820px){.tl{padding-left:60px}.tl::before{left:19px}.st{grid-template-columns:minmax(0,1fr);gap:4px}.st .ic{left:-60px;width:40px;height:40px}.cred{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band about" id="about"><div class="wrap ab">
-<figure class="abp rv"><img src="img/sami-color.jpg" alt="Sami Shamaylih in Amman" loading="lazy"><figcaption>Amman, Jordan</figcaption></figure>
-<div class="abt rv">
+<figure class="abp"><img src="img/sami-color.jpg" alt="Sami Shamaylih in Amman" loading="lazy"><figcaption>Amman, Jordan</figcaption></figure>
+<div class="abt">
 <span class="lab">About me</span>
 <h2>Hi, I'm <b>Sami.</b></h2>
 <p class="abl">I studied film, so I think in pictures first. Then I fell for the numbers.</p>
@@ -465,7 +466,7 @@ const D=id=>`https://drive.google.com/file/d/${id}/view`;
 /* hero glow */
 {const hero=document.getElementById('top');if(!rm&&matchMedia('(pointer:fine)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')})}
 /* reveals */
-{const els=document.querySelectorAll('section .wrap>h2,section .wrap>.lab,.wk,.fm,.bc,.ad,.sw,.tbc,.st,.mapw,.cred>div,.nums>div');if(!rm){els.forEach((e,i)=>e.classList.add('rv'));const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(e=>io.observe(e))}}
+{const els=document.querySelectorAll('section .wrap>h2,section .wrap>.lab,.abp,.abt,.wk,.fm,.bc,.ad,.sw,.tbc,.st,.mapw,.cred>div,.nums>div');if(!rm){els.forEach((e,i)=>e.classList.add('rv'));const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(e=>io.observe(e))}}
 /* cursor */
 {const c=document.getElementById('cur');if(matchMedia('(pointer:fine)').matches&&!rm){addEventListener('pointermove',e=>{c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});document.addEventListener('pointerover',e=>{const t=e.target.closest('.wk,.fm,.bc,.sw,.ad');c.classList.toggle('big',!!t);c.querySelector('span').textContent=t&&t.classList.contains('fm')?'Play':'View'})}else c.remove()}
 /* campaign modal */
@@ -497,7 +498,7 @@ const h=T.map(t=>`<span><b>${t[0]}</b>${esc(t[1])}</span>`).join('');document.ge
 const F=[["launch2","The Hook Directors","Studio launch","Own brand"],["ctrl2","CTRL+ II","Esports & gaming","Client ad"],["odyssey","Arabian Odyssey","Sign-up ad","Client ad"],["quilty","Mrs. Quilty","Heirloom quilts","Concept ad"],["corner","Corner Market","Retail","Concept ad"],["cash","Cash Offer","Real estate","Concept ad"],["ctrl","CTRL+","Esports & gaming","Client ad"],["pause","PauseAI","Global advocacy","Awareness"]];
 const loopSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`/media/h-${k}.mp4`,fullSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`/media/f-${k}.mp4`,posterSrc=k=>k==='odyssey'?'img/odyssey-film.jpg':`/media/p-${k}.jpg`;
 const fg=document.getElementById('fg');
-fg.innerHTML=F.map(f=>`<button class="fm" data-v="${f[0]}" aria-label="Play ${esc(f[1])} with sound"><video class="lp" muted loop playsinline preload="none" poster="${posterSrc(f[0])}" data-src="${loopSrc(f[0])}"></video><span class="pb" aria-hidden="true"></span><span class="snd" aria-hidden="true">🔊 Tap for sound</span><span class="vt vt-${f[3].split(' ')[0].toLowerCase()}">${esc(f[3])}</span><span class="ft"><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></button>`).join('');
+fg.innerHTML=F.map(f=>`<button class="fm" data-v="${f[0]}" aria-label="Play ${esc(f[1])} with sound"><video class="lp" muted loop playsinline preload="none" poster="${posterSrc(f[0])}" data-src="${loopSrc(f[0])}"></video><span class="pb" aria-hidden="true"></span><span class="snd" aria-hidden="true">🔊 Tap for sound</span><span class="ft"><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></button>`).join('');
 const lps=[...fg.querySelectorAll('video.lp')];
 if(!rm){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});lps.forEach(v=>io.observe(v))}
 fg.addEventListener('click',e=>{const b=e.target.closest('button.fm');if(!b||b.classList.contains('playing'))return;
