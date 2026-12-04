@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Arabian Odyssey · Case study · Sami Shamaylih</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0c0d;--soft:#6b6b70;--line:#e7e7e4;--tint:#f5f5f2;--acc:#c6f432;--D:"Inter Tight",Inter,system-ui,sans-serif;--M:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#fff;color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{font-family:var(--D);letter-spacing:-.035em;line-height:1.02}
+.lab{font:500 12px var(--M);color:var(--soft);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:14px}
+mark{background:linear-gradient(transparent 58%,var(--acc) 58%);color:inherit;padding:0 .06em}
+nav{position:sticky;top:0;z-index:5;background:#ffffffe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:62px}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+nav .cv{background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px}
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(36px,5vw,64px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,104px);font-weight:200}.hero h1 b{font-weight:600}
+.hero p{font-size:clamp(18px,1.6vw,21px);color:#3a3a3e;margin-top:22px;max-width:34ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags span{font:500 12px var(--M);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.hero img{width:100%;border-radius:26px;display:block;box-shadow:0 30px 60px -30px #0006}
+.nums{background:var(--ink);color:#fff}
+.nums .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums div{padding:clamp(28px,4vw,48px) 20px;border-left:1px solid #ffffff1f}.nums div:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font:300 clamp(38px,5vw,64px)/1 var(--D);letter-spacing:-.04em;color:var(--acc)}
+.nums small{display:block;margin-top:10px;color:#ffffffb3;font-size:14px}
+sec,section{display:block;padding:clamp(56px,8vw,112px) 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px)}
+h2{font-size:clamp(32px,4.2vw,54px);font-weight:300}h2 b{font-weight:600}
+.body p+p{margin-top:16px}.body p{color:#2e2e32}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:28px}
+.facts div{background:#fff;padding:20px 22px}.facts em{display:block;font:500 11px var(--M);color:var(--soft);font-style:normal;text-transform:uppercase;letter-spacing:.05em}.facts strong{display:block;margin-top:6px;font-weight:600;font-size:16px;line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.st{background:var(--tint);border-radius:22px;padding:28px}
+.st i{font:500 13px var(--M);font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--acc)}
+.st h3{font-size:24px;font-weight:600;margin:18px 0 8px}.st p{color:#3a3a3e;font-size:16px}
+.gal{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:16px;margin-top:40px}
+.gal figure{margin:0}.gal img{width:100%;display:block;border-radius:18px;border:1px solid var(--line)}
+.gal figcaption{font:500 12px var(--M);color:var(--soft);margin-top:10px}
+.funnel{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.funnel span{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-weight:600}
+.funnel i{font-style:normal;color:var(--soft)}
+.funnel span.hl{background:var(--acc);border-color:var(--acc)}
+.end{background:var(--ink);color:#fff;text-align:center;border:0}
+.end h2{font-size:clamp(34px,5vw,64px)}
+.end .b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.end a{text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;background:var(--acc);color:var(--ink)}
+.end a.alt{background:transparent;color:#fff;border:1px solid #ffffff40}
+.mp{background:var(--ink);color:#fff;border:0}.mp .lab{color:#ffffff80}.plg{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff1f;border-radius:22px;overflow:hidden;margin-top:40px}.pl{background:#151517;padding:28px}.pl em{display:block;font:500 12px var(--M);font-style:normal;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}.pl div{color:#ffffffd9;font-size:16px}.pl b{color:#fff}.pl ul{margin:8px 0 0 18px}.pl li{margin:4px 0}@media(max-width:860px){.plg{grid-template-columns:1fr}}
+ul.sk{list-style:none;margin-top:8px}ul.sk li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:14px}ul.sk li:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:9px;box-shadow:0 0 0 3px #0c0c0d}
+@media(max-width:860px){.hero,.two{grid-template-columns:1fr}.nums .w{grid-template-columns:repeat(2,1fr)}.nums div:nth-child(3){border-left:0;padding-left:0}.nums div{border-top:1px solid #ffffff1f}.steps{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.gal{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+.mp{background:var(--ink);color:#fff;border:0}.mp .lab{color:#ffffff80}
+.plg{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff1f;border-radius:22px;overflow:hidden;margin-top:40px}
+.pl{background:#151517;padding:28px}.pl em{display:block;font:500 12px var(--M);font-style:normal;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.pl div{color:#ffffffd9;font-size:16px}.pl b{color:#fff}.pl ul{margin:8px 0 0 18px}.pl li{margin:4px 0}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:26px;padding:16px 20px;border:1px dashed #cfcfcb;border-radius:16px;color:#3a3a3e;font-size:15px;max-width:70ch}
+.note:before{content:"+";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);font-weight:700;color:var(--ink)}
+.gal[style*="--n:1"]{max-width:560px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.more a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.more a:hover{background:var(--tint)}.more em{display:block;font:500 11px var(--M);font-style:normal;color:var(--soft);text-transform:uppercase}.more b{display:block;margin-top:4px;font-family:var(--D);font-size:20px;letter-spacing:-.02em}
+@media(max-width:860px){.plg{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="w"><a href="../#work">← Sami Shamaylih</a><a class="cv" href="../Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV</a></div></nav>
+<header class="w hero"><div><span class="lab">Case study · Social experiment · Amman</span><h1>Arabian <b>Odyssey</b></h1><p>A cultural social experiment that got strangers to pay to take part, filled in under two weeks with curiosity-led ads.</p><div class="tags"><span>Concept</span><span>Narrative direction</span><span>Meta ads</span><span>WhatsApp funnel</span></div></div><img src="img/od-ad.jpg" alt="Arabian Odyssey"></header>
+<div class="nums"><div class="w"><div><b>1M+</b><small>video views</small></div><div><b>162</b><small>leads</small></div><div><b>140</b><small>sign-ups in under 2 weeks</small></div><div><b>$0.16</b><small>per conversation started</small></div></div></div>
+<section><div class="w two"><div><span class="lab">The brief</span><h2>What it <b>had to do</b></h2></div><div class="body"><p>Arabian Odyssey brought Arabs and foreign residents together to try Arab food, objects and traditions <mark>for the very first time</mark>, on camera, for a YouTube social-experiment series.</p><p>Participants paid a <b>10 JOD entry fee</b>, which turned a free event into a committed experience. My job: the concept, the narrative, the ads and the sign-up funnel.</p><div class="facts"><div><em>Market</em><strong>Jordan · Amman</strong></div><div><em>Channels</em><strong>Paid &amp; organic social, WhatsApp, landing page</strong></div><div><em>Entry</em><strong>10 JOD paid by each participant</strong></div><div><em>Role</em><strong>Concept, messaging, ads, funnel</strong></div></div></div></div></section>
+<section><div class="w two"><div><span class="lab">The challenge</span><h2>The <b>hard part</b></h2></div><div class="body"><p>Nobody had seen anything like it. The idea needed <mark>explaining without over-explaining</mark>, and intrigue without confusion.</p><p>And people had to trust it enough to pay to show up.</p></div></div></section>
+<section style="background:var(--tint)"><div class="w"><span class="lab">The approach</span><h2>How I <b>ran it</b></h2><div class="steps"><div class="st" style="background:#fff"><i>01</i><h3>Lead with curiosity</h3><p>Ads asked &quot;What is this?&quot; instead of explaining everything. The full story came after the click.</p></div><div class="st" style="background:#fff"><i>02</i><h3>A moment, not a challenge</h3><p>Framed as a shared cultural moment: locals teaching foreigners, both learning from each other.</p></div><div class="st" style="background:#fff"><i>03</i><h3>Talk, don&#x27;t broadcast</h3><p>Short narrative invitations and voice notes on WhatsApp and Instagram built anticipation one-to-one.</p></div><div class="st" style="background:#fff"><i>04</i><h3>A simple paid funnel</h3><p>A light screening step, then payment and sign-up in one simple flow.</p></div></div><div class="funnel"><span class="">Curiosity ad</span><i>→</i><span class="">Chat on WhatsApp / IG</span><i>→</i><span class="">Screening</span><i>→</i><span class="hl">10 JOD paid</span></div></div></section>
+<section class="mp"><div class="w"><span class="lab">The plan</span><h2>The <b>planning</b> behind it</h2><div class="plg"><div class="pl"><em>Audience</em><div><ul><li><b>Foreign residents</b> in Amman curious about Arab culture</li><li><b>Locals</b> happy to share and teach</li></ul>Two sides of one experience, reached with the same invitation.</div></div><div class="pl"><em>Objective</em><div>Meta ads optimised for <b>messaging conversations</b>, not clicks, so every lead landed in a real chat.</div></div><div class="pl"><em>Budget</em><div>Tested small: <b>$25.77 over 6 days</b> started <b>160 conversations</b> at $0.16 each.</div></div><div class="pl"><em>Message pillars</em><div>Curiosity · Inclusivity · Belonging · Experience. Core line: <b>Discover, taste, and experience something new. Together.</b></div></div></div></div></section>
+<section><div class="w"><span class="lab">The creative</span><h2>The <b>ads</b></h2><div class="gal" style="--n:3"><figure><img src="img/od-ad.jpg" alt="Experiment still" loading="lazy"><figcaption>Experiment still</figcaption></figure><figure><img src="img/od-studio.jpg" alt="In the studio" loading="lazy"><figcaption>In the studio</figcaption></figure><figure><img src="img/od-film.jpg" alt="Sign-up video ad · Arabic" loading="lazy"><figcaption>Sign-up video ad · Arabic</figcaption></figure></div><p class="note">A selection only. The campaign ran many more creatives, statics, videos and stories, across its life.</p></div></section>
+<section><div class="w"><span class="lab">The results</span><h2>140 people <b>paid to join</b></h2><div class="body" style="max-width:62ch;margin-top:20px"><p>The campaign generated <mark>162 leads and 140 sign-ups in under two weeks</mark>, each paying the 10 JOD entry fee. Posts reached 8,114 people with 2.9K engagements, and the series passed <mark>1M+ views</mark>.</p><p>Straight from Meta Ads Manager:</p></div><div class="gal" style="--n:1"><figure><img src="img/od-results.jpg" alt="160 conversations · $0.16 each · $25.77 over 6 days" loading="lazy"><figcaption>160 conversations · $0.16 each · $25.77 over 6 days</figcaption></figure></div></div></section>
+<section><div class="w two"><div><span class="lab">What it shows</span><h2>Why it <b>matters</b></h2></div><ul class="sk"><li>I can get people to pay for an idea that didn&#x27;t exist yet.</li><li>I spend small and smart: 160 conversations for under $26.</li><li>I build the whole path, from ad to chat to payment.</li></ul></div></section>
+<section><div class="w"><span class="lab">More case studies</span><div class="more"><a href="wadi-rum.html"><em>Campaign &amp; creative</em><b>Wadi Rum Film Camp</b></a><a href="sound-portrait.html"><em>Gift brand I launched</em><b>Sound Portrait</b></a><a href="startup-project.html"><em>Community launch · MENA</em><b>The Startup Project</b></a></div></div></section>
+<section class="end"><div class="w"><span class="lab" style="color:#ffffff80">Next</span><h2>Want results like this?</h2><div class="b"><a href="../#contact">Get in touch</a><a class="alt" href="../#work">See more work</a></div></div></section>
+</body></html>
