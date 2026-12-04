@@ -10,6 +10,7 @@ CSS += """
 .note:before{content:"+";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);font-weight:700;color:var(--ink)}
 .gal[style*="--n:1"]{max-width:560px}
 .more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.more a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.more a:hover{background:var(--tint)}.more em{display:block;font:500 11px var(--M);font-style:normal;color:var(--soft);text-transform:uppercase}.more b{display:block;margin-top:4px;font-family:var(--D);font-size:20px;letter-spacing:-.02em}
+.lk{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.lk a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff}.lk a+a{background:transparent;color:var(--ink);border:1px solid #cfcfcb}
 @media(max-width:860px){.plg{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
 """
 e = html.escape
@@ -27,6 +28,7 @@ def page(d, i):
     pl = "".join(f'<div class="pl"><em>{e(a)}</em><div>{b}</div></div>' for a, b in d["plan"])
     sk = "".join(f"<li>{e(x)}</li>" for x in d["shows"])
     tg = "".join(f"<span>{e(x)}</span>" for x in d["tags"])
+    lk = ("<div class=\"lk\">" + "".join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in d["links"]) + "</div>") if d.get("links") else ""
     gal = d.get("gal", [])
     n = d.get("galn", min(3, max(1, len(gal))))
     note = d.get("note", DEFNOTE)
@@ -42,7 +44,7 @@ def page(d, i):
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <nav><div class="w"><a href="../#work">← Sami Shamaylih</a><a class="cv" href="../Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV</a></div></nav>
-<header class="w hero"><div><span class="lab">Case study · {e(d['kicker'])}</span><h1>{d['h1']}</h1><p>{e(d['lede'])}</p><div class="tags">{tg}</div></div><img src="img/{d['hero']}" alt="{e(d['title'])}"></header>
+<header class="w hero"><div><span class="lab">Case study · {e(d['kicker'])}</span><h1>{d['h1']}</h1><p>{e(d['lede'])}</p><div class="tags">{tg}</div>{lk}</div><img src="img/{d['hero']}" alt="{e(d['title'])}"></header>
 <div class="nums"><div class="w">{nm}</div></div>
 <section><div class="w two"><div><span class="lab">The brief</span><h2>What it <b>had to do</b></h2></div><div class="body">{d['brief']}<div class="facts">{fc}</div></div></div></section>
 <section><div class="w two"><div><span class="lab">The challenge</span><h2>The <b>hard part</b></h2></div><div class="body">{d['challenge']}</div></div></section>

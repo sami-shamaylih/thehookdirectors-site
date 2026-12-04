@@ -2,6 +2,7 @@ ODY = dict(slug="arabian-odyssey", title="Arabian Odyssey", kicker="Social exper
  h1="Arabian <b>Odyssey</b>",
  lede="A cultural social experiment that got strangers to pay to take part, filled in under two weeks with curiosity-led ads.",
  tags=["Concept", "Narrative direction", "Meta ads", "WhatsApp funnel"], hero="od-ad.jpg",
+ links=[("Watch on TikTok", "https://vt.tiktok.com/ZSsdvPcT2/"), ("Instagram", "https://www.instagram.com/arabianodyssey/")],
  nums=[("1M+", "video views"), ("162", "leads"), ("140", "sign-ups in under 2 weeks"), ("$0.16", "per conversation started")],
  brief="<p>Arabian Odyssey brought Arabs and foreign residents together to try Arab food, objects and traditions <mark>for the very first time</mark>, on camera, for a YouTube social-experiment series.</p><p>Participants paid a <b>10 JOD entry fee</b>, which turned a free event into a committed experience. My job: the concept, the narrative, the ads and the sign-up funnel.</p>",
  facts=[("Market", "Jordan · Amman"), ("Channels", "Paid & organic social, WhatsApp, landing page"), ("Entry", "10 JOD paid by each participant"), ("Role", "Concept, messaging, ads, funnel")],
