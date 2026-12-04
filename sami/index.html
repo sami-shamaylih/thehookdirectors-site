@@ -31,7 +31,20 @@ mark{background:linear-gradient(transparent 58%,var(--acc) 58%);color:inherit;pa
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:999px;white-space:nowrap;border:1px solid var(--ink)}
 .btn.alt{background:transparent;color:var(--ink);border-color:#cfcfcb}
 .btn:hover{background:#2a2a2d}.btn.alt:hover{background:var(--tint)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.cur{position:fixed;left:0;top:0;z-index:99;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--acc);pointer-events:none;display:grid;place-items:center;font:700 11px Inter,sans-serif;color:#0c0c0d;transition:width .25s,height .25s,margin .25s;mix-blend-mode:normal}
+.cur.big{width:78px;height:78px;margin:-39px 0 0 -39px}.cur span{opacity:0;transition:opacity .2s}.cur.big span{opacity:1}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+.md{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#0c0c0dcc;backdrop-filter:blur(8px);padding:16px}.md.on{display:grid}
+.mdb{position:relative;width:min(920px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mdb img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.mdt{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.mdt h3{font-size:clamp(26px,3vw,36px);font-weight:600}
+.mdt dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px 14px;font-size:15px}.mdt dt{font:500 12px var(--M);color:var(--soft);padding-top:2px}
+.mdt .r{display:flex;flex-wrap:wrap;gap:8px}.mdt .r span{background:var(--acc);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.mdx{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 14px #0003;z-index:2}
+@media(max-width:700px){.mdb{grid-template-columns:minmax(0,1fr)}.mdb img{min-height:0;aspect-ratio:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ch{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -40,6 +53,7 @@ mark{background:linear-gradient(transparent 58%,var(--acc) 58%);color:inherit;pa
 nav{position:sticky;top:0;z-index:9;background:#ffffffe6;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{font-family:var(--D);font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo .av{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:42% 40%;border:2px solid var(--acc)}
 .logo i{width:10px;height:10px;border-radius:50%;background:var(--acc);outline:1.5px solid var(--ink)}
 nav ul{display:flex;gap:26px;list-style:none;font-size:15px;color:var(--soft)}
 nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
@@ -50,19 +64,20 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 @media(max-width:820px){nav ul{display:none}}
 </style>
 <nav id="nav"><div class="wrap">
-<a class="logo" href="#top"><i></i>Sami Shamaylih</a>
+<a class="logo" href="#top"><img class="av" src="img/sami-circle.jpg" alt="" width="34" height="34">Sami Shamaylih</a>
 <ul><li><a href="#work">Work</a></li><li><a href="#films">Films</a></li><li><a href="#ads">Ads</a></li><li><a href="#sites">Websites</a></li><li><a href="#world">Markets</a></li><li><a href="#tools">Toolkit</a></li><li><a href="#story">Story</a></li></ul>
 <a class="btn" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV ↓</a>
 </div></nav>
 
 <style>
-.hero{padding-block:clamp(40px,6vw,96px) clamp(48px,6vw,96px);overflow:hidden}
+.hero{position:relative;--mx:70%;--my:40%;background:radial-gradient(600px circle at var(--mx) var(--my),#c6f43226,transparent 60%);padding-block:clamp(40px,6vw,96px) clamp(48px,6vw,96px);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
 .avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#3d3d41;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:22px}
 .avail i{width:8px;height:8px;border-radius:50%;background:#2fbf4a;box-shadow:0 0 0 4px #2fbf4a22}
 .hero h1{font-size:clamp(56px,7.4vw,112px);font-weight:700;line-height:.94;letter-spacing:-.05em}
 .role{font-family:var(--D);font-size:clamp(24px,2.6vw,36px);font-weight:300;letter-spacing:-.025em;line-height:1.15;margin-top:14px}
 .role b{font-weight:600;background:linear-gradient(transparent 62%,var(--acc) 62%)}
+.half{font:500 13px var(--M);color:#8a8a8f;margin-top:10px}
 .lede{font-size:clamp(17px,1.5vw,19px);color:#55555a;max-width:30em;margin:18px 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .cert{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
@@ -72,6 +87,11 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 .cert b{display:block;font-size:15px;font-weight:600}
 .cert span{display:block;font-size:14px;color:var(--soft)}
 .port{position:relative;width:min(100%,500px);aspect-ratio:1;margin:0 auto}
+.port{isolation:isolate}
+.port .headimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;animation:fl 6s ease-in-out infinite}
+.port .halo{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,#c6f43255,transparent 68%);filter:blur(10px);z-index:-1}
+.tag2{position:absolute;top:-2%;font:600 12px var(--M);letter-spacing:.12em;text-transform:uppercase;color:#8a8a8f}.tag2.tl{left:8%}.tag2.tr2{right:8%;color:#7f9a12}
+@keyframes fl{50%{transform:translateY(-12px)}}
 .port .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ink)}
 .port .ring2{position:absolute;inset:-5%;border-radius:50%;border:1px dashed #cfcfca}
 .port .pic{position:absolute;inset:4%;border-radius:50%;overflow:hidden;background:var(--tint)}
@@ -86,20 +106,22 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 .c1{top:6%;right:-4%}.c2{top:42%;left:-12%;animation-delay:-1.2s}.c3{bottom:8%;right:-2%;animation-delay:-2.5s}.c4{bottom:-3%;left:16%;animation-delay:-3.6s}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.port{order:-1;width:min(76vw,400px);margin:10px auto 26px}.c2{left:-6%}.c1{right:-2%}}
-@media(max-width:560px){.chip{font-size:13px;padding:6px 12px 6px 6px;gap:7px}.chip .ic{width:26px;height:26px;font-size:12px}.c2{left:-9%}.c4{left:8%}.btns .btn{flex:1;justify-content:center}.hero h1{font-size:clamp(50px,14.5vw,76px)}}
+@media(max-width:560px){.tag2{display:none}.chip{font-size:13px;padding:6px 12px 6px 6px;gap:7px}.chip .ic{width:26px;height:26px;font-size:12px}.c2{left:-9%}.c4{left:8%}.btns .btn{flex:1;justify-content:center}.hero h1{font-size:clamp(50px,14.5vw,76px)}}
+.ch{display:inline-block;opacity:0;transform:translateY(.35em);animation:up .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
 </style>
 <header class="hero" id="top"><div class="wrap">
 <div>
 <span class="avail"><i></i>Open to work · Amman or remote</span>
-<h1>Sami Shamaylih</h1>
+<h1 id="nm">Sami Shamaylih</h1>
 <p class="role">Media Buyer &amp; <b>Creative Strategist</b></p>
+<p class="half">Half strategist. Half storyteller.</p>
 <p class="lede">I write the hook, make the ad, buy the media and read the numbers.</p>
 <div class="btns"><a class="btn" href="#work">See the results</a><a class="btn alt" href="#contact">Get in touch</a></div>
 <div class="cert"><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="sc" d="M50,50 m-31,0 a31,31 0 1,1 62,0 a31,31 0 1,1 -62,0"/></defs><polygon points="98.00,50.00 94.12,55.81 96.36,62.42 91.11,67.03 91.57,74.00 85.30,77.09 83.94,83.94 77.09,85.30 74.00,91.57 67.03,91.11 62.42,96.36 55.81,94.12 50.00,98.00 44.19,94.12 37.58,96.36 32.97,91.11 26.00,91.57 22.91,85.30 16.06,83.94 14.70,77.09 8.43,74.00 8.89,67.03 3.64,62.42 5.88,55.81 2.00,50.00 5.88,44.19 3.64,37.58 8.89,32.97 8.43,26.00 14.70,22.91 16.06,16.06 22.91,14.70 26.00,8.43 32.97,8.89 37.58,3.64 44.19,5.88 50.00,2.00 55.81,5.88 62.42,3.64 67.03,8.89 74.00,8.43 77.09,14.70 83.94,16.06 85.30,22.91 91.57,26.00 91.11,32.97 96.36,37.58 94.12,44.19" fill="#0c0c0d"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c6f432" stroke-width="1.2"/><circle cx="50" cy="50" r="22" fill="#c6f432"/><text font-family="JetBrains Mono,monospace" font-size="6.6" font-weight="700" fill="#fff" letter-spacing=".6"><textPath href="#sc" textLength="190">CERTIFIED · DIGITAL MARKETING &amp; AI ·</textPath></text><path d="M40 50.5l6.5 6.5 13-14" fill="none" stroke="#0c0c0d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Certified in Digital Marketing &amp; AI</b><span>Relevancy Agency · Google Premier Partner</span><span class="also">Also certified: Google Ads · HubSpot</span></div></div>
 </div>
 <div class="port">
-<span class="ring2"></span><span class="blob"></span><span class="ring"></span>
-<div class="pic"><img src="img/sami-circle.jpg" alt="Sami Shamaylih" width="900" height="900" fetchpriority="high"></div>
+<span class="halo" aria-hidden="true"></span><img class="headimg" src="img/brain-head.jpg" alt="Cartoon of Sami with a split brain: strategy on one side, creativity on the other" width="1000" height="1000" fetchpriority="high"><span class="tag2 tl">Strategy</span><span class="tag2 tr2">Creativity</span>
 <a class="chip c1" href="#work"><span class="ic">★</span>Campaigns<span class="ar">↗</span></a>
 <a class="chip c2" href="#films"><span class="ic">▶</span>Films<span class="ar">↗</span></a>
 <a class="chip c3" href="#ads"><span class="ic">◼</span>Ads<span class="ar">↗</span></a>
@@ -162,37 +184,14 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 <span class="lab">Selected work</span>
 <h2>Campaigns that <b>moved people.</b></h2>
 <div class="work">
-<a class="wk w1 cab" href="https://drive.google.com/file/d/1xWBxTWn-wddkGHjJs-NXxCCDbmWFZ6F5/view" target="_blank" rel="noopener"><img src="img/cab-1.jpg" alt="Cairo Amman Bank savings prizes campaign ad" loading="lazy" style="object-position:50% 72%"><span class="go">↗</span><div class="in"><span class="k">Banking · Jan – Jun 2026 · strategy, media buying &amp; agency direction</span><h3>Cairo Amman Bank</h3><div class="r"><span>150M+ views</span><span>100K+ clicks</span><span>$100K Meta budget</span><em>Campaign target hit in 6 months</em></div></div></a>
-<a class="wk w2" href="https://drive.google.com/file/d/16FFnXAtSrt3H-krCCqU_HXj7POWbHbyq/view" target="_blank" rel="noopener"><img src="img/odyssey-ad.jpg" alt="Arabian Odyssey ad: two strangers tasting Arab food in a white studio" loading="lazy" style="object-position:50% 0%"><span class="go">↗</span><div class="in"><span class="k">Social experiment · Amman</span><h3>Arabian Odyssey</h3><div class="r"><span>1M+ views</span><span>140 sign-ups</span><em>Under 2 weeks</em></div></div></a>
-<a class="wk w3" href="https://drive.google.com/file/d/1J_FoFrl5pYtW2ROfv8P8S02pBQ4E3t0g/view" target="_blank" rel="noopener"><img src="img/startup.jpg" alt="The Startup Festival ad" loading="lazy"><span class="go">↗</span><div class="in"><span class="k">Community launch</span><h3>The Startup Project</h3><div class="r"><span>190+ sign-ups</span><em>Founders &amp; volunteers</em></div></div></a>
-<a class="wk w3" href="#ads"><img src="img/wadirum.jpg" alt="Wadi Rum Cinematography Camp ad" loading="lazy" style="object-position:50% 20%"><span class="go">↗</span><div class="in"><span class="k">Campaign &amp; creative</span><h3>Wadi Rum Film Camp</h3><div class="r"><span>40 sign-ups</span><span>200K+ views</span><em>500+ link clicks</em></div></div></a>
-<a class="wk w3" href="#contact"><img src="img/soundportrait.jpg" alt="Sound Portrait ad: a framed photo with a QR code that plays a personal song" loading="lazy"><span class="go">↗</span><div class="in"><span class="k">Gift brand I launched</span><h3>Sound Portrait</h3><div class="r"><span>720K+ views</span><span>2.1K link clicks</span><em>Paid orders</em></div></div></a>
-<a class="wk w7" href="https://tajroba.app" target="_blank" rel="noopener"><img src="img/tajroba-stairs.jpg" alt="Tajroba ad over Amman's stairs" loading="lazy"><span class="go">↗</span><div class="in"><span class="k">MVP app I designed &amp; built</span><h3>Tajroba</h3><div class="r"><span>MVP live</span><em>Funding application submitted</em></div></div></a>
-<a class="wk w8 tr" href="https://drive.google.com/file/d/1npk5_0tvUwrYbqx_9Lk86fTLKGLkpb7U/view" target="_blank" rel="noopener"><svg id="dots" aria-hidden="true"></svg><span class="go">↗</span><div class="in"><span class="k">Training · USAID × Iqlaa</span><h3>I trained the trainers</h3><div class="r"><span>20 consultants</span><em>→ 200 businesses</em></div></div></a>
+<a data-k="cab" class="wk w1 cab" href="https://drive.google.com/file/d/1xWBxTWn-wddkGHjJs-NXxCCDbmWFZ6F5/view" target="_blank" rel="noopener"><img src="img/cab-1.jpg" alt="Cairo Amman Bank savings prizes campaign ad" loading="lazy" style="object-position:50% 72%"><span class="go">↗</span><div class="in"><span class="k">Banking · Jan – Jun 2026 · strategy, media buying &amp; agency direction</span><h3>Cairo Amman Bank</h3><div class="r"><span>150M+ views</span><span>100K+ clicks</span><span>$100K Meta budget</span><em>Campaign target hit in 6 months</em></div></div></a>
+<a data-k="odyssey" class="wk w2" href="https://drive.google.com/file/d/16FFnXAtSrt3H-krCCqU_HXj7POWbHbyq/view" target="_blank" rel="noopener"><img src="img/odyssey-ad.jpg" alt="Arabian Odyssey ad: two strangers tasting Arab food in a white studio" loading="lazy" style="object-position:50% 0%"><span class="go">↗</span><div class="in"><span class="k">Social experiment · Amman</span><h3>Arabian Odyssey</h3><div class="r"><span>1M+ views</span><span>140 sign-ups</span><em>Under 2 weeks</em></div></div></a>
+<a data-k="startup" class="wk w3" href="https://drive.google.com/file/d/1J_FoFrl5pYtW2ROfv8P8S02pBQ4E3t0g/view" target="_blank" rel="noopener"><img src="img/startup.jpg" alt="The Startup Festival ad" loading="lazy"><span class="go">↗</span><div class="in"><span class="k">Community launch</span><h3>The Startup Project</h3><div class="r"><span>190+ sign-ups</span><em>Founders &amp; volunteers</em></div></div></a>
+<a data-k="wadirum" class="wk w3" href="#ads"><img src="img/wadirum.jpg" alt="Wadi Rum Cinematography Camp ad" loading="lazy" style="object-position:50% 20%"><span class="go">↗</span><div class="in"><span class="k">Campaign &amp; creative</span><h3>Wadi Rum Film Camp</h3><div class="r"><span>40 sign-ups</span><span>200K+ views</span><em>500+ link clicks</em></div></div></a>
+<a data-k="sound" class="wk w3" href="#contact"><img src="img/soundportrait.jpg" alt="Sound Portrait ad: a framed photo with a QR code that plays a personal song" loading="lazy"><span class="go">↗</span><div class="in"><span class="k">Gift brand I launched</span><h3>Sound Portrait</h3><div class="r"><span>720K+ views</span><span>2.1K link clicks</span><em>Paid orders</em></div></div></a>
+<a data-k="tajroba" class="wk w7" href="https://tajroba.app" target="_blank" rel="noopener"><img src="img/tajroba-stairs.jpg" alt="Tajroba ad over Amman's stairs" loading="lazy"><span class="go">↗</span><div class="in"><span class="k">MVP app I designed &amp; built</span><h3>Tajroba</h3><div class="r"><span>MVP live</span><em>Funding application submitted</em></div></div></a>
+<a data-k="training" class="wk w8 tr" href="https://drive.google.com/file/d/1npk5_0tvUwrYbqx_9Lk86fTLKGLkpb7U/view" target="_blank" rel="noopener"><svg id="dots" aria-hidden="true"></svg><span class="go">↗</span><div class="in"><span class="k">Training · USAID × Iqlaa</span><h3>I trained the trainers</h3><div class="r"><span>20 consultants</span><em>→ 200 businesses</em></div></div></a>
 </div>
-</div></section>
-
-<style>
-.brain{background:#fff;border-block:1px solid var(--line)}
-.bz{margin-top:clamp(20px,3vw,40px)}
-.headw{position:relative;max-width:1040px;margin:0 auto;animation:fl 6s ease-in-out infinite}
-.hd-img{position:absolute;left:17.58%;width:64.84%;top:0;height:auto;mix-blend-mode:multiply}
-.hsv{position:relative;width:100%;height:auto;display:block;overflow:visible}
-@keyframes fl{50%{transform:translateY(-14px)}}
-.ann path{fill:none;stroke:#0c0c0d;stroke-width:3;stroke-dasharray:2000;stroke-dashoffset:2000;transition:stroke-dashoffset 1.2s ease}
-.ann circle{fill:#c6f432;stroke:#0c0c0d;stroke-width:4}
-.ann text{font-family:Inter,sans-serif;font-weight:600;font-size:40px;fill:#0c0c0d}
-.bz.on .ann path{stroke-dashoffset:0}
-.ann.r path{stroke:#7f9a12}
-.hsv .side{font:600 30px "JetBrains Mono",monospace;letter-spacing:4px;fill:#8a8a8f}
-.hsv .side.rt{fill:#7f9a12}
-@media(max-width:700px){.ann text{font-size:58px}.hsv .side{font-size:40px}}
-.hint{text-align:center;font-size:13px;color:var(--soft);margin-top:12px}
-</style>
-<section class="band brain" id="me"><div class="wrap">
-<span class="lab">How my head works</span>
-<h2>Half strategist. <b>Half storyteller.</b></h2>
-<div class="bz"><div class="headw"><img class="hd-img" src="img/brain-head.jpg" alt="" width="1000" height="1000" loading="lazy"><svg viewBox="-340 0 1934 1254" class="hsv" role="img" aria-label="Cartoon of Sami with a split brain: strategy on the left, creativity on the right"><g class="ann l"><path d="M60,250 L430,380"/><circle cx="430" cy="380" r="9"/><text x="-330" y="262" text-anchor="start">Data &amp; reporting</text></g><g class="ann l"><path d="M-80,470 L515,440"/><circle cx="515" cy="440" r="9"/><text x="-330" y="482" text-anchor="start">Targeting</text></g><g class="ann l"><path d="M80,690 L520,290"/><circle cx="520" cy="290" r="9"/><text x="-330" y="702" text-anchor="start">Systems &amp; funnels</text></g><g class="ann r"><path d="M1290,240 L745,280"/><circle cx="745" cy="280" r="9"/><text x="1584" y="252" text-anchor="end">Ideas &amp; hooks</text></g><g class="ann r"><path d="M1290,460 L735,400"/><circle cx="735" cy="400" r="9"/><text x="1584" y="472" text-anchor="end">Film &amp; video</text></g><g class="ann r"><path d="M1290,680 L855,470"/><circle cx="855" cy="470" r="9"/><text x="1584" y="692" text-anchor="end">Design &amp; AI</text></g><text class="side" x="-330" y="120">STRATEGY</text><text class="side rt" x="1584" y="120" text-anchor="end">CREATIVITY</text></svg></div></div>
 </div></section>
 
 <style>
@@ -417,12 +416,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 <footer><div class="wrap"><span>© 2026 Sami Shamaylih · Amman, Jordan</span><a href="/">The Hook Directors</a></div></footer>
 
+<div class="md" id="md" role="dialog" aria-modal="true" aria-label="Campaign details"><div class="mdb"><button class="mdx" id="mdx" aria-label="Close">×</button><img id="mdi" alt=""><div class="mdt" id="mdt"></div></div></div>
+<div class="cur" id="cur" aria-hidden="true"><span>View</span></div>
 <script>
 {
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=id=>`https://drive.google.com/file/d/${id}/view`;
 
+/* name letters */
+{const h=document.getElementById('nm');if(!rm){const t=h.textContent;h.innerHTML=t.split(' ').map((w,wi)=>'<span style="white-space:nowrap;display:inline-block">'+[...w].map((c,i)=>`<span class="ch" style="animation-delay:${(wi*5+i)*45}ms">${c}</span>`).join('')+'</span>').join(' ')}}
+/* hero glow */
+{const hero=document.getElementById('top');if(!rm&&matchMedia('(pointer:fine)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')})}
+/* reveals */
+{const els=document.querySelectorAll('section .wrap>h2,section .wrap>.lab,.wk,.fm,.bc,.ad,.sw,.tbc,.st,.mapw,.cred>div,.nums>div');if(!rm){els.forEach((e,i)=>e.classList.add('rv'));const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(e=>io.observe(e))}}
+/* cursor */
+{const c=document.getElementById('cur');if(matchMedia('(pointer:fine)').matches&&!rm){addEventListener('pointermove',e=>{c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});document.addEventListener('pointerover',e=>{const t=e.target.closest('.wk,.fm,.bc,.sw,.ad');c.classList.toggle('big',!!t);c.querySelector('span').textContent=t&&t.classList.contains('fm')?'Play':'View'})}else c.remove()}
+/* campaign modal */
+{const DOC=id=>`https://drive.google.com/file/d/${id}/view`;
+const MD={cab:["Cairo Amman Bank","img/cab-1.jpg","Get students and savers to download and use the bank's app","Strategy, targeting across Meta and Google/YouTube, budget optimisation, reporting to senior management, directing the external agency",["150M+ views","100K+ clicks","$100K budget","Target hit in 6 months"],DOC("1xWBxTWn-wddkGHjJs-NXxCCDbmWFZ6F5"),"Read the case study"],
+odyssey:["Arabian Odyssey","img/odyssey-ad.jpg","Fill a YouTube social-experiment series with paid participants in Amman","Concept, ad creative, paid social and sign-up funnel",["1M+ views","140 sign-ups","Under 2 weeks"],DOC("16FFnXAtSrt3H-krCCqU_HXj7POWbHbyq"),"Read the case study"],
+startup:["The Startup Project","img/startup.jpg","Sign up founders and volunteers for The Startup Festival","Brand, ad creative, paid campaigns and sign-up flow",["190+ sign-ups","Founders & volunteers"],DOC("1J_FoFrl5pYtW2ROfv8P8S02pBQ4E3t0g"),"Read the case study"],
+wadirum:["Wadi Rum Film Camp","img/wadirum.jpg","Fill an advanced cinematography camp in Wadi Rum","Campaign strategy, ad creative and paid social",["40 sign-ups","200K+ views","500+ link clicks"],"",""],
+sound:["Sound Portrait","img/soundportrait.jpg","Launch a personalised song-and-frame gift brand","Brand, product, ad creative and paid social on Facebook and Instagram",["720K+ views","2.1K link clicks","Paid orders"],"",""],
+tajroba:["Tajroba","img/tajroba-stairs.jpg","Help people in Jordan find events happening around them, on one map","Designed and built the MVP, brand and launch content; funding application submitted",["MVP live"],"https://tajroba.app","Open the app"],
+training:["USAID × Iqlaa","img/education.jpg","Help 200 Jordanian businesses sell online","Trained and coached 20 consultants in digital marketing and landing pages",["20 consultants","200 businesses"],DOC("1npk5_0tvUwrYbqx_9Lk86fTLKGLkpb7U"),"Read the case study"]};
+const md=document.getElementById('md'),mi=document.getElementById('mdi'),mt=document.getElementById('mdt');let last;
+const open=k=>{const d=MD[k];if(!d)return;mi.src=d[1];mi.alt=d[0];mt.innerHTML=`<span class="lab" style="margin:0">Campaign</span><h3>${esc(d[0])}</h3><dl><dt>Goal</dt><dd>${esc(d[2])}</dd><dt>My role</dt><dd>${esc(d[3])}</dd></dl><div class="r">${d[4].map(x=>`<span>${esc(x)}</span>`).join('')}</div>${d[5]?`<a class="btn" href="${d[5]}" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:6px">${esc(d[6])} ↗</a>`:''}`;md.classList.add('on');document.body.style.overflow='hidden';document.getElementById('mdx').focus()};
+const close=()=>{md.classList.remove('on');document.body.style.overflow='';last&&last.focus()};
+document.querySelectorAll('.wk[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();last=a;open(a.dataset.k)}));
+document.getElementById('mdx').onclick=close;md.addEventListener('click',e=>{if(e.target===md)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&md.classList.contains('on'))close()})}
 /* count up */
 const nums=document.querySelectorAll('#nums b');
 if(!rm){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,n=+b.dataset.n,suf=b.dataset.s;let t0;const step=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);b.textContent=b.dataset.p+Math.round(n*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);setTimeout(()=>{b.textContent=b.dataset.p+n+suf},1500)})},{threshold:.5});nums.forEach(b=>io.observe(b))}
@@ -464,8 +487,6 @@ const T=[["2014 – 2019","film","BA, TV, Cinema & Radio","Girne American Univer
 ["2026 – now","spark","Founder","The Hook Directors","My remote ad studio: static and video ads from concept to final edit."],
 ["Now","phone","Builder","Tajroba","An experiences app for Amman, built as an MVP and submitted for funding."]];
 document.getElementById('tl').innerHTML=T.map((t,i)=>`<div class="st${i>=T.length-2?' now':''}"><span class="ic"><svg viewBox="0 0 24 24">${IC[t[1]]}</svg></span><time>${esc(t[0])}</time><h3>${esc(t[2])}<small><i>${esc(t[3])}</i></small></h3><p>${esc(t[4])}</p></div>`).join('');
-/* brain annotations */
-{const bz=document.querySelector('.bz');if(rm){bz.classList.add('on')}else{const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){bz.classList.add('on');io.disconnect()}},{threshold:.15});io.observe(bz)}}
 /* beyond */
 const B=[["AI show","Hairball Tonight","The history of cats","1v0ocpgK2tVA4qQSN9-uGzu04UGgccRsh","#4a2a52","img/hairball.jpg","wide"],["Short film","Connected","Loneliness in the phone age","1qY4t9ZCkUzC0gFkFfzmgva2mi-kLJymg","#1f2a4a","img/connected.jpg"],["Explainer","Base 360","Product explainer","1LsVU4xpHNTPrMzmHllA4zG1T7iLvQj8p","#1d4d4a"],["Show intro","Couch Shift","My personal show","1EU9duOFlO5Ag_oSEQWeDVOMNk_elZWzZ","#5a3a1a","img/couchshift-scene.jpg"],["AI avatar","Farah","Avatar explainer","1PUwmvYiX4T7XsvbQIHGGJYCmRjpKXhRh","#5a2a2a"]];
 document.getElementById('bg').innerHTML=B.map(b=>{const ig=b[3]==='ig';const href=ig?'https://www.instagram.com/aispokesperson.jo/':D(b[3]);const img=ig?'':`<img src="${b[5]||`https://drive.google.com/thumbnail?id=${b[3]}&sz=w800`}" alt="" loading="lazy" onerror="this.remove()" style="object-position:50% 30%">`;
