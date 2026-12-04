@@ -51,67 +51,108 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 </style>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><i></i>Sami Shamaylih</a>
-<ul><li><a href="#films">Films</a></li><li><a href="#ads">Ads</a></li><li><a href="#how">How I work</a></li><li><a href="#story">Story</a></li></ul>
+<ul><li><a href="#work">Work</a></li><li><a href="#films">Films</a></li><li><a href="#ads">Ads</a></li><li><a href="#how">How I work</a></li><li><a href="#story">Story</a></li></ul>
 <a class="btn" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV ↓</a>
 </div></nav>
 
 <style>
-.hero{padding-block:clamp(36px,5vw,72px) clamp(40px,5vw,72px);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(58px,8vw,124px);font-weight:200;line-height:.92;letter-spacing:-.05em}
-.hero h1 b{display:block;font-weight:700}
-.lede{font-size:clamp(18px,1.7vw,22px);color:#38383c;max-width:26em;margin:22px 0 28px}
+.hero{padding-block:clamp(40px,6vw,96px) clamp(48px,6vw,96px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#3d3d41;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:22px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#2fbf4a;box-shadow:0 0 0 4px #2fbf4a22}
+.hero h1{font-size:clamp(56px,7.4vw,112px);font-weight:700;line-height:.94;letter-spacing:-.05em}
+.role{font-family:var(--D);font-size:clamp(24px,2.6vw,36px);font-weight:300;letter-spacing:-.025em;line-height:1.15;margin-top:14px}
+.role b{font-weight:600;background:linear-gradient(transparent 62%,var(--acc) 62%)}
+.lede{font-size:clamp(17px,1.5vw,19px);color:#55555a;max-width:30em;margin:18px 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.orb{position:relative;width:min(100%,560px);aspect-ratio:1;margin:0 auto;--sz:min(100%,560px)}
-.orb .pic{position:absolute;inset:22%;border-radius:50%;overflow:hidden;box-shadow:0 30px 70px -25px #0007;z-index:2}
-.orb .pic img{width:100%;height:100%;object-fit:cover;object-position:42% 40%;display:block}
-.orb .ringtxt{position:absolute;inset:11%;z-index:1;animation:spin 40s linear infinite}
-.orb .ringtxt text{font:600 11px "JetBrains Mono",monospace;fill:#0c0c0d;text-transform:uppercase}
-.orb .track{position:absolute;border:1px dashed #d6d6d1;border-radius:50%}
-.orb .t1{inset:4%}.orb .t2{inset:-6%}
-.sat{position:absolute;inset:4%;z-index:3;animation:spin 28s linear infinite}
-.sat.b{inset:-6%;animation-duration:46s;animation-direction:reverse}
-.sat button{all:unset;cursor:pointer;position:absolute;width:clamp(48px,13%,74px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 10px 24px -8px #0006;transform:translate(-50%,-50%)}
-.sat button img{width:100%;height:100%;object-fit:cover;display:block;animation:spin 28s linear infinite reverse}
-.sat.b button img{animation:spin 46s linear infinite}
-.sat button:hover,.sat button:focus-visible{border-color:var(--acc)}
-.dotacc{position:absolute;z-index:3;right:20%;bottom:22%;width:22px;height:22px;border-radius:50%;background:var(--acc);border:3px solid #fff}
-@keyframes spin{to{transform:rotate(360deg)}}
-.orb:hover .ringtxt,.orb:hover .sat,.orb:hover .sat img{animation-play-state:paused}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.orb{order:-1;width:min(70vw,400px);margin:28px auto 36px}.hero .wrap>div:first-child{text-align:left}}
-@media(max-width:560px){.lede{font-size:17px;margin:16px 0 22px}.btns .btn{flex:1;justify-content:center}.hero h1{font-size:clamp(54px,16vw,84px)}.orb .ringtxt text{font-size:11.5px}}
+.cert{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.cert .seal{flex:none;width:46px;height:46px;border-radius:50%;background:#0c0c0d;color:var(--acc);display:grid;place-items:center;font:700 13px var(--D)}
+.cert b{display:block;font-size:15px;font-weight:600}
+.cert span{font-size:14px;color:var(--soft)}
+.port{position:relative;width:min(100%,500px);aspect-ratio:1;margin:0 auto}
+.port .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ink)}
+.port .ring2{position:absolute;inset:-5%;border-radius:50%;border:1px dashed #cfcfca}
+.port .pic{position:absolute;inset:4%;border-radius:50%;overflow:hidden;background:var(--tint)}
+.port .pic img{width:100%;height:100%;object-fit:cover;object-position:42% 40%;display:block}
+.port .blob{position:absolute;left:-2%;bottom:6%;width:22%;aspect-ratio:1;border-radius:50%;background:var(--acc);z-index:-1}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;text-decoration:none;background:#fff;border:1px solid #e2e2de;border-radius:999px;padding:9px 16px 9px 9px;box-shadow:0 14px 30px -14px #0004;font-weight:600;font-size:15px;white-space:nowrap;animation:bob 5s ease-in-out infinite;transition:transform .2s,box-shadow .2s,background .2s}
+.chip .ic{width:32px;height:32px;border-radius:50%;background:#0c0c0d;color:var(--acc);display:grid;place-items:center;font-size:14px}
+.chip .ar{color:var(--soft);font-weight:500;transition:transform .2s}
+.chip:hover{background:var(--acc);border-color:var(--ink);animation-play-state:paused}
+.chip:hover .ar{transform:translate(2px,-2px);color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.c1{top:6%;right:-4%}.c2{top:42%;left:-12%;animation-delay:-1.2s}.c3{bottom:8%;right:-2%;animation-delay:-2.5s}.c4{bottom:-3%;left:16%;animation-delay:-3.6s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.port{order:-1;width:min(76vw,400px);margin:10px auto 26px}.c2{left:-6%}.c1{right:-2%}}
+@media(max-width:560px){.chip{font-size:13px;padding:6px 12px 6px 6px;gap:7px}.chip .ic{width:26px;height:26px;font-size:12px}.c2{left:-9%}.c4{left:8%}.btns .btn{flex:1;justify-content:center}.hero h1{font-size:clamp(50px,14.5vw,76px)}}
 </style>
 <header class="hero" id="top"><div class="wrap">
 <div>
-<span class="lab">Media buyer · Ad maker · Account lead · Amman</span>
-<h1>Sami <b>Shamaylih</b></h1>
-<p class="lede">I write the hook, <mark>make the ad</mark>, buy the media and read the numbers.</p>
-<div class="btns"><a class="btn" href="#films">Watch the work</a><a class="btn alt" href="#contact">Get in touch</a></div>
+<span class="avail"><i></i>Open to work · Amman or remote</span>
+<h1>Sami Shamaylih</h1>
+<p class="role">Media Buyer &amp; <b>Creative Strategist</b></p>
+<p class="lede">I write the hook, make the ad, buy the media and read the numbers.</p>
+<div class="btns"><a class="btn" href="#work">See the results</a><a class="btn alt" href="#contact">Get in touch</a></div>
+<div class="cert"><span class="seal" aria-hidden="true">AI</span><div><b>Certified in Digital Marketing &amp; AI</b><span>Relevancy Agency, a Google Premier Partner</span></div></div>
 </div>
-<div class="orb" aria-label="Portrait of Sami with his ads orbiting around it">
-<span class="track t1"></span><span class="track t2"></span>
-<svg class="ringtxt" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text textLength="512" lengthAdjust="spacing"><textPath href="#circ" textLength="512" lengthAdjust="spacing">Media buyer · Ad maker · Storyteller · Strategist ·</textPath></text></svg>
+<div class="port">
+<span class="ring2"></span><span class="blob"></span><span class="ring"></span>
 <div class="pic"><img src="img/sami-circle.jpg" alt="Sami Shamaylih" width="900" height="900" fetchpriority="high"></div>
-<span class="dotacc" aria-hidden="true"></span>
-<div class="sat a" id="satA"></div><div class="sat b" id="satB"></div>
+<a class="chip c1" href="#work"><span class="ic">★</span>Campaigns<span class="ar">↗</span></a>
+<a class="chip c2" href="#films"><span class="ic">▶</span>Films<span class="ar">↗</span></a>
+<a class="chip c3" href="#ads"><span class="ic">◼</span>Ads<span class="ar">↗</span></a>
+<a class="chip c4" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener"><span class="ic">↓</span>CV<span class="ar">↗</span></a>
 </div>
 </div></header>
 
 <style>
-.numsb{border-block:1px solid var(--line)}
+.numsb{background:#0c0c0d;color:#fff}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.nums div{padding:clamp(24px,3vw,40px) clamp(12px,2vw,28px);border-left:1px solid var(--line)}
+.nums div{padding:clamp(28px,3.5vw,48px) clamp(12px,2vw,28px);border-left:1px solid #2a2a2e}
 .nums div:first-child{border-left:0;padding-left:0}
-.nums b{display:block;font-family:var(--D);font-weight:200;font-size:clamp(44px,6vw,88px);letter-spacing:-.05em;line-height:1;white-space:nowrap}
-.nums b i{font-style:normal;color:#a6c62a}
-.nums span{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
-@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){border-left:0;padding-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--line)}}
+.nums b{display:block;font-family:var(--D);font-weight:200;font-size:clamp(46px,6vw,88px);letter-spacing:-.05em;line-height:1;white-space:nowrap;color:var(--acc)}
+.nums span{display:block;margin-top:10px;font-size:14px;color:#c9c9ce;max-width:14em}
+.nums small{display:block;font:500 11px var(--M);color:#7d7d83;margin-top:4px}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){border-left:0;padding-left:0}.nums div:nth-child(n+3){border-top:1px solid #2a2a2e}}
 </style>
 <section class="numsb"><div class="wrap nums" id="nums">
-<div><b data-n="6">6<i>+</i></b><span>Years in digital marketing</span></div>
-<div><b data-n="40">40<i>+</i></b><span>Ads designed</span></div>
-<div><b data-n="8">8</b><span>Industries</span></div>
-<div><b data-n="20">20</b><span>Consultants trained</span></div>
+<div><b data-n="1" data-s="M+">1M+</b><span>Views on one social campaign</span><small>Arabian Odyssey</small></div>
+<div><b data-n="190" data-s="+">190+</b><span>Founder &amp; volunteer sign-ups</span><small>The Startup Project</small></div>
+<div><b data-n="140" data-s="">140</b><span>Sign-ups in under two weeks</span><small>Arabian Odyssey</small></div>
+<div><b data-n="720" data-s="K+">720K+</b><span>Views for a gift brand I launched</span><small>Sound Portrait</small></div>
+</div></section>
+
+<style>
+.work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:clamp(32px,4vw,48px)}
+.wk{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:420px;border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;isolation:isolate;background:#151517}
+.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.wk:hover img{transform:scale(1.04)}
+.wk::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0003 0%,transparent 30%,#000d 85%)}
+.wk .in{padding:24px}
+.wk .k{font:500 12px var(--M);color:#d4d4d8}
+.wk h3{font-size:clamp(26px,2.6vw,34px);font-weight:600;margin:4px 0 12px}
+.wk .r{display:flex;flex-wrap:wrap;gap:8px}
+.wk .r span{background:var(--acc);color:#0c0c0d;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.wk .r em{font-style:normal;background:#ffffff22;backdrop-filter:blur(6px);font-size:14px;padding:6px 12px;border-radius:999px}
+.wk .go{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;background:#fff;color:#0c0c0d;display:grid;place-items:center;font-size:18px;transition:transform .2s}
+.wk:hover .go{transform:rotate(45deg)}
+.w1{grid-column:span 4;min-height:500px}.w2{grid-column:span 2;min-height:500px}.w3,.w4,.w5{grid-column:span 2}.w6{grid-column:span 6;min-height:320px}
+.sp{background:radial-gradient(90% 120% at 80% 0%,#3a2f6a,#0f0d1a 70%)}
+.sp svg{position:absolute;left:0;right:0;top:20%;width:100%;height:46%;z-index:-1}
+@media(max-width:980px){.work{grid-template-columns:repeat(2,minmax(0,1fr))}.wk{grid-column:span 1!important;min-height:380px!important}.w1,.w6{grid-column:1/-1!important}}
+@media(max-width:600px){.work{grid-template-columns:minmax(0,1fr);gap:14px}.wk{min-height:340px!important}}
+</style>
+<section class="band" id="work"><div class="wrap">
+<span class="lab">Selected work</span>
+<h2>Campaigns that <b>moved people.</b></h2>
+<div class="work">
+<a class="wk w1" href="https://drive.google.com/file/d/16FFnXAtSrt3H-krCCqU_HXj7POWbHbyq/view" target="_blank" rel="noopener"><img src="img/odyssey.jpg" alt="Two people tasting Arab food at the Arabian Odyssey social experiment" loading="lazy"><span class="go">↗</span><div class="in"><span class="k">Social experiment · Amman</span><h3>Arabian Odyssey</h3><div class="r"><span>1M+ views</span><span>140 sign-ups</span><em>Under 2 weeks</em></div></div></a>
+<a class="wk w2" href="https://drive.google.com/file/d/1J_FoFrl5pYtW2ROfv8P8S02pBQ4E3t0g/view" target="_blank" rel="noopener"><img src="img/startup-project.jpg" alt="The Startup Festival hall" loading="lazy"><span class="go">↗</span><div class="in"><span class="k">Community launch</span><h3>The Startup Project</h3><div class="r"><span>190+ sign-ups</span><em>Founders &amp; volunteers</em></div></div></a>
+<a class="wk w3" href="#ads"><img src="img/wadirum.jpg" alt="Wadi Rum Cinematography Camp ad" loading="lazy" style="object-position:50% 20%"><span class="go">↗</span><div class="in"><span class="k">Campaign &amp; creative</span><h3>Wadi Rum Film Camp</h3><div class="r"><em>Advanced programme</em></div></div></a>
+<a class="wk w4" href="#ads"><img src="img/tajroba-stairs.jpg" alt="Tajroba ad over Amman's stairs" loading="lazy"><span class="go">↗</span><div class="in"><span class="k">App I built</span><h3>Tajroba</h3><div class="r"><em>Brand, product &amp; launch</em></div></div></a>
+<a class="wk w5" href="https://drive.google.com/file/d/1npk5_0tvUwrYbqx_9Lk86fTLKGLkpb7U/view" target="_blank" rel="noopener"><img src="img/education.jpg" alt="" loading="lazy"><span class="go">↗</span><div class="in"><span class="k">Training · USAID × Iqlaa</span><h3>20 consultants trained</h3><div class="r"><span>200 businesses supported</span></div></div></a>
+<a class="wk w6 sp" href="#contact"><svg id="wave" preserveAspectRatio="none" aria-hidden="true"></svg><span class="go">↗</span><div class="in"><span class="k">Gift brand I launched</span><h3>Sound Portrait</h3><div class="r"><span>720K+ views</span><span>2.1K link clicks</span><em>Paid orders for birthdays &amp; anniversaries</em></div></div></a>
+</div>
 </div></section>
 
 <style>
@@ -259,14 +300,11 @@ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=id=>`https://drive.google.com/file/d/${id}/view`;
 
-/* hero satellites */
-const SA=[["sheen","Sheen"],["hive","Hive Fit Nation"],["tajroba","Tajroba"]],SB=[["sclinic","S Clinic"],["ctrl","CTRL+"],["quilty","Mrs. Quilty"],["cornermarket","Corner Market"]];
-const sat=(el,arr,off)=>{el.innerHTML=arr.map((a,i)=>{const t=off+i*2*Math.PI/arr.length;const x=50+50*Math.cos(t),y=50+50*Math.sin(t);return `<button style="left:${x}%;top:${y}%" data-k="${a[0]}" aria-label="See the ${esc(a[1])} ad"><img src="img/${a[0]}.jpg" alt=""></button>`}).join('')};
-sat(document.getElementById('satA'),SA,-.5);sat(document.getElementById('satB'),SB,.4);
-document.querySelectorAll('.sat').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(b)document.getElementById('ads').scrollIntoView({behavior:rm?'auto':'smooth'})}));
 /* count up */
 const nums=document.querySelectorAll('#nums b');
-if(!rm){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,n=+b.dataset.n,plus=b.querySelector('i');let t0;const step=t=>{t0??=t;const p=Math.min((t-t0)/1100,1);b.firstChild.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);setTimeout(()=>{b.firstChild.textContent=n},1400)})},{threshold:.6});nums.forEach(b=>io.observe(b))}
+if(!rm){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,n=+b.dataset.n,suf=b.dataset.s;let t0;const step=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);b.textContent=Math.round(n*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);setTimeout(()=>{b.textContent=n+suf},1500)})},{threshold:.5});nums.forEach(b=>io.observe(b))}
+/* sound wave */
+{const w=document.getElementById('wave');const draw=()=>{const W=w.clientWidth,H=w.clientHeight;if(!W)return;const n=Math.floor(W/9);let g='';for(let i=0;i<n;i++){const v=(Math.sin(i*.31)*.5+Math.sin(i*.07+1)*.35+Math.sin(i*1.3)*.15);const h=Math.max(4,Math.abs(v)*H*.9);g+=`<rect x="${i*9}" y="${(H-h)/2}" width="4" height="${h}" rx="2" fill="#c6f432" opacity="${.35+.5*Math.abs(v)}"/>`}w.innerHTML=g};new ResizeObserver(draw).observe(w)}
 /* strategy visuals */
 const NS='http://www.w3.org/2000/svg';
 const drawB=()=>{const s=document.getElementById('vb'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
@@ -291,7 +329,7 @@ const roV=new ResizeObserver(()=>{drawB();drawF();drawM()});['vb','vf','vm'].for
 const F=[["quilty","Mrs. Quilty","Main ad · heirloom quilts"],["corner","Corner Market","Concept ad · retail"],["cash","Cash Offer","Real estate ad"],["ctrl","CTRL+","Esports & gaming"],["ctrl2","CTRL+ II","Esports & gaming"],["pause","PauseAI","Global advocacy"],["launch2","The Hook Directors","Studio launch"]];
 const fg=document.getElementById('fg');
 fg.innerHTML=F.map(f=>`<button class="fm" data-v="${f[0]}" aria-label="Play ${esc(f[1])}"><img src="/media/p-${f[0]}.jpg" alt="" loading="lazy"><span class="pb" aria-hidden="true"></span><span class="ft"><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></button>`).join('')+
- `<a class="fm" href="${D('1qY4t9ZCkUzC0gFkFfzmgva2mi-kLJymg')}" target="_blank" rel="noopener" style="background:radial-gradient(120% 80% at 30% 15%,#2b3a5c,#0c0c0d 70%)"><span class="pb" aria-hidden="true"></span><span class="ft"><b>Connected</b><small>Short film · opens on Drive</small></span></a>`;
+ `<a class="fm" href="${D('1qY4t9ZCkUzC0gFkFfzmgva2mi-kLJymg')}" target="_blank" rel="noopener" style="background:radial-gradient(70% 45% at 50% 42%,#3b6cff55,transparent 70%),radial-gradient(120% 80% at 30% 15%,#1d2540,#0c0c0d 70%)"><span class="pb" aria-hidden="true"></span><span style="position:absolute;left:50%;top:40%;width:34%;aspect-ratio:9/18;transform:translate(-50%,-50%);border-radius:14px;border:2px solid #9fb6ff;box-shadow:0 0 40px #4d7bff88,inset 0 0 22px #4d7bff55"></span><span class="ft"><b>Connected</b><small>Short film · opens on Drive</small></span></a>`;
 fg.addEventListener('click',e=>{const b=e.target.closest('button.fm');if(!b||b.classList.contains('playing'))return;
  document.querySelectorAll('.fm.playing video').forEach(v=>v.pause());
  const v=document.createElement('video');v.src=`/media/f-${b.dataset.v}.mp4`;v.controls=true;v.playsInline=true;v.autoplay=true;b.appendChild(v);b.classList.add('playing');v.play().catch(()=>{})});
