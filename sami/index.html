@@ -174,38 +174,26 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 </div></section>
 
 <style>
-.brain{background:var(--tint);border-block:1px solid var(--line)}
-.bz{margin-top:clamp(28px,4vw,48px)}
-.split-w{position:relative;width:min(100%,440px);margin:0 auto}
-.side-t{position:absolute;top:-6px;font-family:var(--D);font-size:clamp(22px,2.4vw,30px);font-weight:600}
-.side-t.lt{right:calc(100% + 60px)}.side-t.rt{left:calc(100% + 60px)}
-.bl{position:absolute;white-space:nowrap;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
-.bl::after,.bl::before{content:"";height:1.5px;width:64px;background:var(--ink)}
-.bl.l1,.bl.l2,.bl.l3{right:calc(100% - 4%)}.bl.l1::before,.bl.l2::before,.bl.l3::before{display:none}
-.bl.r1,.bl.r2,.bl.r3{left:calc(100% - 4%)}.bl.r1::after,.bl.r2::after,.bl.r3::after{display:none}
-.bl.r1::before,.bl.r2::before,.bl.r3::before{background:#a6c62a}
-.l1,.r1{top:22%}.l2,.r2{top:48%}.l3,.r3{top:74%}
-.split{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;--p:50%;touch-action:pan-y;box-shadow:0 30px 70px -30px #0006}
-.split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 40%;pointer-events:none}
-.split .l{filter:grayscale(1) contrast(1.15) brightness(1.05)}
-.split .grid{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0);background-image:linear-gradient(#fff3 1px,transparent 1px),linear-gradient(90deg,#fff3 1px,transparent 1px);background-size:9% 9%;mix-blend-mode:overlay}
-.split .rr{clip-path:inset(0 0 0 var(--p));filter:saturate(1.35) contrast(1.05)}
-.split .line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--acc)}
-.split .knob{position:absolute;top:84%;left:var(--p);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--acc);border:3px solid #0c0c0d;display:grid;place-items:center;font-weight:700;font-size:14px}
-.split input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-@media(max-width:900px){.split-w{width:min(62vw,300px)}.bl{font-size:12px;gap:6px}.bl::after,.bl::before{width:18px}.side-t{display:none}}
+.brain{background:#fff;border-block:1px solid var(--line)}
+.bz{margin-top:clamp(20px,3vw,40px)}
+.headw{position:relative;max-width:1040px;margin:0 auto}
+.hd-img{position:absolute;left:17.58%;width:64.84%;top:0;height:auto;mix-blend-mode:multiply;animation:fl 6s ease-in-out infinite}
+.hsv{position:relative;width:100%;height:auto;display:block;overflow:visible}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.ann path{fill:none;stroke:#0c0c0d;stroke-width:3;stroke-dasharray:2000;stroke-dashoffset:2000;transition:stroke-dashoffset 1.2s ease}
+.ann circle{fill:#c6f432;stroke:#0c0c0d;stroke-width:4}
+.ann text{font-family:Inter,sans-serif;font-weight:600;font-size:40px;fill:#0c0c0d}
+.bz.on .ann path{stroke-dashoffset:0}
+.ann.r path{stroke:#7f9a12}
+.hsv .side{font:600 30px "JetBrains Mono",monospace;letter-spacing:4px;fill:#8a8a8f}
+.hsv .side.rt{fill:#7f9a12}
+@media(max-width:700px){.ann text{font-size:58px}.hsv .side{font-size:40px}}
 .hint{text-align:center;font-size:13px;color:var(--soft);margin-top:12px}
 </style>
 <section class="band brain" id="me"><div class="wrap">
 <span class="lab">How my head works</span>
 <h2>Half strategist. <b>Half storyteller.</b></h2>
-<div class="bz">
-<div class="split-w"><div class="split" id="split"><img class="l" src="img/sami-circle.jpg" alt="" loading="lazy"><span class="grid"></span><img class="rr" src="img/sami-circle.jpg" alt="Sami Shamaylih" loading="lazy"><span class="line"></span><span class="knob" aria-hidden="true">⇆</span><input type="range" min="8" max="92" value="50" aria-label="Slide between strategy and creativity"></div>
-<span class="bl l1">Targeting</span><span class="bl l2">Research</span><span class="bl l3">Funnels &amp; data</span>
-<span class="bl r1">Hooks &amp; scripts</span><span class="bl r2">Film &amp; editing</span><span class="bl r3">AI video &amp; design</span>
-<span class="side-t lt">Strategy</span><span class="side-t rt">Creativity</span>
-</div>
-<p class="hint">Drag the line</p></div>
+<div class="bz"><div class="headw"><img class="hd-img" src="img/brain-head.jpg" alt="" width="1000" height="1000" loading="lazy"><svg viewBox="-340 0 1934 1254" class="hsv" role="img" aria-label="Cartoon of Sami with a split brain: strategy on the left, creativity on the right"><g class="ann l"><path d="M60,250 L430,380"/><circle cx="430" cy="380" r="9"/><text x="-330" y="262" text-anchor="start">Data &amp; reporting</text></g><g class="ann l"><path d="M-80,470 L515,440"/><circle cx="515" cy="440" r="9"/><text x="-330" y="482" text-anchor="start">Targeting</text></g><g class="ann l"><path d="M80,690 L520,290"/><circle cx="520" cy="290" r="9"/><text x="-330" y="702" text-anchor="start">Systems &amp; funnels</text></g><g class="ann r"><path d="M1290,240 L745,280"/><circle cx="745" cy="280" r="9"/><text x="1584" y="252" text-anchor="end">Ideas &amp; hooks</text></g><g class="ann r"><path d="M1290,460 L735,400"/><circle cx="735" cy="400" r="9"/><text x="1584" y="472" text-anchor="end">Film &amp; video</text></g><g class="ann r"><path d="M1290,680 L855,470"/><circle cx="855" cy="470" r="9"/><text x="1584" y="692" text-anchor="end">Design &amp; AI</text></g><text class="side" x="-330" y="120">STRATEGY</text><text class="side rt" x="1584" y="120" text-anchor="end">CREATIVITY</text></svg></div></div>
 </div></section>
 
 <style>
@@ -470,9 +458,8 @@ const T=[["2014 – 2019","film","BA, TV, Cinema & Radio","Girne American Univer
 ["2026 – now","spark","Founder","The Hook Directors","My remote ad studio: static and video ads from concept to final edit."],
 ["Now","phone","Builder","Tajroba","An experiences app for Amman, built as an MVP and submitted for funding."]];
 document.getElementById('tl').innerHTML=T.map((t,i)=>`<div class="st${i>=T.length-2?' now':''}"><span class="ic"><svg viewBox="0 0 24 24">${IC[t[1]]}</svg></span><time>${esc(t[0])}</time><h3>${esc(t[2])}<small><i>${esc(t[3])}</i></small></h3><p>${esc(t[4])}</p></div>`).join('');
-/* brain slider */
-{const sp=document.getElementById('split'),r=sp.querySelector('input');r.addEventListener('input',()=>sp.style.setProperty('--p',r.value+'%'));
- if(!rm){let t=0,live=true;r.addEventListener('pointerdown',()=>live=false);const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&live){const go=()=>{if(!live)return;t+=.02;const v=50+Math.sin(t)*22;sp.style.setProperty('--p',v+'%');r.value=v;if(t<Math.PI*2)requestAnimationFrame(go)};go()}},{threshold:.6});io.observe(sp)}}
+/* brain annotations */
+{const bz=document.querySelector('.bz');if(rm){bz.classList.add('on')}else{const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){bz.classList.add('on');io.disconnect()}},{threshold:.15});io.observe(bz)}}
 /* beyond */
 const B=[["Explainer","Base 360","Product explainer","1LsVU4xpHNTPrMzmHllA4zG1T7iLvQj8p","#1d4d4a"],["AI show","Hairball Tonight","AI cat news anchor","1mGA7ZseG-m7vHBCaBl76QJW7vP3BvHyr","#4a2a52"],["Show intro","Couch Shift","My personal show","1EU9duOFlO5Ag_oSEQWeDVOMNk_elZWzZ","#5a3a1a"],["AI avatar","AI Spokesperson","Digital spokesperson character","ig","#1f3a5f"],["AI avatar","Farah","Avatar explainer","1PUwmvYiX4T7XsvbQIHGGJYCmRjpKXhRh","#5a2a2a"],["Short film","Connected","Loneliness in the phone age","1qY4t9ZCkUzC0gFkFfzmgva2mi-kLJymg","#1f2a4a"]];
 document.getElementById('bg').innerHTML=B.map(b=>{const ig=b[3]==='ig';const href=ig?'https://www.instagram.com/aispokesperson.jo/':D(b[3]);const img=ig?'':`<img src="https://drive.google.com/thumbnail?id=${b[3]}&sz=w800" alt="" loading="lazy" onerror="this.remove()">`;
