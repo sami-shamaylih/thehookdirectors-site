@@ -49,49 +49,40 @@ nav.dark ul{color:#b9b9be}nav.dark ul a:hover{color:#fff}
 nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 @media(max-width:820px){nav ul{display:none}}
 </style>
-<nav class="dark" id="nav"><div class="wrap">
+<nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><i></i>Sami Shamaylih</a>
 <ul><li><a href="#skills">Skills</a></li><li><a href="#strategy">Strategy</a></li><li><a href="#films">Films</a></li><li><a href="#ads">Ads</a></li><li><a href="#story">Story</a></li></ul>
 <a class="btn" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV ↓</a>
 </div></nav>
 
 <style>
-.hero{position:relative;background:#0c0c0d;color:#fff;min-height:min(100svh,940px);display:grid;overflow:hidden;isolation:isolate}
-.wallv{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.wallv div{position:relative;overflow:hidden;background:#151517}
-.wallv video,.wallv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.wallv div:nth-child(even){transform:translateY(-6%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c0c0dcc 0%,#0c0c0d80 45%,#0c0c0d10 75%),linear-gradient(180deg,#0c0c0d80 0%,transparent 30%,#0c0c0d99 75%,#0c0c0d 100%)}
-.hero .wrap{width:100%;align-self:end;padding-top:120px;padding-bottom:clamp(28px,5vw,56px)}
-.hero .lab{color:var(--acc)}
-.hero h1{font-size:clamp(60px,11vw,176px);font-weight:200;line-height:.92;letter-spacing:-.05em}
+.hero{padding-block:clamp(28px,4vw,64px) clamp(48px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(60px,8.2vw,124px);font-weight:200;line-height:.92;letter-spacing:-.05em}
 .hero h1 b{display:block;font-weight:700}
-.lede{font-size:clamp(18px,1.7vw,22px);color:#e4e4e6;max-width:30em;margin:22px 0 28px}
-.lede mark{background:var(--acc);color:#0c0c0d;padding:0 .2em;border-radius:3px}
+.lede{font-size:clamp(18px,1.7vw,22px);color:#38383c;max-width:30em;margin:24px 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
-.hero .btn:hover{background:#d4f75c}
-.hero .btn.alt{background:#ffffff14;color:#fff;border-color:#ffffff40;backdrop-filter:blur(8px)}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px);padding-top:20px;border-top:1px solid #ffffff30}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px);padding-top:20px;border-top:1px solid var(--line)}
 .nums b{display:block;font-family:var(--D);font-weight:300;font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;white-space:nowrap}
-.nums span{font-size:13px;color:#b9b9be}
-.now{position:absolute;top:84px;right:max(5vw,16px);font:500 12px var(--M);color:#fff;display:flex;align-items:center;gap:8px;background:#0c0c0d88;backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px}
-.now i{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:bl 1.2s steps(2) infinite}
-@keyframes bl{50%{opacity:.2}}
-@media(max-width:860px){.wallv{grid-template-columns:repeat(2,minmax(0,1fr))}.wallv div:nth-child(n+3){display:none}}
-@media(max-width:560px){.wallv{grid-template-columns:minmax(0,1fr)}.wallv div:nth-child(n+2){display:none}.wallv div{transform:none!important}
- .hero{min-height:100svh}.hero::after{background:linear-gradient(180deg,#0c0c0d66 0%,#0c0c0d1a 22%,#0c0c0de6 52%,#0c0c0d 100%)}
- .hero h1{font-size:clamp(56px,17vw,84px)}.lede{font-size:17px;margin:16px 0 22px}.btns .btn{flex:1;justify-content:center}
- .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.now{top:76px}}
+.nums span{font-size:13px;color:var(--soft)}
+.me{position:relative;margin:0}
+.me img{display:block;width:100%;height:auto;aspect-ratio:853/1133;object-fit:cover;border-radius:28px;filter:contrast(1.05)}
+.me figcaption{position:absolute;left:18px;bottom:18px;font:500 12px var(--M);background:#fff;padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px -8px #0004}
+.me figcaption i{width:8px;height:8px;border-radius:50%;background:#2fbf4a}
+.me::after{content:"";position:absolute;top:-14px;right:-14px;width:84px;height:84px;border-radius:50%;background:var(--acc);z-index:-1}
+@media(max-width:860px){.hero{padding-top:0}.hero .wrap{grid-template-columns:minmax(0,1fr);padding:0}
+ .me{order:-1}.me img{border-radius:0;aspect-ratio:4/4.4;object-position:50% 30%}.me::after{display:none}
+ .me img{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+ .hero .wrap>div{padding:0 max(5vw,16px);margin-top:-56px;position:relative}
+ .hero h1{font-size:clamp(58px,16vw,96px)}}
+@media(max-width:560px){.lede{font-size:17px}.btns .btn{flex:1;justify-content:center}.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.me figcaption{bottom:auto;top:16px;left:16px}}
 </style>
-<header class="hero" id="top">
-<div class="wallv" id="wallv" aria-hidden="true"></div>
-<span class="now"><i></i><span id="nowt">Now playing · Mrs. Quilty</span></span>
-<div class="wrap">
+<header class="hero" id="top"><div class="wrap">
+<div>
 <span class="lab">Media buyer · Ad maker · Account lead · Amman</span>
 <h1>Sami <b>Shamaylih</b></h1>
 <p class="lede">I write the hook, <mark>make the ad</mark>, buy the media and read the numbers. Trained in film, six years in digital marketing, in Arabic and English.</p>
-<div class="btns"><a class="btn" href="#films">Watch the work</a><a class="btn alt" href="#contact">Get in touch</a></div>
+<div class="btns"><a class="btn" href="#reel">Watch the work</a><a class="btn alt" href="#contact">Get in touch</a></div>
 <div class="nums">
 <div><b>6+ yrs</b><span>Digital marketing</span></div>
 <div><b>40+</b><span>Ads designed</span></div>
@@ -99,7 +90,31 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 <div><b>AR · EN</b><span>Bilingual work</span></div>
 </div>
 </div>
-</header>
+<figure class="me"><img src="img/sami.jpg" alt="Sami Shamaylih" width="853" height="1133" fetchpriority="high"><figcaption><i></i>Open to work · Amman or remote</figcaption></figure>
+</div></header>
+
+<style>
+.reelb{position:relative;background:#0c0c0d;color:#fff;overflow:hidden;isolation:isolate}
+.wallv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;height:clamp(520px,62vw,820px)}
+.wallv div{position:relative;overflow:hidden;background:#151517}
+.wallv video,.wallv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wallv div:nth-child(even){transform:translateY(-5%)}
+.reelb::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0c0c0dcc 0%,transparent 28%,transparent 62%,#0c0c0de6 100%)}
+.reelb .cap{position:absolute;left:0;right:0;z-index:2;padding:0 max(5vw,16px)}
+.reelb .top{top:clamp(28px,4vw,48px)}.reelb .bot{bottom:clamp(24px,4vw,44px);display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.reelb h2{font-size:clamp(36px,5vw,64px)}
+.reelb .lab{color:var(--acc)}
+.now{font:500 12px var(--M);display:flex;align-items:center;gap:8px;background:#0c0c0d99;backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px}
+.now i{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:bl 1.2s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.reelb .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
+@media(max-width:860px){.wallv{grid-template-columns:repeat(2,minmax(0,1fr));height:min(125vw,760px)}.wallv div:nth-child(n+3){display:none}}
+</style>
+<section class="reelb" id="reel">
+<div class="wallv" id="wallv" aria-hidden="true"></div>
+<div class="cap top"><span class="lab">Showreel</span><h2>Ads I <b>made.</b></h2></div>
+<div class="cap bot"><span class="now"><i></i><span id="nowt">Now playing</span></span><a class="btn" href="#films">See them all</a></div>
+</section>
 
 <style>
 .skills{background:var(--tint);border-block:1px solid var(--line)}
@@ -126,7 +141,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 <span class="lab">What I can do</span>
 <h2>One person, <b>the whole campaign.</b></h2>
 <div class="sk">
-<div class="stage" id="stage"><div class="ring" id="ring"></div><div class="core" aria-hidden="true">SS</div></div>
+<div class="stage" id="stage"><div class="ring" id="ring"></div><div class="core" aria-hidden="true"><img src="img/sami.jpg" alt="" style="object-position:50% 25%"></div></div>
 <div><div class="list" id="list"></div><div class="pick" id="pick" aria-live="polite"></div></div>
 </div>
 </div></section>
@@ -275,18 +290,16 @@ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=id=>`https://drive.google.com/file/d/${id}/view`;
 
-/* nav colour */
-const nav=document.getElementById('nav');new IntersectionObserver(([e])=>nav.classList.toggle('dark',e.isIntersecting),{rootMargin:'-64px 0px 0px 0px'}).observe(document.getElementById('top'));
 /* hero video wall */
 const R=[["quilty","Mrs. Quilty"],["corner","Corner Market"],["cash","Cash Offer"],["ctrl","CTRL+"],["pause","PauseAI"],["launch2","The Hook Directors"],["ctrl2","CTRL+ II"]];
 const wallv=document.getElementById('wallv'),nowt=document.getElementById('nowt');
-const cols=()=>innerWidth<=560?1:innerWidth<=860?2:4;
+const cols=()=>innerWidth<=860?2:4;
 wallv.innerHTML=[0,1,2,3].map(i=>`<div><img src="/media/p-${R[i][0]}.jpg" alt=""><video muted playsinline loop preload="none"></video></div>`).join('');
 const cells=[...wallv.children];let off=0;
 const load=(c,k)=>{const v=c.querySelector('video'),im=c.querySelector('img');im.src=`/media/p-${R[k][0]}.jpg`;if(rm)return;v.src=`/media/h-${R[k][0]}.mp4`;v.play().catch(()=>{})};
 const start=()=>{const n=cols();cells.forEach((c,i)=>{if(i<n)load(c,(off+i)%R.length);else{const v=c.querySelector('video');v.removeAttribute('src');v.load()}});nowt.textContent='Now playing · '+R[off%R.length][1]};
 start();
-if(!rm)setInterval(()=>{off=(off+1)%R.length;const n=cols();if(n===1){start()}else{const i=Math.floor(Math.random()*n);load(cells[i],(off+i+3)%R.length);nowt.textContent='Now playing · '+R[(off+i+3)%R.length][1]}},5000);
+if(!rm)setInterval(()=>{off=(off+1)%R.length;const n=cols();{const i=Math.floor(Math.random()*n);load(cells[i],(off+i+3)%R.length);nowt.textContent='Now playing · '+R[(off+i+3)%R.length][1]}},5000);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(start,300)});
 
 /* skills */
