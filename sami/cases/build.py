@@ -8,7 +8,11 @@ CSS += """
 .pl div{color:#ffffffd9;font-size:16px}.pl b{color:#fff}.pl ul{margin:8px 0 0 18px}.pl li{margin:4px 0}
 .note{display:flex;gap:12px;align-items:flex-start;margin-top:26px;padding:16px 20px;border:1px dashed #cfcfcb;border-radius:16px;color:#3a3a3e;font-size:15px;max-width:70ch}
 .note:before{content:"+";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);font-weight:700;color:var(--ink)}
-.gal[style*="--n:1"]{max-width:560px}
+.sub{color:var(--soft);margin-top:10px}
+.mt{margin:0}.mt>div{height:100%;min-height:260px;border-radius:18px;background:var(--ink);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;position:relative;overflow:hidden}
+.mt b{font:300 clamp(30px,3.4vw,44px)/1 var(--D);letter-spacing:-.03em;color:var(--acc)}.mt p{color:#ffffffc7;font-size:15px;line-height:1.5}
+.stk{position:absolute;top:26px;right:26px;width:74px;height:90px}.stk i{position:absolute;inset:0;border-radius:10px;border:1.5px solid #ffffff55;background:#1c1c1f}
+.stk i:nth-child(1){transform:rotate(-10deg) translate(-10px,4px)}.stk i:nth-child(2){transform:rotate(6deg) translate(8px,2px)}.stk i:nth-child(3){border-color:var(--acc);background:#232326}
 .more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.more a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.more a:hover{background:var(--tint)}.more em{display:block;font:500 11px var(--M);font-style:normal;color:var(--soft);text-transform:uppercase}.more b{display:block;margin-top:4px;font-family:var(--D);font-size:20px;letter-spacing:-.02em}
 .lk{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.lk a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff}.lk a+a{background:transparent;color:var(--ink);border:1px solid #cfcfcb}
 @media(max-width:860px){.plg{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
@@ -17,7 +21,7 @@ e = html.escape
 exec((H / "_wr_sp.py").read_text())
 exec((H / "_data.py").read_text())
 ALL = [CAB, ODY, WADI, SOUND, STARTUP, HIVE, KULUUD, SCLINIC, SHEEN, TASDEER, PAUSE, USAID]
-DEFNOTE = "A selection only. The campaign ran many more creatives, statics, videos and stories, across its life."
+DEFNOTE = "The campaign ran a full set of statics, videos and stories in rotation. These are a few of them."
 
 def page(d, i):
     nm = "".join(f"<div><b>{a}</b><small>{e(b)}</small></div>" for a, b in d["nums"])
@@ -32,8 +36,11 @@ def page(d, i):
     gal = d.get("gal", [])
     n = d.get("galn", min(3, max(1, len(gal))))
     note = d.get("note", DEFNOTE)
-    creative = (f'<section><div class="w"><span class="lab">The creative</span><h2>{d.get("galtitle","The <b>ads</b>")}</h2>'
-                f'<div class="gal" style="--n:{n}">{fig(gal)}</div>' + (f'<p class="note">{e(note)}</p>' if note else "") + '</div></section>') if gal else ""
+    tile = (f'<figure class="mt"><div><span class="stk"><i></i><i></i><i></i></span><b>{e(d.get("morehead","+ many more"))}</b><p>{e(note)}</p></div></figure>') if note else ""
+    if note and len(gal) < 3: n = len(gal) + 1
+    creative = (f'<section><div class="w"><span class="lab">The creative</span><h2>{d.get("galtitle","A look at the <b>ads</b>")}</h2>'
+                f'<p class="sub">{e(d.get("galsub","A sample from the campaign, not the full set."))}</p>'
+                f'<div class="gal" style="--n:{n}">{fig(gal)}{tile}</div></div></section>') if gal else ""
     proof = d.get("proof", [])
     others = [ALL[(i + k) % len(ALL)] for k in (1, 2, 3)]
     more = "".join(f'<a href="{x["slug"]}.html"><em>{e(x["kicker"])}</em><b>{e(x["title"])}</b></a>' for x in others)

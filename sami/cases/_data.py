@@ -128,7 +128,7 @@ SHEEN = dict(slug="sheen", title="Sheen Restaurant", kicker="Dining · Jordan",
        ("Consistency", "One visual language across every post to make the brand recognisable at a glance."),
        ("Calendar", "Events and live music planned into the content calendar ahead of time.")],
  gal=[("sh-1.jpg", "Slow is the whole point"), ("sh-2.jpg", "Six hours, start to table")], galn=2,
- note="A selection only. The feed ran many more food, atmosphere and live-music posts.",
+ note="The feed ran many more food, atmosphere and live-music posts. These are two of them.",
  rtitle="Premium, <b>recognisable</b>",
  rtext="<p>Food came across as <mark>premium, intentional and culturally rooted</mark>, with a stronger emotional link to the dining experience and a brand that stood out through consistency, not promotion.</p>",
  shows=["I can make a crowded category look different.", "I plan content as a system, not one-off posts.", "I sell experiences, not just products."])
@@ -151,7 +151,7 @@ TASDEER = dict(slug="tasdeer", title="Tasdeer Consulting", kicker="Market resear
        ("Saudi Arabia", "Industrial sectors, key companies, partnerships, <b>geographic hubs</b> and competitors."),
        ("Deliverables", "PESTLE analysis, market sizing, audience insights and competitive mapping for each company.")],
  gal=[("ta-1.jpg", "Market entry")], galn=1, galtitle="The <b>brand</b>",
- note="A selection only. The full work was three research reports with targeting recommendations.",
+ note="The real work sits in three full research reports with targeting plans. This is the brand side.", morehead="+ 3 reports",
  rtitle="Less <b>guesswork</b>",
  rtext="<p>Research and content strategy finally pointed the same way: <mark>more precise geographic and audience targeting</mark>, less guesswork in messaging, and a stronger base for market-entry plans.</p>",
  shows=["I do the research behind the targeting.", "I can work across very different markets.", "I turn data into decisions people can act on."])
@@ -174,7 +174,7 @@ PAUSE = dict(slug="pauseai", title="PauseAI", kicker="Global advocacy · Volunte
        ("Formats", "Audio awareness pieces and short explainer videos, built for clarity over urgency."),
        ("Frameworks", "Messaging frameworks designed to adapt across platforms and audiences.")],
  gal=[("pa-1.jpg", "Awareness video")], galn=1, galtitle="The <b>work</b>",
- note="A selection only. The work also included a full strategy deck, audio pieces and more video.",
+ note="The work also included a full strategy deck, audio pieces and more video.", morehead="+ deck, audio & video",
  rtitle="A calmer, clearer <b>voice</b>",
  rtext="<p>PauseAI got <mark>structured messaging guidance</mark> for AI-safety communication, reusable assets in a calm, credibility-first tone, and more consistency across public channels. Implementation stayed with the organisation.</p>",
  shows=["I can handle complex, sensitive topics.", "I segment audiences by knowledge, not just demographics.", "I make strategy decks people actually use."])

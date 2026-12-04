@@ -61,7 +61,7 @@ CAB = dict(slug="cairo-amman-bank", title="Cairo Amman Bank", kicker="Banking ·
        ("Budget split", "About <b>$100K on Meta</b> spread across goals, with Google Search and YouTube covering high-intent searches and video reach."),
        ("Testing & reporting", "Creative and audience variations per campaign, with regular performance reports and presentations to the bank.")],
  gal=[("cab-1.jpg", "Campaign creative")], galn=1,
- note="A selection only. Each goal ran its own set of statics and videos. Some campaign details stay private for the bank.",
+ note="Every goal (downloads, follows, loans, cards) ran its own set of statics and videos. Most stay private for the bank.", morehead="+ a set per goal",
  rtitle="Target hit in <b>6 months</b>",
  rtext="<p>Across the campaigns: <mark>150M+ views</mark> and <mark>100K+ link clicks</mark> on about <mark>$100K of Meta budget</mark>, and the campus app-download target was hit within six months.</p>",
  shows=["I can run many campaigns with different goals at the same time.", "I manage real budgets and real agencies.", "I report results that hold up in a boardroom."])
