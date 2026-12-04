@@ -109,10 +109,11 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 .port .pic img{width:100%;height:100%;object-fit:cover;object-position:42% 40%;display:block}
 .port .blob{position:absolute;left:-2%;bottom:6%;width:22%;aspect-ratio:1;border-radius:50%;background:var(--acc);z-index:-1}
 .chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;text-decoration:none;background:#fff;border:1px solid #e2e2de;border-radius:999px;padding:9px 16px 9px 9px;box-shadow:0 14px 30px -14px #0004;font-weight:600;font-size:15px;white-space:nowrap;animation:bob 5s ease-in-out infinite;transition:transform .2s,box-shadow .2s,background .2s}
-.chip .ic{width:32px;height:32px;border-radius:50%;background:#0c0c0d;color:var(--acc);display:grid;place-items:center;font-size:14px}.chip .ic svg{width:16px;height:16px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.chip:hover .ic svg{stroke:var(--acc)}
+.chip .ic{width:32px;height:32px;border-radius:50%;background:#0c0c0d;color:var(--acc);display:grid;place-items:center;font-size:14px}.chip .ic svg{width:16px;height:16px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .chip .ar{color:var(--soft);font-weight:500;transition:transform .2s}
-.chip:hover{background:var(--acc);border-color:var(--ink);animation-play-state:paused}
-.chip:hover .ar{transform:translate(2px,-2px);color:var(--ink)}
+@media(hover:hover){.chip:hover{background:var(--acc);border-color:var(--ink);animation-play-state:paused}
+.chip:hover .ar{transform:translate(2px,-2px);color:var(--ink)}}
+@media(hover:none),(pointer:coarse){.hero{background:none}}
 .chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .c1{top:6%;right:-4%}.c2{top:42%;left:-12%;animation-delay:-1.2s}.c3{bottom:8%;right:-2%;animation-delay:-2.5s}.c4{bottom:-3%;left:16%;animation-delay:-3.6s}.c5{top:16%;left:-10%;animation-delay:-4.4s}
 @keyframes bob{50%{transform:translateY(-8px)}}
