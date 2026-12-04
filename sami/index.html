@@ -109,7 +109,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 .port .pic img{width:100%;height:100%;object-fit:cover;object-position:42% 40%;display:block}
 .port .blob{position:absolute;left:-2%;bottom:6%;width:22%;aspect-ratio:1;border-radius:50%;background:var(--acc);z-index:-1}
 .chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;text-decoration:none;background:#fff;border:1px solid #e2e2de;border-radius:999px;padding:9px 16px 9px 9px;box-shadow:0 14px 30px -14px #0004;font-weight:600;font-size:15px;white-space:nowrap;animation:bob 5s ease-in-out infinite;transition:transform .2s,box-shadow .2s,background .2s}
-.chip .ic{width:32px;height:32px;border-radius:50%;background:#0c0c0d;color:var(--acc);display:grid;place-items:center;font-size:14px}
+.chip .ic{width:32px;height:32px;border-radius:50%;background:#0c0c0d;color:var(--acc);display:grid;place-items:center;font-size:14px}.chip .ic svg{width:16px;height:16px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.chip:hover .ic svg{stroke:var(--acc)}
 .chip .ar{color:var(--soft);font-weight:500;transition:transform .2s}
 .chip:hover{background:var(--acc);border-color:var(--ink);animation-play-state:paused}
 .chip:hover .ar{transform:translate(2px,-2px);color:var(--ink)}
@@ -117,7 +117,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 .c1{top:6%;right:-4%}.c2{top:42%;left:-12%;animation-delay:-1.2s}.c3{bottom:8%;right:-2%;animation-delay:-2.5s}.c4{bottom:-3%;left:16%;animation-delay:-3.6s}.c5{top:16%;left:-10%;animation-delay:-4.4s}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.port{order:-1;width:min(76vw,400px);margin:10px auto 26px}.c2{left:-6%}.c1{right:-2%}}
-@media(max-width:560px){.tag2{display:none}.chip{font-size:13px;padding:6px 12px 6px 6px;gap:7px}.chip .ic{width:26px;height:26px;font-size:12px}.c2{left:-9%}.c4{left:8%}.btns .btn{flex:1;justify-content:center}.hero h1{font-size:clamp(50px,14.5vw,76px)}}
+@media(max-width:560px){.tag2{display:none}.chip{font-size:13px;padding:6px 12px 6px 6px;gap:7px}.chip .ic{width:26px;height:26px;font-size:12px}.chip .ic svg{width:14px;height:14px}.c2{left:-9%}.c4{left:8%}.btns .btn{flex:1;justify-content:center}.hero h1{font-size:clamp(50px,14.5vw,76px)}}
 .ch{display:inline-block;opacity:0;transform:translateY(.35em);animation:up .6s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
 </style>
@@ -133,11 +133,11 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 </div>
 <div class="port">
 <span class="halo" aria-hidden="true"></span><img class="headimg" src="img/brain-head.jpg" alt="Cartoon of Sami with a split brain: strategy on one side, creativity on the other" width="1000" height="1000" fetchpriority="high"><span class="tag2 tl">Strategy</span><span class="tag2 tr2">Creativity</span>
-<a class="chip c1" href="#work"><span class="ic">★</span>Campaigns<span class="ar">↗</span></a>
-<a class="chip c2" href="#films"><span class="ic">▶</span>Video ads<span class="ar">↗</span></a>
-<a class="chip c3" href="#ads"><span class="ic">◼</span>Ads<span class="ar">↗</span></a>
-<a class="chip c5" href="#about"><span class="ic">☺</span>About me<span class="ar">↗</span></a>
-<a class="chip c4" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener"><span class="ic">↓</span>CV<span class="ar">↗</span></a>
+<a class="chip c1" href="#work"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg></span>Campaigns<span class="ar">↗</span></a>
+<a class="chip c2" href="#films"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>Video ads<span class="ar">↗</span></a>
+<a class="chip c3" href="#ads"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4.5 17l5-4.5 4 3.5 2.5-2 3.5 3"/></svg></span>Ads<span class="ar">↗</span></a>
+<a class="chip c5" href="#about"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.8 3.6-5.8 7-5.8s6.2 2 7 5.8"/></svg></span>About me<span class="ar">↗</span></a>
+<a class="chip c4" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.8L12 15.3l4.5-4.5M5 19.5h14"/></svg></span>CV<span class="ar">↗</span></a>
 </div>
 </div></header>
 
@@ -156,6 +156,7 @@ nav.dark .btn{background:var(--acc);color:#0c0c0d;border-color:var(--acc)}
 .lgt{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .lgr{display:flex;gap:14px;width:max-content;animation:slide 45s linear infinite}
 .lgt:hover .lgr{animation-play-state:paused}
+@media(max-width:700px){.lgr{animation:slide 16s linear infinite}}
 .lg{flex:none;height:64px;padding:0 26px;display:grid;place-items:center;opacity:.62;transition:opacity .3s}
 .lg:hover{opacity:1}
 .lg img{display:block;height:auto;width:auto;max-height:var(--h,40px);max-width:150px;object-fit:contain}
