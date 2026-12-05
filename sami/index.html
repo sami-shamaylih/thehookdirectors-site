@@ -132,6 +132,19 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 @media(max-width:560px){.tag2{display:none}.chip{font-size:13px;padding:6px 12px 6px 6px;gap:7px}.chip .ic{width:26px;height:26px;font-size:12px}.chip .ic svg{width:14px;height:14px}.c2{left:-9%}.c4{left:8%}.btns .btn{flex:1;justify-content:center}.hero h1{font-size:clamp(50px,14.5vw,76px)}}
 .ch{display:inline-block;opacity:0;transform:translateY(.35em);animation:up .6s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
+/* animated hero */
+.port{isolation:auto}
+.fl{position:absolute;left:-7.2%;top:-6.48%;width:125%;height:106.48%;mix-blend-mode:multiply;pointer-events:none}
+.fl video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:auto;cursor:pointer;transform-origin:45.6% 53%;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.port.done .fl{animation:lev 5s ease-in-out infinite}.port.done .fl video{transform:scale(1.14)}
+@keyframes lev{50%{transform:translateY(-14px)}}
+.port.anim .chip,.port.anim .tag2{opacity:0;visibility:hidden;translate:0 14px;transition:opacity .5s,translate .5s,visibility .5s,background .2s}
+.port.anim.done .chip,.port.anim.done .tag2{opacity:1;visibility:visible;translate:0 0}
+.port.done .c5{transition-delay:.35s}.port.done .c1{transition-delay:.47s}.port.done .c2{transition-delay:.59s}.port.done .c3{transition-delay:.71s}.port.done .c4{transition-delay:.83s}
+.port .rp{position:absolute;z-index:3;right:0;bottom:2%;width:38px;height:38px;border-radius:50%;border:1px solid #e2e2de;background:#fff;color:#0c0c0d;font-size:17px;cursor:pointer;display:grid;place-items:center;padding:0;opacity:0;visibility:hidden;transition:opacity .5s 1.2s,visibility .5s 1.2s}
+.port.done .rp{opacity:.85;visibility:visible}
+@media(max-width:900px){.port .chip{scale:.84}.port .c1{margin:-20px -16px 0 0}.port .c4{margin:-18px 0 0 -18px}.port .c2{margin:26px 0 0 -18px}.port .c3{margin:0 -16px -10px 0}.port .c5{margin-bottom:-14px}.port .rp{bottom:-8%;width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.port .rp{display:none}}
 </style>
 <header class="hero" id="top"><div class="wrap">
 <div>
@@ -144,7 +157,8 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 <div class="cert"><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="sc" d="M50,50 m-31,0 a31,31 0 1,1 62,0 a31,31 0 1,1 -62,0"/></defs><polygon points="98.00,50.00 94.12,55.81 96.36,62.42 91.11,67.03 91.57,74.00 85.30,77.09 83.94,83.94 77.09,85.30 74.00,91.57 67.03,91.11 62.42,96.36 55.81,94.12 50.00,98.00 44.19,94.12 37.58,96.36 32.97,91.11 26.00,91.57 22.91,85.30 16.06,83.94 14.70,77.09 8.43,74.00 8.89,67.03 3.64,62.42 5.88,55.81 2.00,50.00 5.88,44.19 3.64,37.58 8.89,32.97 8.43,26.00 14.70,22.91 16.06,16.06 22.91,14.70 26.00,8.43 32.97,8.89 37.58,3.64 44.19,5.88 50.00,2.00 55.81,5.88 62.42,3.64 67.03,8.89 74.00,8.43 77.09,14.70 83.94,16.06 85.30,22.91 91.57,26.00 91.11,32.97 96.36,37.58 94.12,44.19" fill="#0c0c0d"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c6f432" stroke-width="1.2"/><circle cx="50" cy="50" r="22" fill="#c6f432"/><text font-family="JetBrains Mono,monospace" font-size="6.6" font-weight="700" fill="#fff" letter-spacing=".6"><textPath href="#sc" textLength="190">CERTIFIED · DIGITAL MARKETING &amp; AI ·</textPath></text><path d="M40 50.5l6.5 6.5 13-14" fill="none" stroke="#0c0c0d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Certified in Digital Marketing &amp; AI</b><span>Relevancy Agency · Google Premier Partner</span><span class="also">Also certified: Google Ads · HubSpot</span></div></div>
 </div>
 <div class="port">
-<span class="halo" aria-hidden="true"></span><img class="headimg" src="img/brain-head.jpg" alt="Cartoon of Sami with a split brain: strategy on one side, creativity on the other" width="1000" height="1000" fetchpriority="high"><span class="tag2 tl">Strategy</span><span class="tag2 tr2">Creativity</span>
+<div class="fl"><video id="hv" src="media/hero.mp4" poster="img/hero-start.jpg" width="940" height="800" muted playsinline preload="auto" aria-label="Cartoon of Sami with a split brain: strategy on one side, creativity on the other. Tap to skip the animation"></video></div>
+<button class="rp" id="rp" type="button" aria-label="Replay animation"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4"/></svg></button><span class="tag2 tl">Strategy</span><span class="tag2 tr2">Creativity</span>
 <a class="chip c1" href="#work"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg></span>Campaigns<span class="ar">↗</span></a>
 <a class="chip c2" href="#films"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>Video ads<span class="ar">↗</span></a>
 <a class="chip c3" href="#ads"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4.5 17l5-4.5 4 3.5 2.5-2 3.5 3"/></svg></span>Ads<span class="ar">↗</span></a>
@@ -605,5 +619,19 @@ document.getElementById('tb').innerHTML=TL.map(t=>`<div class="tbc"><div class="
 .tools .tcount{display:none}.tools .tb{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}.tools .tbc{padding:16px}.tools .tbc h3{font-size:15px}.tools .tbc .hd2{margin-bottom:10px}.tools .tbc .hd2 i{width:28px;height:28px;border-radius:8px;font-size:13px}.tools .tbc li{font-size:12px;padding:4px 9px}
 @media(max-width:980px){.tools .tb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<script>
+(()=>{const v=document.getElementById('hv'),port=v.closest('.port');let t;
+port.classList.add('anim');
+const done=()=>{clearTimeout(t);port.classList.add('done')};
+const fail=()=>{v.poster='img/hero-end.jpg';done()};
+const arm=ms=>{clearTimeout(t);t=setTimeout(done,ms)};
+const play=()=>{port.classList.remove('done');try{v.currentTime=0}catch(e){}arm(12000);v.play().catch(fail)};
+v.addEventListener('playing',()=>{if(!port.classList.contains('done'))arm((v.duration-v.currentTime+3)*1000)});
+v.addEventListener('ended',done);v.addEventListener('error',fail);
+v.onclick=()=>{if(port.classList.contains('done'))return play();v.pause();if(v.duration)v.currentTime=v.duration-.02;done()};
+document.getElementById('rp').onclick=play;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.preload='none';v.onclick=null;fail()}else play();
+})();
+</script>
 </body>
 </html>
