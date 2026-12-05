@@ -87,9 +87,9 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 </style>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><img class="av" src="img/sami-circle.jpg" alt="" width="34" height="34">Sami Shamaylih</a>
-<ul><li><a href="#work">Work</a></li><li><a href="#films">Video ads</a></li><li><a href="#ads">Statics</a></li><li><a href="#sites">Websites</a></li><li><a href="#how">What I do</a></li><li><a href="#world">Markets</a></li><li><a href="#about">About</a></li></ul>
+<ul><li><a href="#work">Work</a></li><li><a href="#films">Video ads</a></li><li><a href="#ads">Statics</a></li><li><a href="#sites">Websites</a></li><li><a href="#beyond">Films</a></li><li><a href="#how">What I do</a></li><li><a href="#world">Markets</a></li><li><a href="#about">About</a></li></ul>
 <span class="nr"><a class="btn" href="#contact">Let's talk</a><button class="mb" id="mb" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></span>
-</div><div class="mm" id="mm"><a href="#work">Work</a><a href="#films">Video ads</a><a href="#ads">Statics</a><a href="#sites">Websites</a><a href="#how">What I do</a><a href="#world">Markets</a><a href="#about">About</a><a href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a></div></nav>
+</div><div class="mm" id="mm"><a href="#work">Work</a><a href="#films">Video ads</a><a href="#ads">Statics</a><a href="#sites">Websites</a><a href="#beyond">Films &amp; shows</a><a href="#how">What I do</a><a href="#world">Markets</a><a href="#about">About</a><a href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a></div></nav>
 
 <style>
 .hero{position:relative;--mx:70%;--my:40%;background:radial-gradient(600px circle at var(--mx) var(--my),#c6f43226,transparent 60%);padding-block:clamp(40px,6vw,96px) clamp(48px,6vw,96px);overflow:hidden}
@@ -325,6 +325,12 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 <div class="sg" id="sg"></div>
 <p class="note">Concept landing pages use fictional brands and offers.</p>
 </div></section>
+<section class="band films beyond fs" id="beyond"><div class="wrap">
+<span class="lab">Films &amp; shows</span>
+<h2>Stories, <b>not just ads.</b></h2>
+<div class="bg" id="bg"></div>
+</div></section>
+
 <style>
 .how{background:#fff}
 .dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,44px)}
@@ -567,6 +573,10 @@ const T=[["2014 – 2019","tv","BA, TV, Cinema & Radio","Girne American Universi
 ["2026 – now","spark","Founder","The Hook Directors","My remote ad studio: static and video ads from concept to final edit."],
 ["Now","phone","Builder","Tajroba","An experiences app for Amman, built as an MVP and submitted for funding."]];
 document.getElementById('tl').innerHTML=T.map((t,i)=>`<div class="st${i>=T.length-2?' now':''}"><span class="ic"><svg viewBox="0 0 24 24">${IC[t[1]]}</svg></span><time>${esc(t[0])}</time><h3>${esc(t[2])}<small><i>${esc(t[3])}</i></small></h3><p>${esc(t[4])}</p></div>`).join('');
+/* beyond */
+const B=[["AI show","Hairball Tonight","The history of cats","1v0ocpgK2tVA4qQSN9-uGzu04UGgccRsh","#4a2a52","img/hairball.jpg","wide"],["Short film","Connected","Loneliness in the phone age","1qY4t9ZCkUzC0gFkFfzmgva2mi-kLJymg","#1f2a4a","img/connected.jpg"],["Explainer","Base 360","Product explainer","1LsVU4xpHNTPrMzmHllA4zG1T7iLvQj8p","#1d4d4a"],["Show intro","Couch Shift","My personal show","1EU9duOFlO5Ag_oSEQWeDVOMNk_elZWzZ","#5a3a1a","img/couchshift-scene.jpg"],["AI avatar","Farah","Avatar explainer","1PUwmvYiX4T7XsvbQIHGGJYCmRjpKXhRh","#5a2a2a","img/farah.jpg"]];
+document.getElementById('bg').innerHTML=B.map(b=>{const ig=b[3]==='ig';const href=ig?'https://www.instagram.com/aispokesperson.jo/':D(b[3]);const img=ig?'':`<img src="${b[5]||`https://drive.google.com/thumbnail?id=${b[3]}&sz=w800`}" alt="" loading="lazy" onerror="this.remove()" style="object-position:50% 30%">`;
+ return `<a class="bc${b[6]?' wide':''}" style="--c:${b[4]}" href="${href}" target="_blank" rel="noopener">${img}<span class="go">${ig?'↗':'▶'}</span><span class="t"><em>${esc(b[0])}</em><b>${esc(b[1])}</b><small>${esc(b[2])}</small></span></a>`}).join('');
 /* menu */
 {const b=document.getElementById('mb'),m=document.getElementById('mm');const t=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>t(!m.classList.contains('open')));m.addEventListener('click',e=>{if(e.target.closest('a'))t(false)})}
 /* map arcs */
