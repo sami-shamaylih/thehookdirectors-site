@@ -256,10 +256,10 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 @media(max-width:600px){.fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ft b{font-size:16px}}
 </style>
 <section class="band films" id="films"><div class="wrap">
-<span class="lab">Video</span>
+<span class="lab">Selected work</span>
 <h2>Made to be <b>watched.</b></h2>
-<div class="vtab" role="tablist"><button class="on" data-t="sel" role="tab"><span class="tn" id="tn0">Best of</span><b>Selected work</b><small>My strongest ads, films and shows</small></button><button data-t="fg" role="tab"><span class="tn" id="tn1"></span><b>Video ads</b><small>Client and concept ads, made to sell</small></button><button data-t="bg" role="tab"><span class="tn" id="tn2"></span><b>Films &amp; shows</b><small>Short films, shows and explainers</small></button></div>
-<p class="vsub">Tap any to play with sound.</p>
+<div class="vtab" role="tablist"><button class="on" data-t="fg" role="tab"><span class="tn" id="tn1"></span><b>Video ads</b><small>Client and concept ads, made to sell</small></button><button data-t="bg" role="tab"><span class="tn" id="tn2"></span><b>Films &amp; shows</b><small>Short films, shows and explainers</small></button></div>
+<p class="vsub">A selection of the ads, films and shows I've made. Tap any to play with sound.</p>
 <div class="fg" id="fg"></div>
 <div class="bg" id="bg"></div>
 </div></section>
@@ -330,9 +330,7 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 
 
 <style>
-.vtab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;max-width:1000px}
-#bg.sel{grid-template-columns:repeat(3,minmax(0,1fr))}#bg.sel .bc.wide{grid-column:auto;aspect-ratio:16/11}#bg.sel{margin-top:18px}
-@media(max-width:900px){#bg.sel{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#bg.sel{grid-template-columns:minmax(0,1fr)}}
+.vtab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px;max-width:720px}
 .vtab.three{}
 .vtab button{position:relative;text-align:left;font-family:Inter,sans-serif;color:#fff;background:#151517;border:1.5px solid #2c2c30;border-radius:20px;padding:18px 20px 20px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,background .2s,transform .2s}
 .vtab button:hover{border-color:#6a6a70;transform:translateY(-2px)}
@@ -572,13 +570,8 @@ document.getElementById('bg').innerHTML=B.map(b=>{const ig=b[3]==='ig';const hre
 /* video tabs */
 {document.getElementById('tn1').textContent=F.length+' videos';document.getElementById('tn2').textContent=B.length+' pieces';
  const fgE=document.getElementById('fg'),bgE=document.getElementById('bg'),t=document.querySelectorAll('.vtab button');
- const SELF=['ctrl2','odyssey','quilty'],SELB=['Hairball Tonight','Connected','Couch Shift'];
- [...fgE.querySelectorAll('.fm')].forEach(el=>el.dataset.sel=SELF.includes(el.dataset.v)?'1':'');
- [...bgE.children].forEach((el,i)=>el.dataset.sel=SELB.includes(B[i][1])?'1':'');
- const show=m=>{const sel=m==='sel';fgE.hidden=m==='bg';bgE.hidden=m==='fg';bgE.classList.toggle('sel',sel);
-  [...fgE.children].forEach(el=>el.hidden=sel&&!el.dataset.sel);[...bgE.children].forEach(el=>el.hidden=sel&&!el.dataset.sel);
-  t.forEach(x=>x.classList.toggle('on',x.dataset.t===m))};
- t.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));show('sel')}
+ const show=m=>{fgE.hidden=m!=='fg';bgE.hidden=m!=='bg';t.forEach(x=>x.classList.toggle('on',x.dataset.t===m))};
+ t.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));show('fg')}
 /* menu */
 {const b=document.getElementById('mb'),m=document.getElementById('mm');const t=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>t(!m.classList.contains('open')));m.addEventListener('click',e=>{if(e.target.closest('a'))t(false)})}
 /* map arcs */
