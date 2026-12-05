@@ -87,9 +87,9 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 </style>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><img class="av" src="img/sami-circle.jpg" alt="" width="34" height="34">Sami Shamaylih</a>
-<ul><li><a href="#work">Work</a></li><li><a href="#films">Video</a></li><li><a href="#ads">Statics</a></li><li><a href="#sites">Websites</a></li><li><a href="#how">What I do</a></li><li><a href="#world">Markets</a></li><li><a href="#about">About</a></li></ul>
+<ul><li><a href="#work">Work</a></li><li><a href="#films">Video</a></li><li><a href="#ads">Statics</a></li><li><a href="#sites">Websites</a></li><li><a href="#world">Markets</a></li><li><a href="#about">About</a></li></ul>
 <span class="nr"><a class="btn" href="#contact">Let's talk</a><button class="mb" id="mb" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></span>
-</div><div class="mm" id="mm"><a href="#work">Work</a><a href="#films">Video</a><a href="#ads">Statics</a><a href="#sites">Websites</a><a href="#how">What I do</a><a href="#world">Markets</a><a href="#about">About</a><a href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a></div></nav>
+</div><div class="mm" id="mm"><a href="#work">Work</a><a href="#films">Video</a><a href="#ads">Statics</a><a href="#sites">Websites</a><a href="#world">Markets</a><a href="#about">About</a><a href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a></div></nav>
 
 <style>
 .hero{position:relative;--mx:70%;--my:40%;background:radial-gradient(600px circle at var(--mx) var(--my),#c6f43226,transparent 60%);padding-block:clamp(40px,6vw,96px) clamp(48px,6vw,96px);overflow:hidden}
@@ -258,7 +258,7 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 <section class="band films" id="films"><div class="wrap">
 <span class="lab">Video</span>
 <h2>Made to be <b>watched.</b></h2>
-<div class="vtab" role="tablist"><button class="on" data-t="fg" role="tab">Video ads</button><button data-t="bg" role="tab">Films &amp; shows</button></div>
+<div class="vtab" role="tablist"><button class="on" data-t="fg" role="tab"><span class="tn" id="tn1"></span><b>Video ads</b><small>Client and concept ads, made to sell</small></button><button data-t="bg" role="tab"><span class="tn" id="tn2"></span><b>Films &amp; shows</b><small>Short films, shows and explainers</small></button></div>
 <p class="vsub">Tap any to play with sound.</p>
 <div class="fg" id="fg"></div>
 <div class="bg" id="bg" hidden></div>
@@ -330,35 +330,20 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 
 
 <style>
-.vtab{display:inline-flex;gap:6px;margin-top:22px;padding:5px;border:1px solid #2c2c30;border-radius:99px}
-.vtab button{font:600 14px Inter,sans-serif;color:#b4b4ba;background:none;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;transition:background .2s,color .2s}
-.vtab button.on{background:#c6f432;color:#0c0c0d}
+.vtab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px;max-width:720px}
+.vtab button{position:relative;text-align:left;font-family:Inter,sans-serif;color:#fff;background:#151517;border:1.5px solid #2c2c30;border-radius:20px;padding:18px 20px 20px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,background .2s,transform .2s}
+.vtab button:hover{border-color:#6a6a70;transform:translateY(-2px)}
+.vtab button.on{border-color:#c6f432;background:#1b1f10}
+.vtab .tn{font:600 12px 'JetBrains Mono',monospace;color:#9b9ba0;letter-spacing:.06em}
+.vtab button.on .tn{color:#c6f432}
+.vtab b{font-size:20px;letter-spacing:-.01em}
+.vtab small{font-size:13.5px;color:#b4b4ba;line-height:1.4}
+.vtab button::after{content:"";position:absolute;right:18px;top:18px;width:10px;height:10px;border-radius:50%;border:1.5px solid #5a5a60}
+.vtab button.on::after{background:#c6f432;border-color:#c6f432}
+@media(max-width:520px){.vtab{gap:10px}.vtab button{padding:14px 14px 16px}.vtab b{font-size:17px}.vtab small{font-size:12.5px}}
 [hidden]{display:none!important}
 </style>
-<style>
-.how{background:#fff}
-.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,44px)}
-.dc{border:1px solid var(--line);border-radius:22px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
-.dc:hover{border-color:var(--ink);transform:translateY(-3px)}
-.dc .k{font:700 12px/1 var(--M,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.dc .n{font:600 clamp(30px,3.2vw,42px)/1 var(--D);letter-spacing:-.03em;background:linear-gradient(transparent 62%,#c6f432 62%);align-self:flex-start;padding:0 4px;margin-left:-4px}
-.dc h3{font-size:19px;letter-spacing:-.01em}
-.dc p{font-size:14.5px;line-height:1.55;color:var(--soft)}
-@media(max-width:900px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.dg{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band how" id="how"><div class="wrap">
-<span class="lab">What I do</span>
-<h2>From first idea <b>to final result.</b></h2>
-<div class="dg">
-<div class="dc"><span class="k">Strategy</span><span class="n">Organic + paid</span><h3>Content strategy</h3><p>Content plans, calendars and messaging built around one clear goal, for brands in Jordan and the Gulf.</p></div>
-<div class="dc"><span class="k">Media</span><span class="n">150M+ views</span><h3>Paid media</h3><p>Meta, Google, YouTube and LinkedIn campaigns, including a nationwide student push across Jordan.</p></div>
-<div class="dc"><span class="k">Creative</span><span class="n">60+ ads</span><h3>Ads and video</h3><p>Static and video ads made from concept and script to final edit, for every platform.</p></div>
-<div class="dc"><span class="k">Research</span><span class="n">3 markets</span><h3>Market entry</h3><p>Research and entry plans for companies heading into the US, the UK and Saudi Arabia.</p></div>
-<div class="dc"><span class="k">Training</span><span class="n">20 consultants</span><h3>Coaching</h3><p>Taught digital marketing and landing pages to consultants who went on to support 200 Jordanian businesses.</p></div>
-<div class="dc"><span class="k">Clients</span><span class="n">Clients + teams</span><h3>Reporting and accounts</h3><p>Client calls, strategy decks and clear reports for clients and senior management.</p></div>
-</div>
-</div></section>
+
 
 <style>
 .world{background:#0c0c0d;color:#fff}
@@ -582,6 +567,7 @@ const B=[["AI show","Hairball Tonight","The history of cats","1v0ocpgK2tVA4qQSN9
 document.getElementById('bg').innerHTML=B.map(b=>{const ig=b[3]==='ig';const href=ig?'https://www.instagram.com/aispokesperson.jo/':D(b[3]);const img=ig?'':`<img src="${b[5]||`https://drive.google.com/thumbnail?id=${b[3]}&sz=w800`}" alt="" loading="lazy" onerror="this.remove()" style="object-position:50% 30%">`;
  return `<a class="bc${b[6]?' wide':''}" style="--c:${b[4]}" href="${href}" target="_blank" rel="noopener">${img}<span class="go">${ig?'↗':'▶'}</span><span class="t"><em>${esc(b[0])}</em><b>${esc(b[1])}</b><small>${esc(b[2])}</small></span></a>`}).join('');
 /* video tabs */
+document.getElementById('tn1').textContent=F.length+' videos';document.getElementById('tn2').textContent=B.length+' pieces';
 {const t=document.querySelectorAll('.vtab button');t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.classList.toggle('on',x===b));document.getElementById('fg').hidden=b.dataset.t!=='fg';document.getElementById('bg').hidden=b.dataset.t!=='bg'}));
  window.showFilms=()=>{t[1].click();document.getElementById('films').scrollIntoView({behavior:'smooth'})}}
 /* menu */
