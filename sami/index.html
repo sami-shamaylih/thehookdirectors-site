@@ -268,11 +268,12 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 .more span{color:var(--acc);font-size:18px}
 @media(max-width:900px){.fg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ft b{font-size:16px}}
-.fg{grid-auto-flow:row dense}.fw{position:relative;grid-column:span 2;grid-row:span 2;aspect-ratio:9/16}
-.fw .fm{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;box-sizing:border-box}
-.fw .snd{display:none}.fw .cs{position:absolute;left:14px;top:14px;z-index:3;text-decoration:none;font-weight:600;font-size:13px;background:#c6f432;color:#0c0c0d;border-radius:999px;padding:9px 15px}
-.fw .ft b{font-size:clamp(20px,2.6vw,34px)}
-@media(min-width:901px){.fw{grid-column:3/span 2;grid-row:1/span 2}}
+.fg{display:flex;flex-wrap:wrap;justify-content:center;--n:5;--g:18px}.fg[hidden]{display:none}
+.fg>.fm,.fg>.fw{box-sizing:border-box;flex:none;width:calc((100% - (var(--n) - 1)*var(--g))/var(--n) - .1px)}
+.fw{position:relative;aspect-ratio:9/16}.fw .fm{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;box-sizing:border-box}
+.fw .snd{display:none}.fw .cs{position:absolute;left:12px;top:14px;z-index:3;text-decoration:none;font-weight:600;font-size:12px;white-space:nowrap;background:#c6f432;color:#0c0c0d;border-radius:999px;padding:7px 11px}
+@media(max-width:900px){.fg{--n:3}}
+@media(max-width:600px){.fg{--n:2;--g:12px}.fw .cs{left:8px;top:10px;font-size:10.5px;padding:6px 8px}}
 </style>
 <section class="band films" id="films"><div class="wrap">
 <span class="lab">Selected work</span>
@@ -553,7 +554,7 @@ const h=T.map(t=>`<span><b>${t[0]}</b>${esc(t[1])}</span>`).join('');document.ge
 /* trainers dots */
 
 /* films */
-const F=[["launch2","The Hook Directors","Studio launch","Own brand"],["ctrl2","CTRL+ II","Esports & gaming","Client ad"],["yalla","YALLATTE","Iced pistachio latte · concept ad","Concept ad"],["odyssey","Arabian Odyssey","Sign-up ad","Client ad"],["quilty","Mrs. Quilty","Heirloom quilts","Concept ad"],["corner","Corner Market","Retail","Concept ad"],["cash","Cash Offer","Real estate","Concept ad"],["ctrl","CTRL+","Esports & gaming","Client ad"],["pause","PauseAI","Global advocacy","Awareness"]];
+const F=[["launch2","The Hook Directors","Studio launch","Own brand"],["ctrl2","CTRL+ II","Esports & gaming","Client ad"],["yalla","YALLATTE","Iced coffee","Concept ad"],["odyssey","Arabian Odyssey","Sign-up ad","Client ad"],["quilty","Mrs. Quilty","Heirloom quilts","Concept ad"],["corner","Corner Market","Retail","Concept ad"],["cash","Cash Offer","Real estate","Concept ad"],["ctrl","CTRL+","Esports & gaming","Client ad"],["pause","PauseAI","Global advocacy","Awareness"]];
 const loopSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`media/h-${k}.mp4`,fullSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`media/f-${k}.mp4`,posterSrc=k=>k==='odyssey'?'img/odyssey-film.jpg':`media/p-${k}.jpg`;
 const fg=document.getElementById('fg');
 fg.innerHTML=F.map(f=>`<button class="fm" data-v="${f[0]}" aria-label="Play ${esc(f[1])} with sound"><video class="lp" muted loop playsinline preload="none" poster="${posterSrc(f[0])}" data-src="${loopSrc(f[0])}"></video><span class="pb" aria-hidden="true"></span><span class="snd" aria-hidden="true">🔊 Tap for sound</span><span class="ft"><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></button>`).join('');
