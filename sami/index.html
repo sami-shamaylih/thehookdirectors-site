@@ -268,6 +268,11 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 .more span{color:var(--acc);font-size:18px}
 @media(max-width:900px){.fg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ft b{font-size:16px}}
+.fg{grid-auto-flow:row dense}.fw{position:relative;grid-column:span 2;grid-row:span 2;aspect-ratio:9/16}
+.fw .fm{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;box-sizing:border-box}
+.fw .snd{display:none}.fw .cs{position:absolute;left:14px;top:14px;z-index:3;text-decoration:none;font-weight:600;font-size:13px;background:#c6f432;color:#0c0c0d;border-radius:999px;padding:9px 15px}
+.fw .ft b{font-size:clamp(20px,2.6vw,34px)}
+@media(min-width:901px){.fw{grid-column:3/span 2;grid-row:1/span 2}}
 </style>
 <section class="band films" id="films"><div class="wrap">
 <span class="lab">Selected work</span>
@@ -548,10 +553,11 @@ const h=T.map(t=>`<span><b>${t[0]}</b>${esc(t[1])}</span>`).join('');document.ge
 /* trainers dots */
 
 /* films */
-const F=[["launch2","The Hook Directors","Studio launch","Own brand"],["ctrl2","CTRL+ II","Esports & gaming","Client ad"],["odyssey","Arabian Odyssey","Sign-up ad","Client ad"],["quilty","Mrs. Quilty","Heirloom quilts","Concept ad"],["corner","Corner Market","Retail","Concept ad"],["cash","Cash Offer","Real estate","Concept ad"],["ctrl","CTRL+","Esports & gaming","Client ad"],["pause","PauseAI","Global advocacy","Awareness"]];
+const F=[["launch2","The Hook Directors","Studio launch","Own brand"],["ctrl2","CTRL+ II","Esports & gaming","Client ad"],["yalla","YALLATTE","Iced pistachio latte · concept ad","Concept ad"],["odyssey","Arabian Odyssey","Sign-up ad","Client ad"],["quilty","Mrs. Quilty","Heirloom quilts","Concept ad"],["corner","Corner Market","Retail","Concept ad"],["cash","Cash Offer","Real estate","Concept ad"],["ctrl","CTRL+","Esports & gaming","Client ad"],["pause","PauseAI","Global advocacy","Awareness"]];
 const loopSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`media/h-${k}.mp4`,fullSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`media/f-${k}.mp4`,posterSrc=k=>k==='odyssey'?'img/odyssey-film.jpg':`media/p-${k}.jpg`;
 const fg=document.getElementById('fg');
 fg.innerHTML=F.map(f=>`<button class="fm" data-v="${f[0]}" aria-label="Play ${esc(f[1])} with sound"><video class="lp" muted loop playsinline preload="none" poster="${posterSrc(f[0])}" data-src="${loopSrc(f[0])}"></video><span class="pb" aria-hidden="true"></span><span class="snd" aria-hidden="true">🔊 Tap for sound</span><span class="ft"><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></button>`).join('');
+{const b=fg.querySelector('[data-v="yalla"]'),w=document.createElement('div');w.className='fw';b.replaceWith(w);w.appendChild(b);w.insertAdjacentHTML('beforeend','<a class="cs" href="cases/yallatte.html">Case study ↗</a>')}
 const lps=[...fg.querySelectorAll('video.lp')];
 if(!rm){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});lps.forEach(v=>io.observe(v))}
 fg.addEventListener('click',e=>{const b=e.target.closest('button.fm');if(!b||b.classList.contains('playing'))return;
@@ -564,7 +570,7 @@ const A=[["quilty","Mrs. Quilty · quilts"],["sheen","Sheen · restaurant"],["hi
 document.getElementById('wall').innerHTML=A.map(a=>`<figure class="ad"><img src="img/${a[0]}.jpg" alt="${esc(a[1])} ad" loading="lazy" width="900" height="900"><figcaption>${esc(a[1])}</figcaption></figure>`).join('');
 
 /* docs */
-const X=[["Case study","Cairo Amman Bank · app downloads, brand follows, loans & cards","cases/cairo-amman-bank.html"],["Case study","Wadi Rum Film Camp","cases/wadi-rum.html"],["Case study","Sound Portrait","cases/sound-portrait.html"],["Case study","USAID × Mercy Corps (Iqlaa)","cases/usaid-mercy-corps.html"],["Case study","Kuluud Pharmacy","cases/kuluud-pharmacy.html"],["Case study","Hive Fit Nation · one membership unlocks gym, pool, classes & boxing · drove a wave of DMs and enquiries","cases/hive-fit-nation.html"],["Case study","Sheen Restaurant","cases/sheen.html"],["Case study","Tasdeer · market entry for 3 Jordanian companies (US, UK, Saudi)","cases/tasdeer.html"],["Case study","Arabian Odyssey","cases/arabian-odyssey.html"],["Case study","The S Clinic","cases/s-clinic.html"],["Case study","PauseAI","cases/pauseai.html"],["Case study","The Startup Project","cases/startup-project.html"],["Strategy","PauseAI · global communication strategy","1WZIABGg_N_BF03h7jQbgC2PdAfEp2cBa"],["Presentation","The Startup Festival","1ObMvl2UzxFLkK1mBnieNIpaW0TNN0Lmv"],["Pitch deck","Tajroba","1SbWUfleARVxhBL2ARIdql5Vn6gwJsiKR"],["Pitch deck","Couch Shift","1iY24hT0az_li9e3l90oAKLdjkXfHRfYN"],["Research","Al Bayrouty · US market feasibility","1uFEPheEUZqbcVxD3DwKbabxwcpRUk8-O"],["Research","Venus Chemicals · market study","1R3G0d8KuuxYOh3wIdgngTzTYLdP9Y-0S"]];
+const X=[["Case study","YALLATTE · concept ad: iced pistachio latte","cases/yallatte.html"],["Case study","Cairo Amman Bank · app downloads, brand follows, loans & cards","cases/cairo-amman-bank.html"],["Case study","Wadi Rum Film Camp","cases/wadi-rum.html"],["Case study","Sound Portrait","cases/sound-portrait.html"],["Case study","USAID × Mercy Corps (Iqlaa)","cases/usaid-mercy-corps.html"],["Case study","Kuluud Pharmacy","cases/kuluud-pharmacy.html"],["Case study","Hive Fit Nation · one membership unlocks gym, pool, classes & boxing · drove a wave of DMs and enquiries","cases/hive-fit-nation.html"],["Case study","Sheen Restaurant","cases/sheen.html"],["Case study","Tasdeer · market entry for 3 Jordanian companies (US, UK, Saudi)","cases/tasdeer.html"],["Case study","Arabian Odyssey","cases/arabian-odyssey.html"],["Case study","The S Clinic","cases/s-clinic.html"],["Case study","PauseAI","cases/pauseai.html"],["Case study","The Startup Project","cases/startup-project.html"],["Strategy","PauseAI · global communication strategy","1WZIABGg_N_BF03h7jQbgC2PdAfEp2cBa"],["Presentation","The Startup Festival","1ObMvl2UzxFLkK1mBnieNIpaW0TNN0Lmv"],["Pitch deck","Tajroba","1SbWUfleARVxhBL2ARIdql5Vn6gwJsiKR"],["Pitch deck","Couch Shift","1iY24hT0az_li9e3l90oAKLdjkXfHRfYN"],["Research","Al Bayrouty · US market feasibility","1uFEPheEUZqbcVxD3DwKbabxwcpRUk8-O"],["Research","Venus Chemicals · market study","1R3G0d8KuuxYOh3wIdgngTzTYLdP9Y-0S"]];
 document.getElementById('ix').innerHTML=X.map(x=>{const w=x[2].startsWith("cases/");return `<a href="${w?x[2]:D(x[2])}"${w?"":" target=\"_blank\" rel=\"noopener\""}><em>${esc(x[0])}</em><b>${esc(x[1])}</b><span>${w?"Read ↗":"Open PDF ↗"}</span></a>`}).join('');
 
 /* story */
