@@ -258,10 +258,10 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 <section class="band films" id="films"><div class="wrap">
 <span class="lab">Video</span>
 <h2>Made to be <b>watched.</b></h2>
-<div class="vtab" role="tablist"><button class="on" data-t="fg" role="tab"><span class="tn" id="tn1"></span><b>Video ads</b><small>Client and concept ads, made to sell</small></button><button data-t="bg" role="tab"><span class="tn" id="tn2"></span><b>Films &amp; shows</b><small>Short films, shows and explainers</small></button></div>
+<div class="vtab" role="tablist"><button class="on" data-t="sel" role="tab"><span class="tn" id="tn0">Best of</span><b>Selected work</b><small>My strongest ads, films and shows</small></button><button data-t="fg" role="tab"><span class="tn" id="tn1"></span><b>Video ads</b><small>Client and concept ads, made to sell</small></button><button data-t="bg" role="tab"><span class="tn" id="tn2"></span><b>Films &amp; shows</b><small>Short films, shows and explainers</small></button></div>
 <p class="vsub">Tap any to play with sound.</p>
 <div class="fg" id="fg"></div>
-<div class="bg" id="bg" hidden></div>
+<div class="bg" id="bg"></div>
 </div></section>
 
 <style>
@@ -330,7 +330,10 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 
 
 <style>
-.vtab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px;max-width:720px}
+.vtab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;max-width:1000px}
+#bg.sel{grid-template-columns:repeat(3,minmax(0,1fr))}#bg.sel .bc.wide{grid-column:auto;aspect-ratio:16/11}#bg.sel{margin-top:18px}
+@media(max-width:900px){#bg.sel{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#bg.sel{grid-template-columns:minmax(0,1fr)}}
+.vtab.three{}
 .vtab button{position:relative;text-align:left;font-family:Inter,sans-serif;color:#fff;background:#151517;border:1.5px solid #2c2c30;border-radius:20px;padding:18px 20px 20px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,background .2s,transform .2s}
 .vtab button:hover{border-color:#6a6a70;transform:translateY(-2px)}
 .vtab button.on{border-color:#c6f432;background:#1b1f10}
@@ -340,7 +343,7 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 .vtab small{font-size:13.5px;color:#b4b4ba;line-height:1.4}
 .vtab button::after{content:"";position:absolute;right:18px;top:18px;width:10px;height:10px;border-radius:50%;border:1.5px solid #5a5a60}
 .vtab button.on::after{background:#c6f432;border-color:#c6f432}
-@media(max-width:520px){.vtab{gap:10px}.vtab button{padding:14px 14px 16px}.vtab b{font-size:17px}.vtab small{font-size:12.5px}}
+@media(max-width:700px){.vtab{gap:8px}.vtab button{padding:12px 10px 13px;border-radius:16px}.vtab b{font-size:14px;line-height:1.2}.vtab small{display:none}.vtab .tn{font-size:10.5px}.vtab button::after{right:10px;top:12px;width:8px;height:8px}}
 [hidden]{display:none!important}
 </style>
 
@@ -567,9 +570,15 @@ const B=[["AI show","Hairball Tonight","The history of cats","1v0ocpgK2tVA4qQSN9
 document.getElementById('bg').innerHTML=B.map(b=>{const ig=b[3]==='ig';const href=ig?'https://www.instagram.com/aispokesperson.jo/':D(b[3]);const img=ig?'':`<img src="${b[5]||`https://drive.google.com/thumbnail?id=${b[3]}&sz=w800`}" alt="" loading="lazy" onerror="this.remove()" style="object-position:50% 30%">`;
  return `<a class="bc${b[6]?' wide':''}" style="--c:${b[4]}" href="${href}" target="_blank" rel="noopener">${img}<span class="go">${ig?'↗':'▶'}</span><span class="t"><em>${esc(b[0])}</em><b>${esc(b[1])}</b><small>${esc(b[2])}</small></span></a>`}).join('');
 /* video tabs */
-document.getElementById('tn1').textContent=F.length+' videos';document.getElementById('tn2').textContent=B.length+' pieces';
-{const t=document.querySelectorAll('.vtab button');t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.classList.toggle('on',x===b));document.getElementById('fg').hidden=b.dataset.t!=='fg';document.getElementById('bg').hidden=b.dataset.t!=='bg'}));
- window.showFilms=()=>{t[1].click();document.getElementById('films').scrollIntoView({behavior:'smooth'})}}
+{document.getElementById('tn1').textContent=F.length+' videos';document.getElementById('tn2').textContent=B.length+' pieces';
+ const fgE=document.getElementById('fg'),bgE=document.getElementById('bg'),t=document.querySelectorAll('.vtab button');
+ const SELF=['ctrl2','odyssey','quilty'],SELB=['Hairball Tonight','Connected','Couch Shift'];
+ [...fgE.querySelectorAll('.fm')].forEach(el=>el.dataset.sel=SELF.includes(el.dataset.v)?'1':'');
+ [...bgE.children].forEach((el,i)=>el.dataset.sel=SELB.includes(B[i][1])?'1':'');
+ const show=m=>{const sel=m==='sel';fgE.hidden=m==='bg';bgE.hidden=m==='fg';bgE.classList.toggle('sel',sel);
+  [...fgE.children].forEach(el=>el.hidden=sel&&!el.dataset.sel);[...bgE.children].forEach(el=>el.hidden=sel&&!el.dataset.sel);
+  t.forEach(x=>x.classList.toggle('on',x.dataset.t===m))};
+ t.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));show('sel')}
 /* menu */
 {const b=document.getElementById('mb'),m=document.getElementById('mm');const t=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>t(!m.classList.contains('open')));m.addEventListener('click',e=>{if(e.target.closest('a'))t(false)})}
 /* map arcs */
