@@ -271,9 +271,10 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 .fg{display:flex;flex-wrap:wrap;justify-content:center;--n:5;--g:18px}.fg[hidden]{display:none}
 .fg>.fm,.fg>.fw{box-sizing:border-box;flex:none;width:calc((100% - (var(--n) - 1)*var(--g))/var(--n) - .1px)}
 .fw{position:relative;aspect-ratio:9/16}.fw .fm{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;box-sizing:border-box}
-.fw .snd{display:none}.fw .cs{position:absolute;left:12px;top:14px;z-index:3;text-decoration:none;font-weight:600;font-size:12px;white-space:nowrap;background:#c6f432;color:#0c0c0d;border-radius:999px;padding:7px 11px}
+.fw .snd{display:none}.fw .cs{position:absolute;right:10px;bottom:10px;z-index:3;text-decoration:none;font-weight:600;font-size:12px;white-space:nowrap;background:#00000073;color:#fff;border:1px solid #ffffff59;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:7px 12px}.fw .cs:hover{background:#c6f432;border-color:#c6f432;color:#0c0c0d}.fw .ft{bottom:52px}.fw .fm.playing~.cs{display:none}
+.fw .over{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#000b;border-radius:18px}.fw .over a,.fw .over button{font:600 13px Inter,system-ui,sans-serif;border-radius:999px;padding:12px 17px;white-space:nowrap;cursor:pointer;text-decoration:none}.fw .over a{background:#c6f432;color:#0c0c0d;border:0}.fw .over button{background:none;color:#fff;border:1px solid #ffffff66}
 @media(max-width:900px){.fg{--n:3}}
-@media(max-width:600px){.fg{--n:2;--g:12px}.fw .cs{left:8px;top:10px;font-size:10.5px;padding:6px 8px}}
+@media(max-width:600px){.fg{--n:2;--g:12px}.fw .cs{right:8px;bottom:8px;font-size:10.5px;padding:7px 11px}.fw .ft{bottom:46px}}
 </style>
 <section class="band films" id="films"><div class="wrap">
 <span class="lab">Selected work</span>
@@ -559,12 +560,16 @@ const loopSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`media/h-${k}.mp4`,fullSrc
 const fg=document.getElementById('fg');
 fg.innerHTML=F.map(f=>`<button class="fm" data-v="${f[0]}" aria-label="Play ${esc(f[1])} with sound"><video class="lp" muted loop playsinline preload="none" poster="${posterSrc(f[0])}" data-src="${loopSrc(f[0])}"></video><span class="pb" aria-hidden="true"></span><span class="snd" aria-hidden="true">🔊 Tap for sound</span><span class="ft"><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></button>`).join('');
 const CS={yalla:"yallatte",launch2:"film-hook-directors",ctrl2:"film-ctrl-plus-relay",odyssey:"film-arabian-odyssey",quilty:"film-mrs-quilty",corner:"film-corner-market",cash:"film-cash-offer",ctrl:"film-ctrl-plus",pause:"film-pauseai"};fg.querySelectorAll('.fm').forEach(b=>{const k=b.dataset.v;if(!CS[k])return;const w=document.createElement('div');w.className='fw';b.replaceWith(w);w.appendChild(b);w.insertAdjacentHTML('beforeend',`<a class="cs" href="cases/${CS[k]}.html">Case study ↗</a>`)});
+function endScreen(b,m){const w=b.parentElement,c=w.querySelector('.cs');if(!c)return;const clear=()=>w.querySelector('.over')?.remove();
+ m.addEventListener('ended',()=>{if(document.fullscreenElement===m)document.exitFullscreen().catch(()=>{});else if(m.webkitDisplayingFullscreen)m.webkitExitFullscreen();
+  clear();const o=document.createElement('div');o.className='over';o.innerHTML=`<a href="${c.getAttribute('href')}">Case study ↗</a><button type="button">↻ Replay</button>`;o.querySelector('button').onclick=()=>{clear();m.currentTime=0;m.play()};w.appendChild(o)});
+ m.addEventListener('play',clear)}
 const lps=[...fg.querySelectorAll('video.lp')];
 if(!rm){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});lps.forEach(v=>io.observe(v))}
 fg.addEventListener('click',e=>{const b=e.target.closest('button.fm');if(!b||b.classList.contains('playing'))return;
- document.querySelectorAll('.fm.playing video.full').forEach(v=>v.pause());
+ document.querySelectorAll('.fm.playing').forEach(o=>{const v=o.querySelector('video.full');if(v){v.pause();v.remove()}o.classList.remove('playing');o.parentElement.querySelector('.over')?.remove()});
  const m=document.createElement('video');m.className='full';m.src=fullSrc(b.dataset.v);m.controls=true;m.playsInline=true;m.autoplay=true;m.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#000';
- b.appendChild(m);b.classList.add('playing');m.play().catch(()=>{})});
+ b.appendChild(m);b.classList.add('playing');endScreen(b,m);m.play().catch(()=>{})});
 
 /* ad wall */
 const A=[["quilty","Mrs. Quilty · quilts"],["sheen","Sheen · restaurant"],["hive","Hive Fit Nation · one membership, everything unlocked"],["tajroba","Tajroba · app"],["sclinic","S Clinic · skin"],["cashoffer","Cash Offer · real estate"],["education","Education campaign"],["ctrl","CTRL+ · esports"],["kuluud","Kuluud · pharmacy"],["cornermarket","Corner Market · retail"],["tasdeer","Tasdeer · consulting"],["startup","The Startup Festival · events"]];
