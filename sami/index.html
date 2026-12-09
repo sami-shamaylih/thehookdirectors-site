@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>Sami Shamaylih · Portfolio</title>
-<meta name="description" content="Sami Shamaylih: media buyer, ad maker and account lead.">
+<meta name="description" content="Sami Shamaylih: media buyer and creative strategist in Amman. Paid media, video and static ads, and campaign strategy. Open to remote or on-site roles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -184,7 +184,8 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 .lgt:hover .lgr{animation-play-state:paused}
 @media(max-width:700px){.lgr{animation:slide 16s linear infinite}}
 @media (prefers-reduced-motion:reduce){.lgt{overflow-x:auto;-webkit-overflow-scrolling:touch;-webkit-mask-image:none;mask-image:none}.lgr{animation:none!important}}
-.lg{flex:none;height:64px;padding:0 26px;display:grid;place-items:center;opacity:.62;transition:opacity .3s}
+.lg{flex:none;min-height:84px;padding:0 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:.62;transition:opacity .3s}
+.lg small{font:500 11px var(--M);color:#8d8d93;white-space:nowrap;letter-spacing:.01em}
 .lg:hover{opacity:1}
 .lg img{display:block;height:auto;width:auto;max-height:var(--h,40px);max-width:150px;object-fit:contain}
 .lg.t{font-family:var(--D);font-weight:700;font-size:20px;color:#fff;letter-spacing:-.01em;white-space:nowrap}
@@ -450,7 +451,7 @@ nav.dark .mm,nav.dark .mm a{border-color:#ffffff1a}
 <p>I started in media, so I think in stories first, then I fell for the numbers. I love to create: static and video ads, short movies, series, apps, songs. I can take an idea from nothing to finished on my own, and I'm just as happy working as part of a team.</p>
 <p>I like ads that are worth watching, plans that start with research, and reports that hold up in a meeting.</p>
 <ul class="abf"><li><em>Based in</em>Amman, Jordan</li><li><em>Languages</em>Arabic &amp; English</li><li><em>Open to</em>Remote &amp; on-site</li><li><em>Off the clock</em>Tajroba, short movies, the Couch Shift show, and apps for fun and for business</li></ul>
-<div class="abb"><a class="btn" href="#contact">Say hello</a><a class="btn alt" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">Download CV</a></div>
+<div class="abb"><a class="btn" href="#contact">Let's talk</a><a class="btn alt" href="Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">Download CV</a></div>
 </div></div></section>
 <section class="band story2" id="story"><div class="wrap">
 <span class="lab">The story so far</span>
@@ -547,8 +548,8 @@ document.getElementById('mdx').onclick=close;md.addEventListener('click',e=>{if(
 const nums=document.querySelectorAll('#nums b');
 if(!rm){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,n=+b.dataset.n,suf=b.dataset.s;let t0;const step=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);b.textContent=b.dataset.p+Math.round(n*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);setTimeout(()=>{b.textContent=b.dataset.p+n+suf},1500)})},{threshold:.5});nums.forEach(b=>io.observe(b))}
 /* logos */
-{const L=[["cab","Cairo Amman Bank",56],["usaid","USAID",40],["mercycorps","Mercy Corps",34],["kulud","Kulud Pharmacy",48],["sclinic","The S Clinic",44],["sheen","Sheen",54],["hive","Hive Fit Nation",38],["tasdeer","Tasdeer Management Consulting",38],["ctrl","CTRL+",32],["pauseai","PauseAI",30],["martech","MarTech Agency",22],["atg","Arab Telemedia Group",58],["odyssey","Arabian Odyssey",54],["tajroba","Tajroba",32]];
-const h=L.map(l=>l[0]==='t'?`<span class="lg t">${esc(l[1])}</span>`:`<span class="lg"><img src="img/logos/${l[0]}.png" alt="${esc(l[1])}" style="--h:${l[2]}px" decoding="async"></span>`).join('');document.getElementById('lgr').innerHTML=h+h}
+{const L=[["cab","Cairo Amman Bank",56],["usaid","USAID",40],["mercycorps","Mercy Corps",34],["kulud","Kulud Pharmacy",48],["sclinic","The S Clinic",44],["sheen","Sheen",54],["hive","Hive Fit Nation",38],["tasdeer","Tasdeer Management Consulting",38,"Tasdeer"],["ctrl","CTRL+",32],["pauseai","PauseAI",30],["martech","MarTech Agency",22],["atg","Arab Telemedia Group",58,"Arab Tele Media"],["odyssey","Arabian Odyssey",54],["tajroba","Tajroba",32]];
+const h=L.map(l=>l[0]==='t'?`<span class="lg t">${esc(l[1])}</span>`:`<span class="lg"><img src="img/logos/${l[0]}.png" alt="${esc(l[1])}" style="--h:${l[2]}px" decoding="async"><small>${esc(l[3]||l[1])}</small></span>`).join('');document.getElementById('lgr').innerHTML=h+h}
 /* ticker */
 {const T=[["1M+","views · Arabian Odyssey"],["140","sign-ups in 2 weeks · Arabian Odyssey"],["190+","sign-ups · The Startup Project"],["720K+","views · Sound Portrait"],["2.1K","link clicks · Sound Portrait"],["40","sign-ups · Wadi Rum Film Camp"],["200K+","views · Wadi Rum Film Camp"],["60+","ads designed"],["20","consultants trained · USAID × Mercy Corps (Iqlaa)"],["8","industries"]];
 const h=T.map(t=>`<span><b>${t[0]}</b>${esc(t[1])}</span>`).join('');document.getElementById('tick').innerHTML=h+h}
