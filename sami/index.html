@@ -66,7 +66,12 @@ mark{background:linear-gradient(transparent 58%,var(--acc) 58%);color:inherit;pa
 .abb{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 @media(max-width:860px){.ab{grid-template-columns:1fr}.abp{max-width:420px}}
 </style>
-</head>
+<style>.lb{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#000c;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:20px}
+.lb.on{display:grid}.lbb{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
+.lbb video{display:block;width:auto;height:auto;max-width:min(980px,92vw);max-height:80vh;min-height:min(560px,70vh);object-fit:contain;border-radius:22px;background:#000;box-shadow:0 40px 90px -30px #000}
+.lbb a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid #ffffff55;border-radius:999px;padding:10px 18px}
+.lbx{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0c0c0d;font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:700px){.lbb video{min-height:0}}</style></head>
 <body>
 
 <style>
@@ -565,7 +570,7 @@ const h=T.map(t=>`<span><b>${t[0]}</b>${esc(t[1])}</span>`).join('');document.ge
 /* trainers dots */
 
 /* films */
-const F=[["onetap","One Tap, A New World","theQapp · concept ad","Concept ad"],["variety","What's the Plan?","theQapp · concept ad","Concept ad"],["launch2","The Hook Directors","Studio launch","Own brand"],["ctrl2","CTRL+ II","Esports & gaming","Client ad"],["yalla","YALLATTE","Iced coffee","Concept ad"],["odyssey","Arabian Odyssey","Sign-up ad","Client ad"],["quilty","Mrs. Quilty","Quilting box","Test ad"],["corner","Corner Market","Retail","Concept ad"],["cash","Cash Offer","Real estate","Self-initiated"],["ctrl","CTRL+","Esports & gaming","Client ad"],["pause","PauseAI","Global advocacy","Awareness"]];
+const F=[["onetap","One Tap, A New World","theQapp · concept ad","Concept ad"],["variety","What's the Plan?","theQapp · concept ad","Concept ad"],["base360","Base360","Explainer · test task","Test task"],["launch2","The Hook Directors","Studio launch","Own brand"],["ctrl2","CTRL+ II","Esports & gaming","Client ad"],["yalla","YALLATTE","Iced coffee","Concept ad"],["odyssey","Arabian Odyssey","Sign-up ad","Client ad"],["quilty","Mrs. Quilty","Quilting box","Test ad"],["corner","Corner Market","Retail","Concept ad"],["cash","Cash Offer","Real estate","Self-initiated"],["ctrl","CTRL+","Esports & gaming","Client ad"],["pause","PauseAI","Global advocacy","Awareness"]];
 const loopSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`media/h-${k}.mp4`,fullSrc=k=>k==='odyssey'?'img/odyssey-film.mp4':`media/f-${k}.mp4`,posterSrc=k=>k==='odyssey'?'img/odyssey-film.jpg':`media/p-${k}.jpg`;
 const fg=document.getElementById('fg');
 fg.innerHTML=F.map(f=>`<button class="fm" data-v="${f[0]}" aria-label="Play ${esc(f[1])} with sound"><video class="lp" muted loop playsinline preload="none" poster="${posterSrc(f[0])}" data-src="${loopSrc(f[0])}"></video><span class="pb" aria-hidden="true"></span><span class="snd" aria-hidden="true">🔊 Tap for sound</span><span class="ft"><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></button>`).join('');
@@ -576,10 +581,14 @@ function endScreen(b,m){const w=b.parentElement,c=w.querySelector('.cs');if(!c)r
  m.addEventListener('play',clear)}
 const lps=[...fg.querySelectorAll('video.lp')];
 if(!rm){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});lps.forEach(v=>io.observe(v))}
-fg.addEventListener('click',e=>{const b=e.target.closest('button.fm');if(!b||b.classList.contains('playing'))return;
- document.querySelectorAll('.fm.playing').forEach(o=>{const v=o.querySelector('video.full');if(v){v.pause();v.remove()}o.classList.remove('playing');o.parentElement.querySelector('.over')?.remove()});
- const m=document.createElement('video');m.className='full';m.src=fullSrc(b.dataset.v);m.controls=true;m.playsInline=true;m.autoplay=true;m.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#000';
- b.appendChild(m);b.classList.add('playing');endScreen(b,m);m.play().catch(()=>{})});
+const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.innerHTML='<button type="button" class="lbx" aria-label="Close">×</button><div class="lbb"></div>';document.body.appendChild(lb);
+const lbb=lb.querySelector('.lbb');let opener;
+const shut=()=>{if(!lb.classList.contains('on'))return;lbb.innerHTML='';lb.classList.remove('on');document.body.style.overflow='';opener&&opener.focus();if(!rm)lps.forEach(v=>{const r=v.getBoundingClientRect();if(v.src&&r.bottom>0&&r.top<innerHeight)v.play().catch(()=>{})})};
+fg.addEventListener('click',e=>{const b=e.target.closest('button.fm');if(!b)return;opener=b;const k=b.dataset.v;
+ const m=document.createElement('video');m.src=fullSrc(k);m.poster=k==='base360'?'':posterSrc(k);m.controls=true;m.playsInline=true;m.autoplay=true;m.setAttribute('controlslist','nofullscreen nodownload');m.disablePictureInPicture=true;m.setAttribute('aria-label',b.getAttribute('aria-label'));
+ lbb.innerHTML='';lbb.appendChild(m);const c=b.parentElement.classList.contains('fw')&&b.parentElement.querySelector('.cs');if(c)lbb.insertAdjacentHTML('beforeend',`<a href="${c.getAttribute('href')}">Case study ↗</a>`);
+ lps.forEach(v=>v.pause());lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.lbx').focus();m.play().catch(()=>{})});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbb||e.target.closest('.lbx'))shut()});addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 
 /* ad wall */
 const A=[["quilty","Mrs. Quilty · quilts"],["sheen","Sheen · restaurant"],["hive","Hive Fit Nation · one membership, everything unlocked"],["tajroba","Tajroba · app"],["sclinic","S Clinic · skin"],["cashoffer","Cash Offer · real estate"],["education","Education campaign"],["ctrl","CTRL+ · esports"],["kuluud","Kuluud · pharmacy"],["cornermarket","Corner Market · retail"],["tasdeer","Tasdeer · consulting"],["startup","The Startup Festival · events"]];
