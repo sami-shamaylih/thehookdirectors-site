@@ -40,7 +40,7 @@ def table(head, rows): return '<table class="tb"><tr>'+"".join(f"<th>{h}</th>" f
 plan = [("Acquisition · 55%","New users in Riyadh. Women-led, 25 to 40. Interests: family, entertainment, events, travel, dining. Broad tested against interests, then <b>1 to 3% lookalikes</b> of installers."),
  ("Retargeting · 25%","People who watched 75%, engaged, visited the profile, installed without registering or left checkout. <b>Purchasers excluded.</b>"),
  ("Testing · 15%","Hooks, order of activities, Download against Book now, women-led against all genders. 5% held in reserve."),
- ("Delivery","Spark Ads from theQapp's own account. For You feed, Pangle off. Maximum Delivery for 7 days, then Cost Cap.")]
+ ("Delivery","Spark Ads from the brand's own account. For You feed, Pangle off. Maximum Delivery for 7 days, then Cost Cap.")]
 pl = "".join(f'<div class="pl"><em>{a}</em><div>{b}</div></div>' for a,b in plan)
 
 page = f'''<!DOCTYPE html>
@@ -50,11 +50,10 @@ page = f'''<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>{css}</style></head><body>
 <nav><div class="w"><a href="../#films">← Sami Shamaylih</a><a class="cv" href="../Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV</a></div></nav>
-<header class="yh"><div class="w"><div><span class="lab">Concept ads · TikTok · Riyadh</span><h1>theQapp</h1><p class="tl">Three ways to answer "what's the plan?"</p>
+<header class="yh"><div class="w"><div><span class="lab">Concept ad · TikTok · Riyadh</span><h1>theQapp</h1><p class="tl">Three ways to answer "what's the plan?"</p>
 <p class="in">A family and friends activities app. I wrote the concepts, directed the AI production and planned how each ad would be targeted and tested.</p>
 <div class="tags"><span>Creative direction</span><span>AI video &amp; voice</span><span>Arabic copy</span><span>TikTok media plan</span></div></div>
 <div class="ph"><video src="../media/f-onetap.mp4" poster="../media/p-onetap.jpg" controls playsinline preload="none"></video><small>One tap, a new world</small></div></div></header>
-<section><div class="w"><div class="note" style="margin-top:0"><em>Concept ad</em><p>Made for a content creator assignment. Not commissioned or run by theQapp, so there are no live results. Ratings and booking screens in the motion ad are placeholders, offers need checking before use, and budgets and targets are planning figures.</p></div></div></section>
 {body}
 <section class="mp"><div class="w"><span class="lab">Targeting</span><h2>Who sees it, <b>and when</b></h2><p class="sub">A 28-day Spark Ads plan: cold audiences in, warm viewers back.</p><div class="plg">{pl}</div></div></section>
 <section><div class="w"><span class="lab">Budget and measurement</span><h2>A pilot <b>before scale</b></h2>
