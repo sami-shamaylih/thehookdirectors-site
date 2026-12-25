@@ -1,1 +1,1 @@
-{ "headers": [ { "source": "/(v|i)/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=86400" } ] } ] }
+{ "redirects": [ { "source": "/(.*)", "destination": "https://sami-shamaylih-work.vercel.app/", "permanent": false } ] }
