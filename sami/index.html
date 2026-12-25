@@ -53,7 +53,7 @@ const sec=document.getElementById('proof'),box=document.getElementById('pst'),nu
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let x=0,last=scrollY,seen=false;
 new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();let t0;const step=t=>{t0??=t;const p=Math.min((t-t0)/1600,1),k=1-(1-p)**3;nums.forEach(b=>b.textContent=b.dataset.p+Math.round(b.dataset.n*k)+b.dataset.s);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.6}).observe(box);
 nums.forEach(b=>b.textContent=b.dataset.p+'0'+b.dataset.s);
-const move=()=>{const d=scrollY-last;last=scrollY;const half=row.scrollWidth/2;if(half){x=(x+.45+Math.abs(d)*.6)%half;row.style.transform=`translateX(${-x}px)`}requestAnimationFrame(move)};requestAnimationFrame(move)}}
+const move=()=>{const d=scrollY-last;last=scrollY;const half=row.scrollWidth/2;if(half){x=(x+.45+Math.abs(d)*.6)%half;row.style.transform=`translateX(${x-half}px)`}requestAnimationFrame(move)};requestAnimationFrame(move)}}
 </script>
 <style>
 #videos{background:#050608;transition:background-color .6s;overflow:hidden;padding:84px 0 22px}
