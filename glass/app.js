@@ -23,9 +23,9 @@ const JOBS=[['2014 to 2019','TV, Cinema and Radio','Girne American University'],
 $('tl').innerHTML=JOBS.map(j=>`<div class="g"><time>${j[0]}</time><b class="w">${j[1]}</b><span>${j[2]}</span></div>`).join('');
 // ---- the row of files: a native scroller sits over the canvas, so swiping feels like the phone itself
 const row=$('row'),R=self.ROW={files:FILES,pos:5,open:-1,start:5,step:1};
-row.innerHTML='<i style="flex:none"></i>'+FILES.map((f,i)=>`<button data-i="${i}">Open ${esc(f[0])}</button>`).join('')+'<i style="flex:none"></i>';
+row.innerHTML='<i style="flex:none"></i>'+FILES.map((f,i)=>`<button data-i="${i}" style="--p:url(i/${f[3]}.jpg)">Open ${esc(f[0])}</button>`).join('')+'<i style="flex:none"></i>';
 const lay=()=>{const p=Math.round(R.pos),h=innerHeight,w=row.clientWidth;R.step=Math.min(w*.62,h*.42,420);row.querySelectorAll('button').forEach(b=>b.style.width=R.step+'px');row.querySelectorAll('i').forEach(b=>b.style.width=(w-R.step)/2+'px');row.scrollLeft=p*R.step};
-lay();addEventListener('resize',lay);row.addEventListener('scroll',()=>{R.pos=row.scrollLeft/R.step},{passive:true});
+lay();addEventListener('resize',lay);setTimeout(()=>{if(!R.live)row.classList.add('flat')},4000);row.addEventListener('scroll',()=>{R.pos=row.scrollLeft/R.step},{passive:true});
 const go=i=>row.scrollTo({left:Math.max(0,Math.min(FILES.length-1,i))*R.step,behavior:RM?'auto':'smooth'});
 $('pv').onclick=()=>go(Math.round(R.pos)-1);$('nx').onclick=()=>go(Math.round(R.pos)+1);
 row.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;Math.abs(i-R.pos)<.4?openFile(i):go(i)});
