@@ -2,9 +2,9 @@
 {const $=i=>document.getElementById(i),NT=u=>/^http/.test(u)?' target="_blank" rel="noopener"':'',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,BASE='cases/';
 // name, line, colour, picture, loop, headline, headline label, three facts, case study page
 const FILES=[
-['Sheen Restaurant','Dine-in restaurant, Jordan','#6e3f1a','sheen','','Sell the evening','not just the plate',[['Food','pillar one'],['Mood','pillar two'],['Music','pillar three']],'sheen'],
+['Sheen Restaurant','Paid ads and targeting, restaurant in Amman','#6e3f1a','sheen','','Sell the evening','not just the plate',[['Food','pillar one'],['Mood','pillar two'],['Music','pillar three']],'sheen'],
 ['Tasdeer Consulting','Market entry research','#37506a','tasdeer','','3','new markets studied',[['US','feasibility'],['UK','feasibility'],['Saudi','market entry']],'tasdeer'],
-['The S Clinic','Medical aesthetics, Jordan','#7d5a50','sclinic','','Calm, clear','no hype, more consultations',[['1','goal'],['2','stages'],['0','exaggerated claims']],'s-clinic'],
+['The S Clinic','Paid ads and targeting, clinic in Amman','#7d5a50','sclinic','','Calm, clear','no hype, more consultations',[['1','goal'],['2','stages'],['0','exaggerated claims']],'s-clinic'],
 ['Cairo Amman Bank','Digital Marketing Specialist, 2026','#1f8a80','cab-1','','150M+','ad views',[['100K+','link clicks'],['$100K+','budget managed'],['6 months','campus target hit']],'cairo-amman-bank'],
 ['Arabian Odyssey','Social experiment, Amman','#8a5a2a','odyssey-ad','h-odyssey','1M+','video views',[['140','sign-ups'],['Under $26','spent on ads'],['2 weeks','start to finish']],'arabian-odyssey'],
 ['The Startup Project','Community launch, Amman','#6b5a1c','startup','','190+','sign-ups from zero',[['0','followers at launch'],['2','audiences'],['1','festival brand']],'startup-project'],
@@ -12,8 +12,9 @@ const FILES=[
 ['Sound Portrait','A gift brand I launched','#a8692c','soundportrait','','720K+','views',[['2.1K','link clicks'],['140K+','people reached'],['Sold','paid orders']],'sound-portrait'],
 ['Tajroba','The experiences app I designed and built','#5b3a7a','tajroba','','MVP live','ready to use today',[['Design','by me'],['Build','by me'],['Funding','application submitted']],'https://tajroba.app'],
 ['USAID x Mercy Corps','Training, Jordan','#33527a','training-cover-sq','','200+','businesses supported',[['20','consultants trained'],['4','partner organisations'],['1','shared framework']],'usaid-mercy-corps'],
-['Kuluud Pharmacy','Pharmacy chain, Qatar','#2f6d57','kuluud','','Trust first','then the app download',[['Learn','stage one'],['Trust','stage two'],['Act','stage three']],'kuluud-pharmacy'],
-['Hive Fit Nation','Gym, Amman','#8f5a12','hive','','+10%','gym memberships',[['1,000','leads'],['39K','people reached'],['1,560','engagements']],'hive-fit-nation'],
+['Kuluud Pharmacy','App campaign, pharmacy chain in Qatar','#2f6d57','kuluud','','Trust first','then the app download',[['Learn','stage one'],['Trust','stage two'],['Act','stage three']],'kuluud-pharmacy'],
+['Hive Fit Nation','Paid ads and targeting, gym in Amman','#8f5a12','hive','','+10%','gym memberships',[['1,000','leads'],['39K','people reached'],['1,560','engagements']],'hive-fit-nation'],
+['MarTech in Saudi','Paid ads to win Saudi clients','#1f3f95','martech','','3','meetings secured',[['2,193','page visits in the first test'],['3','Saudi cities targeted'],['25 to 45','founders and marketing managers']],'martech-saudi'],
 ['theQapp','Concept ads for Riyadh','#c62e45','qap','h-onetap','One tap','a new world',[['Concept','not a client'],['5+','ads made'],['Riyadh','target city']],'theqapp']];
 const AIM={onetap:['Women and friend groups in Riyadh','App installs','theqapp'],variety:['New viewers on TikTok in Riyadh','App downloads','theqapp'],hook:['Small business owners, Jordan and Gulf','Messages started','film-hook-directors'],ctrl2:['Sponsors, venues and universities','Awareness, then enquiries','film-ctrl-plus-relay'],yalla:['Bilingual Arabs, 18 to 30','Launch a new drink','yallatte'],odyssey:['Foreign residents and locals in Amman','Sign-ups','film-arabian-odyssey'],quilty:['Women 55+ in the US who love quilts','Subscriptions','film-mrs-quilty'],corner:['Neighbours who shop little and often','Local reach','film-corner-market'],cash:['US homeowners who want a simple sale','Leads','film-cash-offer'],ctrl:['Players who want to compete, 18 to 28','Follows and sign-ups','film-ctrl-plus'],pause:['Adults new to the AI risk debate','Views, then learning','film-pauseai']};
 const OLD='',DR=i=>'https://drive.google.com/file/d/'+i+'/view';

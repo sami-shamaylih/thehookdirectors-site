@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>MarTech in Saudi · Case study · Sami Shamaylih</title>
+
+
+<style>
+:root{--ink:#0c0c0d;--soft:#6b6b70;--line:#e7e7e4;--tint:#f5f5f2;--acc:#c6f432;--D:"Inter Tight",Inter,system-ui,sans-serif;--M:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#fff;color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{font-family:var(--D);letter-spacing:-.035em;line-height:1.02}
+.lab{font:500 12px var(--M);color:var(--soft);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:14px}
+mark{background:linear-gradient(transparent 58%,var(--acc) 58%);color:inherit;padding:0 .06em}
+nav{position:sticky;top:0;z-index:5;background:#ffffffe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:62px}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+nav .cv{background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px}
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(36px,5vw,64px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,104px);font-weight:200}.hero h1 b{font-weight:600}
+.hero p{font-size:clamp(18px,1.6vw,21px);color:#3a3a3e;margin-top:22px;max-width:34ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags span{font:500 12px var(--M);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.hero img{width:100%;border-radius:26px;display:block;box-shadow:0 30px 60px -30px #0006}
+.nums{background:var(--ink);color:#fff}
+.nums .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums div{padding:clamp(28px,4vw,48px) 20px;border-left:1px solid #ffffff1f}.nums div:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font:300 clamp(38px,5vw,64px)/1 var(--D);letter-spacing:-.04em;color:var(--acc)}
+.nums small{display:block;margin-top:10px;color:#ffffffb3;font-size:14px}
+sec,section{display:block;padding:clamp(56px,8vw,112px) 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px)}
+h2{font-size:clamp(32px,4.2vw,54px);font-weight:300}h2 b{font-weight:600}
+.body p+p{margin-top:16px}.body p{color:#2e2e32}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:28px}
+.facts div{background:#fff;padding:20px 22px}.facts em{display:block;font:500 11px var(--M);color:var(--soft);font-style:normal;text-transform:uppercase;letter-spacing:.05em}.facts strong{display:block;margin-top:6px;font-weight:600;font-size:16px;line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.st{background:var(--tint);border-radius:22px;padding:28px}
+.st i{font:500 13px var(--M);font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--acc)}
+.st h3{font-size:24px;font-weight:600;margin:18px 0 8px}.st p{color:#3a3a3e;font-size:16px}
+.gal{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:16px;margin-top:40px}
+.gal figure{margin:0}.gal img{width:100%;display:block;border-radius:18px;border:1px solid var(--line)}
+.gal figcaption{font:500 12px var(--M);color:var(--soft);margin-top:10px}
+.funnel{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.funnel span{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-weight:600}
+.funnel i{font-style:normal;color:var(--soft)}
+.funnel span.hl{background:var(--acc);border-color:var(--acc)}
+.end{background:var(--ink);color:#fff;text-align:center;border:0}
+.end h2{font-size:clamp(34px,5vw,64px)}
+.end .b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.end a{text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;background:var(--acc);color:var(--ink)}
+.end a.alt{background:transparent;color:#fff;border:1px solid #ffffff40}
+.mp{background:var(--ink);color:#fff;border:0}.mp .lab{color:#ffffff80}.plg{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff1f;border-radius:22px;overflow:hidden;margin-top:40px}.pl{background:#151517;padding:28px}.pl em{display:block;font:500 12px var(--M);font-style:normal;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}.pl div{color:#ffffffd9;font-size:16px}.pl b{color:#fff}.pl ul{margin:8px 0 0 18px}.pl li{margin:4px 0}@media(max-width:860px){.plg{grid-template-columns:1fr}}
+ul.sk{list-style:none;margin-top:8px}ul.sk li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:14px}ul.sk li:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:9px;box-shadow:0 0 0 3px #0c0c0d}
+@media(max-width:860px){.hero,.two{grid-template-columns:1fr}.nums .w{grid-template-columns:repeat(2,1fr)}.nums div:nth-child(3){border-left:0;padding-left:0}.nums div{border-top:1px solid #ffffff1f}.steps{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.gal{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+.mp{background:var(--ink);color:#fff;border:0}.mp .lab{color:#ffffff80}
+.plg{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff1f;border-radius:22px;overflow:hidden;margin-top:40px}
+.pl{background:#151517;padding:28px}.pl em{display:block;font:500 12px var(--M);font-style:normal;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.pl div{color:#ffffffd9;font-size:16px}.pl b{color:#fff}.pl ul{margin:8px 0 0 18px}.pl li{margin:4px 0}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:26px;padding:16px 20px;border:1px dashed #cfcfcb;border-radius:16px;color:#3a3a3e;font-size:15px;max-width:70ch}
+.note:before{content:"+";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);font-weight:700;color:var(--ink)}
+.sub{color:var(--soft);margin-top:10px}
+.mt{margin:0}.mt>div{height:100%;min-height:260px;border-radius:18px;background:var(--ink);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;position:relative;overflow:hidden}
+.mt b{font:300 clamp(30px,3.4vw,44px)/1 var(--D);letter-spacing:-.03em;color:var(--acc)}.mt p{color:#ffffffc7;font-size:15px;line-height:1.5}
+.stk{position:absolute;top:26px;right:26px;width:74px;height:90px}.stk i{position:absolute;inset:0;border-radius:10px;border:1.5px solid #ffffff55;background:#1c1c1f}
+.stk i:nth-child(1){transform:rotate(-10deg) translate(-10px,4px)}.stk i:nth-child(2){transform:rotate(6deg) translate(8px,2px)}.stk i:nth-child(3){border-color:var(--acc);background:#232326}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.more a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.more a:hover{background:var(--tint)}.more em{display:block;font:500 11px var(--M);font-style:normal;color:var(--soft);text-transform:uppercase}.more b{display:block;margin-top:4px;font-family:var(--D);font-size:20px;letter-spacing:-.02em}
+.lk{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.lk a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff}.lk a+a{background:transparent;color:var(--ink);border:1px solid #cfcfcb}
+@media(max-width:860px){.plg{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
+</style><meta name="theme-color" content="#050608"><style>:root{--b:#1f3f95}</style><link rel="stylesheet" href="glass.css"></head><body>
+<nav><div class="w"><a href="../#work">← Sami Shamaylih</a><a class="cv" href="../Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV</a></div></nav>
+<header class="w hero"><h1 class="nm" style="--one:7.066;--two:3.751"><span>MarTech</span> <span>in Saudi</span></h1><div><span class="lab">Case study · Marketing agency · Saudi Arabia</span><p>A Jordanian agency wanted clients in Saudi Arabia. The first ads brought plenty of clicks and no calls. We fixed the page, and the meetings came.</p><div class="tags"><span>Meta &amp; LinkedIn</span><span>B2B leads</span><span>Targeting</span><span>Landing page</span><span>Saudi market</span></div></div><img src="img/mt-man.jpg" alt="MarTech in Saudi"></header>
+<div class="nums"><div class="w"><div><b>3</b><small>meetings secured</small></div><div><b>2,193</b><small>landing page visits in the first test</small></div><div><b>3</b><small>cities: Riyadh, Jeddah, Dammam</small></div><div><b>25–45</b><small>age range</small></div></div></div>
+<section><div class="w two"><div><span class="lab">The brief</span><h2>What it <b>had to do</b></h2></div><div class="body"><p>MarTech is a marketing agency in Amman, and I worked there as Digital Marketing Strategist. The goal: <mark>win its first clients in Saudi Arabia</mark>, a market where nobody knew the name yet.</p><p>I planned the campaign: who to target, on which platforms, with which message, and what the page had to say.</p><div class="facts"><div><em>Market</em><strong>Saudi Arabia</strong></div><div><em>Platforms</em><strong>Meta and LinkedIn</strong></div><div><em>Goal</em><strong>Meetings with Saudi businesses</strong></div><div><em>Role</em><strong>Campaign plan, targeting, landing page</strong></div></div></div></div></section>
+<section><div class="w two"><div><span class="lab">The challenge</span><h2>The <b>hard part</b></h2></div><div class="body"><p>The first round brought <mark>2,193 visits and not one booked call</mark>. The ads were working. The page wasn't.</p><p>It opened with a heavy video, spoke to everyone in general, and asked strangers to book a call before they trusted us.</p></div></div></section>
+<section style="background:var(--tint)"><div class="w"><span class="lab">The approach</span><h2>How I <b>ran it</b></h2><div class="steps"><div class="st" style="background:#fff"><i>01</i><h3>Test small</h3><p>A three-week test across platforms, formats and audiences, before any bigger spend.</p></div><div class="st" style="background:#fff"><i>02</i><h3>Read the numbers</h3><p>Plenty of visits, no calls. That pointed at the page, not at the ads.</p></div><div class="st" style="background:#fff"><i>03</i><h3>Pause the spend</h3><p>I recommended pausing the campaign instead of paying for more clicks that led nowhere.</p></div><div class="st" style="background:#fff"><i>04</i><h3>Fix the page, then go again</h3><p>A page made for Saudi brands, with an easier first step.</p></div></div><div class="funnel"><span class="">Ad</span><i>→</i><span class="">Page for Saudi brands</span><i>→</i><span class="">Message or enquiry</span><i>→</i><span class="hl">Meeting</span></div></div></section>
+<section class="mp"><div class="w"><span class="lab">The ads</span><h2>Paid ads & <b>targeting</b></h2><div class="plg"><div class="pl"><em>Who we targeted</em><div><b>Founders and CEOs, marketing managers and business development managers</b>, aged 25 to 45.</div></div><div class="pl"><em>Where</em><div><b>Riyadh, Jeddah and Dammam</b>, the three cities where most of the business is.</div></div><div class="pl"><em>On Meta</em><div>Three interests only: <b>entrepreneurship, marketing and business growth</b>. Plus lookalike audiences, and retargeting for people who had engaged with an ad.</div></div><div class="pl"><em>On LinkedIn</em><div>Targeting by <b>job title</b>, with room to grow into hospitality, education and e-commerce.</div></div></div></div></section><section class="mp"><div class="w"><span class="lab">The plan</span><h2>The <b>planning</b> behind it</h2><div class="plg"><div class="pl"><em>Speak to them</em><div>Every ad called out <b>"Saudi brands"</b>, so the right person knew in one second that it was for them.</div></div><div class="pl"><em>The page</em><div>A light, fast page with <b>one job</b>: a headline for Saudi brands, no menu, and nothing to get lost in.</div></div><div class="pl"><em>The first step</em><div><b>WhatsApp</b> next to the booking link, because that is how business often starts in Saudi. Shorter form, less to fill in.</div></div><div class="pl"><em>The test</em><div>Stories, carousels and single images side by side, watching <b>click rate, cost per click and what people did on the page</b>.</div></div></div></div></section>
+<section><div class="w"><span class="lab">The creative</span><h2>A look at the <b>ads</b></h2><p class="sub">Four of the ads from the campaign.</p><div class="gal" style="--n:4"><figure><img src="img/mt-mega.jpg" alt="Attention, Saudi brands" loading="lazy"><figcaption>Attention, Saudi brands</figcaption></figure><figure><img src="img/mt-man.jpg" alt="Time to shine" loading="lazy"><figcaption>Time to shine</figcaption></figure><figure><img src="img/mt-grow.jpg" alt="Time to grow" loading="lazy"><figcaption>Time to grow</figcaption></figure><figure><img src="img/mt-lamp.jpg" alt="Your time to shine" loading="lazy"><figcaption>Your time to shine</figcaption></figure></div></div></section>
+<section><div class="w"><span class="lab">The results</span><h2>From no calls to <b>3 meetings</b></h2><div class="body" style="max-width:62ch;margin-top:20px"><p>It worked in the end. The campaign brought <mark>enquiries, messages and 3 meetings</mark> with Saudi businesses, for an agency that was new to the market.</p></div></div></section>
+<section><div class="w two"><div><span class="lab">What it shows</span><h2>Why it <b>matters</b></h2></div><ul class="sk"><li>I can tell a bad ad from a bad page.</li><li>I stop the spend when the numbers say so.</li><li>I can open a new market, not just run ads in a familiar one.</li></ul></div></section>
+<section><div class="w"><span class="lab">More case studies</span><div class="more"><a href="cairo-amman-bank.html"><em>Banking · Jan – Jun 2026</em><b>Cairo Amman Bank</b></a><a href="arabian-odyssey.html"><em>Social experiment · Amman</em><b>Arabian Odyssey</b></a><a href="wadi-rum.html"><em>Campaign &amp; creative</em><b>Wadi Rum Film Camp</b></a></div></div></section>
+<section class="end"><div class="w"><span class="lab" style="color:#ffffff80">Next</span><h2>Want results like this?</h2><div class="b"><a href="../#contact">Get in touch</a><a class="alt" href="../#work">See more work</a></div></div></section>
+</body></html>

@@ -20,7 +20,7 @@ CSS += """
 e = html.escape
 exec((H / "_wr_sp.py").read_text())
 exec((H / "_data.py").read_text())
-ALL = [CAB, ODY, WADI, SOUND, STARTUP, HIVE, KULUUD, SCLINIC, SHEEN, TASDEER, PAUSE, USAID]
+ALL = [CAB, ODY, WADI, SOUND, STARTUP, HIVE, KULUUD, SCLINIC, SHEEN, TASDEER, PAUSE, USAID, MARTECH]
 DEFNOTE = "The campaign ran a full set of statics, videos and stories in rotation. These are a few of them."
 
 def page(d, i):
@@ -30,6 +30,8 @@ def page(d, i):
     fig = lambda xs: "".join(f'<figure><img src="img/{a}" alt="{e(b)}" loading="lazy"><figcaption>{e(b)}</figcaption></figure>' for a, b in xs)
     fn = '<i>→</i>'.join(f'<span class="{"hl" if j == len(d["funnel"]) - 1 else ""}">{e(x)}</span>' for j, x in enumerate(d["funnel"]))
     pl = "".join(f'<div class="pl"><em>{e(a)}</em><div>{b}</div></div>' for a, b in d["plan"])
+    ad = "".join(f'<div class="pl"><em>{e(a)}</em><div>{b}</div></div>' for a, b in d.get("ads", []))
+    ad = f'<section class="mp"><div class="w"><span class="lab">The ads</span><h2>Paid ads & <b>targeting</b></h2><div class="plg">{ad}</div></div></section>' if ad else ""
     sk = "".join(f"<li>{e(x)}</li>" for x in d["shows"])
     tg = "".join(f"<span>{e(x)}</span>" for x in d["tags"])
     lk = ("<div class=\"lk\">" + "".join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in d["links"]) + "</div>") if d.get("links") else ""
@@ -56,7 +58,7 @@ def page(d, i):
 <section><div class="w two"><div><span class="lab">The brief</span><h2>What it <b>had to do</b></h2></div><div class="body">{d['brief']}<div class="facts">{fc}</div></div></div></section>
 <section><div class="w two"><div><span class="lab">The challenge</span><h2>The <b>hard part</b></h2></div><div class="body">{d['challenge']}</div></div></section>
 <section style="background:var(--tint)"><div class="w"><span class="lab">The approach</span><h2>How I <b>ran it</b></h2><div class="steps">{sp}</div><div class="funnel">{fn}</div></div></section>
-<section class="mp"><div class="w"><span class="lab">The plan</span><h2>The <b>planning</b> behind it</h2><div class="plg">{pl}</div></div></section>
+{ad}<section class="mp"><div class="w"><span class="lab">The plan</span><h2>The <b>planning</b> behind it</h2><div class="plg">{pl}</div></div></section>
 {creative}
 <section><div class="w"><span class="lab">The results</span><h2>{d['rtitle']}</h2><div class="body" style="max-width:62ch;margin-top:20px">{d['rtext']}</div>{('<div class="gal" style="--n:' + str(d.get("proofn", 2)) + '">' + fig(proof) + '</div>') if proof else ''}</div></section>
 <section><div class="w two"><div><span class="lab">What it shows</span><h2>Why it <b>matters</b></h2></div><ul class="sk">{sk}</ul></div></section>

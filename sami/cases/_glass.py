@@ -4,7 +4,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 f=TTFont('../arch.woff2');f=instantiateVariableFont(f,{'wdth':62,'wght':900});cm=f.getBestCmap();hm=f['hmtx'];U=f['head'].unitsPerEm
 em=lambda t:sum(hm[cm.get(ord(c),cm[ord('N')])][0] for c in t.upper())/U
-B={'cairo-amman-bank':'#1f8a80','arabian-odyssey':'#8a5a2a','film-arabian-odyssey':'#8a5a2a','startup-project':'#6b5a1c','wadi-rum':'#a03f1c','sound-portrait':'#a8692c','usaid-mercy-corps':'#33527a','kuluud-pharmacy':'#2f6d57','hive-fit-nation':'#8f5a12','sheen':'#6e3f1a','tasdeer':'#37506a','s-clinic':'#7d5a50','theqapp':'#a32a40','yallatte':'#5f7a35','film-hook-directors':'#1f3358','film-ctrl-plus':'#173f86','film-ctrl-plus-relay':'#0f5a5c','film-mrs-quilty':'#74202f','film-corner-market':'#245a3a','film-cash-offer':'#7a4a22','film-pauseai':'#7a1520','pauseai':'#0b4a64','sadhana':'#4b3f72'}
+B={'cairo-amman-bank':'#1f8a80','arabian-odyssey':'#8a5a2a','film-arabian-odyssey':'#8a5a2a','startup-project':'#6b5a1c','wadi-rum':'#a03f1c','sound-portrait':'#a8692c','usaid-mercy-corps':'#33527a','kuluud-pharmacy':'#2f6d57','hive-fit-nation':'#8f5a12','sheen':'#6e3f1a','tasdeer':'#37506a','s-clinic':'#7d5a50','theqapp':'#a32a40','yallatte':'#5f7a35','film-hook-directors':'#1f3358','film-ctrl-plus':'#173f86','film-ctrl-plus-relay':'#0f5a5c','film-mrs-quilty':'#74202f','film-corner-market':'#245a3a','film-cash-offer':'#7a4a22','film-pauseai':'#7a1520','pauseai':'#0b4a64','sadhana':'#4b3f72','martech-saudi':'#1f3f95'}
 for p in sorted(glob.glob('*.html')):
     k=p[:-5];s=open(p).read()
     if 'glass.css' in s:continue
