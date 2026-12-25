@@ -31,22 +31,18 @@ nav.g{box-shadow:inset 0 1px 0 #ffffff70,0 8px 24px #0006;background:linear-grad
 <section id="hero" aria-label="Case files"><span id="work"></span><h1 id="hn" class="big" aria-label="Sami Shamaylih, digital marketing strategist and creative">Sami Shamaylih</h1><canvas id="gl" aria-hidden="true"></canvas><div id="row" role="group" aria-label="Case files, swipe or use the arrow keys"></div>
 <div class="hb"><div><div class="w">Digital marketing strategist & creative</div><p id="hint">Swipe the files. Tap to open.</p></div><div style="display:flex;gap:10px"><div class="ar"><button class="g" id="pv" aria-label="Previous file">←</button><button class="g" id="nx" aria-label="Next file">→</button></div><button class="g pill" id="pf">▶&ensp;Play the film, 0:44</button></div></div></section>
 <style>
-#videos{min-height:100svh;background:#050608;transition:background-color .6s;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:92px 0 40px}
-#vs{position:relative;height:min(68svh,700px)}.nm{position:absolute;left:0;top:0;font-size:100px;line-height:1;white-space:nowrap;pointer-events:none;transform-origin:0 0}
-#vr{position:absolute;inset:23% 0 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;display:flex;align-items:center;gap:clamp(22px,4vw,64px);padding:0 50%}#vr::-webkit-scrollbar{display:none}
-.vc{flex:none;height:88%;aspect-ratio:var(--a,9/16);scroll-snap-align:center;position:relative;padding:8px;border-radius:30px;margin:0 calc(var(--wd)/-2);transition:filter .4s,transform .5s;filter:brightness(.6)}.vc.on{background:linear-gradient(135deg,#ffffff50,#ffffff18 45%,#ffffff40);color:inherit;filter:none;transform:scale(1.1)}.vc video,.vc img{width:100%;height:100%;object-fit:cover;border-radius:23px;background:#111}
-.tg{position:absolute;left:20px;bottom:20px;padding:5px 13px;border-radius:20px;background:#0a0b0ddd;border:1px solid #ffffff44;font-size:14px;font-weight:550}
-#vl{display:flex;justify-content:center;align-items:center;gap:14px 38px;flex-wrap:wrap;margin:16px 20px 0;min-height:52px}#vl small{display:block;font-size:14px;color:#ffffffb8}#vl b{font-weight:600;font-size:17px}
+#videos{background:#050608;transition:background-color .6s;overflow:hidden;padding:84px 0 22px}
+#vs{position:relative}.nm{position:absolute;left:0;top:0;font-size:100px;line-height:1;white-space:nowrap;pointer-events:none;transform-origin:0 0}
+#vr{position:absolute;left:0;right:0;bottom:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;display:flex;align-items:center;gap:var(--gp,46px);padding:0 50%}#vr::-webkit-scrollbar{display:none}
+.vc{flex:none;height:var(--h);aspect-ratio:var(--a,9/16);scroll-snap-align:center;position:relative;padding:7px;border-radius:28px;transition:filter .4s,transform .5s;filter:brightness(.62)}.vc.on{background:linear-gradient(135deg,#ffffff50,#ffffff18 45%,#ffffff40);color:inherit;filter:none;transform:scale(1.1)}.vc video,.vc img{width:100%;height:100%;object-fit:cover;border-radius:22px;background:#111}
+.tg{position:absolute;left:18px;bottom:18px;padding:5px 13px;border-radius:20px;background:#0a0b0ddd;border:1px solid #ffffff44;font-size:14px;font-weight:550}
+#vb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center;margin:18px 28px 0}#vl{display:flex;gap:30px}#va{display:flex;gap:10px;justify-content:flex-end}#vl small{display:block;font-size:14px;color:#ffffffb8}#vl b{font-weight:600;font-size:16px;line-height:1.25;display:block}
 #pc{display:flex;justify-content:center;align-items:center;gap:10px 28px;flex-wrap:wrap;margin-top:18px;padding:0 10px}#pc small{display:block;font-size:14px;color:var(--dim)}#pc b{font-weight:600;font-size:16px}
-.tabs{display:flex;justify-content:center;margin:20px auto 0;padding:5px;border-radius:40px;width:max-content;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}.tabs button{padding:0 18px;min-height:44px;border-radius:30px;font-weight:600;white-space:nowrap;flex:none}
-@media(max-width:760px){.vc{height:70%}.tabs button{padding:0 14px;font-size:15px}}
-@media(max-width:760px){
-#videos{padding:22px 0 92px!important;justify-content:flex-start}#vs{height:calc(100svh - 326px)!important;min-height:330px}#vr{inset:20% 0 0;gap:22px}.vc{height:min(90%,calc(78vw / (var(--a))))!important}
-#vl{gap:12px 10px;margin:14px 16px 0;min-height:112px;align-content:flex-start}#vl div{flex:1 1 42%;text-align:center}#vl b{font-size:15.5px;line-height:1.2;display:block}#vl div:only-of-type{flex-basis:100%}#vl .pill{flex:0 1 auto;padding:0 20px}
-#videos .tabs{margin-top:16px!important}
-}
+.tabs{display:flex;padding:5px;border-radius:40px;max-width:100%;overflow-x:auto;scrollbar-width:none}.tabs button{padding:0 18px;min-height:44px;border-radius:30px;font-weight:600;white-space:nowrap;flex:none}
+@media(max-width:1040px){#vb{display:flex;flex-direction:column;gap:16px;margin:16px 14px 0}#va{order:0;justify-content:center}#vl{order:1;justify-content:center;text-align:center}#tb{order:2}}
+@media(max-width:760px){#videos{padding:20px 0 100px}.tabs button{padding:0 14px;font-size:15px}#vl{gap:18px;width:100%}#vl div{flex:1}}
 </style>
-<section id="videos" aria-label="Videos and ads"><div id="vs"><div class="nm big" id="n1" aria-hidden="true"></div><div id="vr" tabindex="0" aria-label="Swipe the work"></div></div><div id="vl" aria-live="polite"></div><div class="tabs g" id="tb"></div></section>
+<section id="videos" aria-label="Videos and ads"><div id="vs"><div class="nm big" id="n1" aria-hidden="true"></div><div id="vr" tabindex="0" aria-label="Swipe the work"></div></div><div id="vb"><div id="vl" aria-live="polite"></div><div class="tabs g" id="tb"></div><div id="va"></div></div></section>
 <style>
 #how{padding:120px 0 60px}#how h2{font-size:clamp(76px,15vw,210px)}.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(48px,8vw,110px)}.st h3{font-size:clamp(28px,3.2vw,46px);line-height:1.08;margin-bottom:14px}.st p{color:var(--dim);max-width:34ch;font-size:18px}.pn{padding:10px;overflow:hidden}.pn video{width:100%;aspect-ratio:16/9;border-radius:18px;object-fit:cover}
 .nu{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nu div{padding:clamp(18px,2.6vw,34px)}.nu b{display:block;font-size:clamp(58px,8.4vw,124px)}.nu span{font-size:17px}
