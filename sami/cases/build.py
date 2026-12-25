@@ -20,8 +20,10 @@ CSS += """
 e = html.escape
 exec((H / "_wr_sp.py").read_text())
 exec((H / "_data.py").read_text())
-ALL = [CAB, ODY, WADI, SOUND, STARTUP, HIVE, KULUUD, SCLINIC, SHEEN, TASDEER, PAUSE, USAID, MARTECH]
+ALL = [CAB, ODY, WADI, SOUND, STARTUP, HIVE, KULUUD, SCLINIC, SHEEN, TASDEER, PAUSE, USAID, MARTECH, TAJROBA]
 DEFNOTE = "The campaign ran a full set of statics, videos and stories in rotation. These are a few of them."
+
+PH2 = '@media(max-width:520px){.gal{grid-template-columns:repeat(2,1fr)!important;gap:14px 10px!important}.gal figcaption{font-size:13px!important}}'
 
 def page(d, i):
     nm = "".join(f"<div><b>{a}</b><small>{e(b)}</small></div>" for a, b in d["nums"])
@@ -31,7 +33,8 @@ def page(d, i):
     fn = '<i>→</i>'.join(f'<span class="{"hl" if j == len(d["funnel"]) - 1 else ""}">{e(x)}</span>' for j, x in enumerate(d["funnel"]))
     pl = "".join(f'<div class="pl"><em>{e(a)}</em><div>{b}</div></div>' for a, b in d["plan"])
     ad = "".join(f'<div class="pl"><em>{e(a)}</em><div>{b}</div></div>' for a, b in d.get("ads", []))
-    ad = f'<section class="mp"><div class="w"><span class="lab">The ads</span><h2>Paid ads & <b>targeting</b></h2><div class="plg">{ad}</div></div></section>' if ad else ""
+    ad = f'<section class="mp"><div class="w"><span class="lab">{d.get("adslab","The ads")}</span><h2>{d.get("adshead","Paid ads & <b>targeting</b>")}</h2><div class="plg">{ad}</div></div></section>' if ad else ""
+    if d.get("screens"): ad += f'<section class="scr"><div class="w"><span class="lab">The screens</span><h2>Inside <b>the app</b></h2><div class="gal" style="--n:4">{fig(d["screens"])}</div></div></section>'
     sk = "".join(f"<li>{e(x)}</li>" for x in d["shows"])
     tg = "".join(f"<span>{e(x)}</span>" for x in d["tags"])
     lk = ("<div class=\"lk\">" + "".join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in d["links"]) + "</div>") if d.get("links") else ""
@@ -43,6 +46,7 @@ def page(d, i):
     creative = (f'<section><div class="w"><span class="lab">The creative</span><h2>{d.get("galtitle","A look at the <b>ads</b>")}</h2>'
                 f'<p class="sub">{e(d.get("galsub","A sample from the campaign, not the full set."))}</p>'
                 f'<div class="gal" style="--n:{n}">{fig(gal)}{tile}</div></div></section>') if gal else ""
+    if d.get("gal2"): creative += f'<section class="g2"><div class="w"><h2>{d["gal2title"]}</h2><p class="sub">{e(d["gal2sub"])}</p><div class="gal" style="--n:{len(d["gal2"])}">{fig(d["gal2"])}</div></div></section>'
     proof = d.get("proof", [])
     others = [ALL[(i + k) % len(ALL)] for k in (1, 2, 3)]
     more = "".join(f'<a href="{x["slug"]}.html"><em>{e(x["kicker"])}</em><b>{e(x["title"])}</b></a>' for x in others)
@@ -51,19 +55,19 @@ def page(d, i):
 <meta name="robots" content="noindex, nofollow"><title>{e(d['title'])} · Case study · Sami Shamaylih</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body>
+<style>{CSS}{PH2 if d.get('screens') else ''}</style></head><body>
 <nav><div class="w"><a href="../#work">← Sami Shamaylih</a><a class="cv" href="../Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV</a></div></nav>
 <header class="w hero"><div><span class="lab">Case study · {e(d['kicker'])}</span><h1>{d['h1']}</h1><p>{e(d['lede'])}</p><div class="tags">{tg}</div>{lk}</div><img src="img/{d['hero']}" alt="{e(d['title'])}"></header>
 <div class="nums"><div class="w">{nm}</div></div>
 <section><div class="w two"><div><span class="lab">The brief</span><h2>What it <b>had to do</b></h2></div><div class="body">{d['brief']}<div class="facts">{fc}</div></div></div></section>
 <section><div class="w two"><div><span class="lab">The challenge</span><h2>The <b>hard part</b></h2></div><div class="body">{d['challenge']}</div></div></section>
-<section style="background:var(--tint)"><div class="w"><span class="lab">The approach</span><h2>How I <b>ran it</b></h2><div class="steps">{sp}</div><div class="funnel">{fn}</div></div></section>
-{ad}<section class="mp"><div class="w"><span class="lab">The plan</span><h2>The <b>planning</b> behind it</h2><div class="plg">{pl}</div></div></section>
+<section style="background:var(--tint)"><div class="w"><span class="lab">The approach</span><h2>{d.get('approach','How I <b>ran it</b>')}</h2><div class="steps">{sp}</div><div class="funnel">{fn}</div></div></section>
+{ad}<section class="mp"><div class="w"><span class="lab">{d.get("planlab","The plan")}</span><h2>{d.get("planhead","The <b>planning</b> behind it")}</h2><div class="plg">{pl}</div></div></section>
 {creative}
-<section><div class="w"><span class="lab">The results</span><h2>{d['rtitle']}</h2><div class="body" style="max-width:62ch;margin-top:20px">{d['rtext']}</div>{('<div class="gal" style="--n:' + str(d.get("proofn", 2)) + '">' + fig(proof) + '</div>') if proof else ''}</div></section>
+<section><div class="w"><span class="lab">{d.get("reslab","The results")}</span><h2>{d['rtitle']}</h2><div class="body" style="max-width:62ch;margin-top:20px">{d['rtext']}</div>{('<div class="gal" style="--n:' + str(d.get("proofn", 2)) + '">' + fig(proof) + '</div>') if proof else ''}</div></section>
 <section><div class="w two"><div><span class="lab">What it shows</span><h2>Why it <b>matters</b></h2></div><ul class="sk">{sk}</ul></div></section>
 <section><div class="w"><span class="lab">More case studies</span><div class="more">{more}</div></div></section>
-<section class="end"><div class="w"><span class="lab" style="color:#ffffff80">Next</span><h2>Want results like this?</h2><div class="b"><a href="../#contact">Get in touch</a><a class="alt" href="../#work">See more work</a></div></div></section>
+<section class="end"><div class="w"><span class="lab" style="color:#ffffff80">Next</span><h2>{d.get('endh','Want results like this?')}</h2><div class="b"><a href="../#contact">Get in touch</a><a class="alt" href="../#work">See more work</a></div></div></section>
 </body></html>"""
 
 for i, d in enumerate(ALL):

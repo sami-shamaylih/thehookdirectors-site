@@ -10,7 +10,7 @@ const FILES=[
 ['The Startup Project','Community launch, Amman','#6b5a1c','startup','','190+','sign-ups from zero',[['0','followers at launch'],['2','audiences'],['1','festival brand']],'startup-project'],
 ['Wadi Rum Film Camp','Campaign and creative','#a03f1c','wadirum','','200K+','ad views',[['500+','link clicks'],['40','sign-ups'],['4 days','in the desert']],'wadi-rum'],
 ['Sound Portrait','A gift brand I launched','#a8692c','soundportrait','','720K+','views',[['2.1K','link clicks'],['140K+','people reached'],['Sold','paid orders']],'sound-portrait'],
-['Tajroba','The experiences app I designed and built','#5b3a7a','tajroba','','MVP live','ready to use today',[['Design','by me'],['Build','by me'],['Funding','application submitted']],'https://tajroba.app'],
+['Tajroba','The experiences app I designed and built','#5b3a7a','tajroba','','MVP live','ready to use today',[['Design','by me'],['Build','by me'],['Funding','application submitted']],'tajroba'],
 ['USAID x Mercy Corps','Training, Jordan','#33527a','training-cover-sq','','200+','businesses supported',[['20','consultants trained'],['4','partner organisations'],['1','shared framework']],'usaid-mercy-corps'],
 ['Kuluud Pharmacy','App campaign, pharmacy chain in Qatar','#2f6d57','kuluud','','Trust first','then the app download',[['Learn','stage one'],['Trust','stage two'],['Act','stage three']],'kuluud-pharmacy'],
 ['Hive Fit Nation','Paid ads and targeting, gym in Amman','#8f5a12','hive','','+10%','gym memberships',[['1,000','leads'],['39K','people reached'],['1,560','engagements']],'hive-fit-nation'],
