@@ -20,7 +20,7 @@ CSS += """
 e = html.escape
 exec((H / "_wr_sp.py").read_text())
 exec((H / "_data.py").read_text())
-ALL = [CAB, ODY, WADI, SOUND, STARTUP, HIVE, KULUUD, SCLINIC, SHEEN, TASDEER, PAUSE, USAID, MARTECH, TAJROBA]
+ALL = [CAB, ODY, WADI, SOUND, STARTUP, HIVE, KULUUD, SCLINIC, SHEEN, TASDEER, PAUSE, USAID, MARTECH, TAJROBA, FARAH]
 DEFNOTE = "The campaign ran a full set of statics, videos and stories in rotation. These are a few of them."
 
 PH2 = '@media(max-width:520px){.gal{grid-template-columns:repeat(2,1fr)!important;gap:14px 10px!important}.gal figcaption{font-size:13px!important}}'
@@ -55,7 +55,7 @@ def page(d, i):
 <meta name="robots" content="noindex, nofollow"><title>{e(d['title'])} · Case study · Sami Shamaylih</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>{CSS}{PH2 if d.get('screens') else ''}</style></head><body>
+<style>{CSS}{PH2 if d.get('screens') or d.get('two') else ''}</style></head><body>
 <nav><div class="w"><a href="../#work">← Sami Shamaylih</a><a class="cv" href="../Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV</a></div></nav>
 <header class="w hero"><div><span class="lab">Case study · {e(d['kicker'])}</span><h1>{d['h1']}</h1><p>{e(d['lede'])}</p><div class="tags">{tg}</div>{lk}</div><img src="img/{d['hero']}" alt="{e(d['title'])}"></header>
 <div class="nums"><div class="w">{nm}</div></div>
