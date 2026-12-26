@@ -20,7 +20,7 @@ CSS += """
 e = html.escape
 exec((H / "_wr_sp.py").read_text())
 exec((H / "_data.py").read_text())
-ALL = [CAB, ODY, WADI, SOUND, STARTUP, HIVE, KULUUD, SCLINIC, SHEEN, TASDEER, PAUSE, USAID, MARTECH, TAJROBA, FARAH]
+ALL = [CAB, ODY, WADI, SOUND, STARTUP, HIVE, KULUUD, SCLINIC, SHEEN, TASDEER, PAUSE, USAID, MARTECH, TAJROBA, FARAH, HAIRBALL, CONNECTED, BASE360, COUCH]
 DEFNOTE = "The campaign ran a full set of statics, videos and stories in rotation. These are a few of them."
 
 PH2 = '@media(max-width:520px){.gal{grid-template-columns:repeat(2,1fr)!important;gap:14px 10px!important}.gal figcaption{font-size:13px!important}}'

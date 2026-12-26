@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Couch Shift · Case study · Sami Shamaylih</title>
+
+
+<style>
+:root{--ink:#0c0c0d;--soft:#6b6b70;--line:#e7e7e4;--tint:#f5f5f2;--acc:#c6f432;--D:"Inter Tight",Inter,system-ui,sans-serif;--M:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#fff;color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{font-family:var(--D);letter-spacing:-.035em;line-height:1.02}
+.lab{font:500 12px var(--M);color:var(--soft);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:14px}
+mark{background:linear-gradient(transparent 58%,var(--acc) 58%);color:inherit;padding:0 .06em}
+nav{position:sticky;top:0;z-index:5;background:#ffffffe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:62px}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+nav .cv{background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px}
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(36px,5vw,64px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,104px);font-weight:200}.hero h1 b{font-weight:600}
+.hero p{font-size:clamp(18px,1.6vw,21px);color:#3a3a3e;margin-top:22px;max-width:34ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags span{font:500 12px var(--M);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.hero img{width:100%;border-radius:26px;display:block;box-shadow:0 30px 60px -30px #0006}
+.nums{background:var(--ink);color:#fff}
+.nums .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums div{padding:clamp(28px,4vw,48px) 20px;border-left:1px solid #ffffff1f}.nums div:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font:300 clamp(38px,5vw,64px)/1 var(--D);letter-spacing:-.04em;color:var(--acc)}
+.nums small{display:block;margin-top:10px;color:#ffffffb3;font-size:14px}
+sec,section{display:block;padding:clamp(56px,8vw,112px) 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px)}
+h2{font-size:clamp(32px,4.2vw,54px);font-weight:300}h2 b{font-weight:600}
+.body p+p{margin-top:16px}.body p{color:#2e2e32}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:28px}
+.facts div{background:#fff;padding:20px 22px}.facts em{display:block;font:500 11px var(--M);color:var(--soft);font-style:normal;text-transform:uppercase;letter-spacing:.05em}.facts strong{display:block;margin-top:6px;font-weight:600;font-size:16px;line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.st{background:var(--tint);border-radius:22px;padding:28px}
+.st i{font:500 13px var(--M);font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--acc)}
+.st h3{font-size:24px;font-weight:600;margin:18px 0 8px}.st p{color:#3a3a3e;font-size:16px}
+.gal{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:16px;margin-top:40px}
+.gal figure{margin:0}.gal img{width:100%;display:block;border-radius:18px;border:1px solid var(--line)}
+.gal figcaption{font:500 12px var(--M);color:var(--soft);margin-top:10px}
+.funnel{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.funnel span{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-weight:600}
+.funnel i{font-style:normal;color:var(--soft)}
+.funnel span.hl{background:var(--acc);border-color:var(--acc)}
+.end{background:var(--ink);color:#fff;text-align:center;border:0}
+.end h2{font-size:clamp(34px,5vw,64px)}
+.end .b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.end a{text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;background:var(--acc);color:var(--ink)}
+.end a.alt{background:transparent;color:#fff;border:1px solid #ffffff40}
+.mp{background:var(--ink);color:#fff;border:0}.mp .lab{color:#ffffff80}.plg{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff1f;border-radius:22px;overflow:hidden;margin-top:40px}.pl{background:#151517;padding:28px}.pl em{display:block;font:500 12px var(--M);font-style:normal;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}.pl div{color:#ffffffd9;font-size:16px}.pl b{color:#fff}.pl ul{margin:8px 0 0 18px}.pl li{margin:4px 0}@media(max-width:860px){.plg{grid-template-columns:1fr}}
+ul.sk{list-style:none;margin-top:8px}ul.sk li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:14px}ul.sk li:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:9px;box-shadow:0 0 0 3px #0c0c0d}
+@media(max-width:860px){.hero,.two{grid-template-columns:1fr}.nums .w{grid-template-columns:repeat(2,1fr)}.nums div:nth-child(3){border-left:0;padding-left:0}.nums div{border-top:1px solid #ffffff1f}.steps{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.gal{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+.mp{background:var(--ink);color:#fff;border:0}.mp .lab{color:#ffffff80}
+.plg{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff1f;border-radius:22px;overflow:hidden;margin-top:40px}
+.pl{background:#151517;padding:28px}.pl em{display:block;font:500 12px var(--M);font-style:normal;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.pl div{color:#ffffffd9;font-size:16px}.pl b{color:#fff}.pl ul{margin:8px 0 0 18px}.pl li{margin:4px 0}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:26px;padding:16px 20px;border:1px dashed #cfcfcb;border-radius:16px;color:#3a3a3e;font-size:15px;max-width:70ch}
+.note:before{content:"+";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);font-weight:700;color:var(--ink)}
+.sub{color:var(--soft);margin-top:10px}
+.mt{margin:0}.mt>div{height:100%;min-height:260px;border-radius:18px;background:var(--ink);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;position:relative;overflow:hidden}
+.mt b{font:300 clamp(30px,3.4vw,44px)/1 var(--D);letter-spacing:-.03em;color:var(--acc)}.mt p{color:#ffffffc7;font-size:15px;line-height:1.5}
+.stk{position:absolute;top:26px;right:26px;width:74px;height:90px}.stk i{position:absolute;inset:0;border-radius:10px;border:1.5px solid #ffffff55;background:#1c1c1f}
+.stk i:nth-child(1){transform:rotate(-10deg) translate(-10px,4px)}.stk i:nth-child(2){transform:rotate(6deg) translate(8px,2px)}.stk i:nth-child(3){border-color:var(--acc);background:#232326}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.more a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.more a:hover{background:var(--tint)}.more em{display:block;font:500 11px var(--M);font-style:normal;color:var(--soft);text-transform:uppercase}.more b{display:block;margin-top:4px;font-family:var(--D);font-size:20px;letter-spacing:-.02em}
+.lk{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.lk a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff}.lk a+a{background:transparent;color:var(--ink);border:1px solid #cfcfcb}
+@media(max-width:860px){.plg{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
+</style><meta name="theme-color" content="#050608"><style>:root{--b:#a82a62}</style><link rel="stylesheet" href="glass.css"></head><body>
+<nav><div class="w"><a href="../#work">← Sami Shamaylih</a><a class="cv" href="../Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV</a></div></nav>
+<header class="w hero"><h1 class="nm" style="--one:4.886;--two:2.627"><span>Couch</span> <span>Shift</span></h1><div><span class="lab">Case study · Show intro · My own show</span><p>The opening of my own talk show. One white couch gets carried from place to place, and the conversation goes with it.</p><div class="tags"><span>Show concept</span><span>Branding</span><span>Animation</span><span>Title sequence</span><span>Editing</span></div><div class="lk"><a href="https://drive.google.com/file/d/1EU9duOFlO5Ag_oSEQWeDVOMNk_elZWzZ/view" target="_blank" rel="noopener">Watch the intro ↗</a><a href="https://couchshift.com" target="_blank" rel="noopener">Visit the site ↗</a></div></div><img src="img/cs-hero.jpg" alt="Couch Shift"></header>
+<div class="nums"><div class="w"><div><b>0:16</b><small>running time</small></div><div><b>1</b><small>couch</small></div><div><b>7</b><small>settings</small></div><div><b>2</b><small>characters</small></div></div></div>
+<section><div class="w two"><div><span class="lab">The brief</span><h2>What it <b>had to do</b></h2></div><div class="body"><p>Couch Shift is a talk show that travels. The couch is the set, and it can go anywhere. The intro had to explain that <mark>in seconds, without a voice telling you</mark>.</p><p>It also had to be the kind of opening you do not skip.</p><div class="facts"><div><em>What it is</em><strong>The intro to my own travelling talk show</strong></div><div><em>For</em><strong>People who like real conversations and new places</strong></div><div><em>Role</em><strong>Show idea, name, look, characters, animation and edit</strong></div><div><em>Status</em><strong>In development, not launched yet</strong></div></div></div></div></section>
+<section><div class="w two"><div><span class="lab">The challenge</span><h2>The <b>hard part</b></h2></div><div class="body"><p>A host and a guest who changes every time. Show a real face and the intro only works once.</p><p>So the guest became <mark>a silhouette who could be anyone</mark>. The couch had to do the rest: stay the same in every place, while everything around it changed.</p></div></div></section>
+<section style="background:var(--tint)"><div class="w"><span class="lab">The approach</span><h2>How I <b>made it</b></h2><div class="steps"><div class="st" style="background:#fff"><i>01</i><h3>Find the one image</h3><p>Two people carrying a couch. It is funny, and it is the whole idea.</p></div><div class="st" style="background:#fff"><i>02</i><h3>Design the pair</h3><p>Black silhouettes with a pink outline, told apart by a cap and a beanie.</p></div><div class="st" style="background:#fff"><i>03</i><h3>Draw the places</h3><p>Desert, canyon, sea, city, snow. Each one gets its own colour.</p></div><div class="st" style="background:#fff"><i>04</i><h3>Cut it like a journey</h3><p>Every shot was a still first, then I animated it and cut it to keep moving.</p></div></div><div class="funnel"><span class="">Pick it up</span><i>→</i><span class="">Take it somewhere</span><i>→</i><span class="">Ask a question</span><i>→</i><span class="hl">Sit down and talk</span></div></div></section>
+<section class="mp"><div class="w"><span class="lab">The look</span><h2>A show you <b>recognise</b></h2><div class="plg"><div class="pl"><em>The couch</em><div>White, round and a bit ridiculous. It is <b>the logo before the logo</b> appears.</div></div><div class="pl"><em>The characters</em><div>No faces, but clear personalities in the clothes and the walk. The guest <b>can be anyone</b>.</div></div><div class="pl"><em>The colours</em><div>Hot pink against dark, with green on the guest. The same colours run from <b>the outline to the title</b>.</div></div><div class="pl"><em>The question mark</em><div>It floats over them in the snow, because a talk show is only as good as <b>what it asks</b>.</div></div></div></div></section><section class="mp"><div class="w"><span class="lab">The sequence</span><h2>Sixteen seconds, <b>one idea</b></h2><div class="plg"><div class="pl"><em>Home first</em><div>The opening places feel like Jordan: red desert, a narrow canyon, salt and still water, a city at night. <b>The show starts where I do</b>.</div></div><div class="pl"><em>Then further</em><div>Snow and northern lights say <b>this couch is not staying put</b>.</div></div><div class="pl"><em>A joke in the middle</em><div>They float on the couch, on the water, and just look around. The show does not take itself <b>too seriously</b>.</div></div><div class="pl"><em>Land on the name</em><div>The sun rises behind them, the title drops in: <b>We're on the move. The talk doesn't stop.</b></div></div></div></div></section>
+<section><div class="w"><span class="lab">The creative</span><h2>Place by <b>place</b></h2><p class="sub">Frames from the intro, in order.</p><div class="gal" style="--n:3"><figure><img src="img/cs-desert.jpg" alt="Pushing through the desert" loading="lazy"><figcaption>Pushing through the desert</figcaption></figure><figure><img src="img/cs-canyon.jpg" alt="Squeezing through the canyon" loading="lazy"><figcaption>Squeezing through the canyon</figcaption></figure><figure><img src="img/cs-sea.jpg" alt="Floating for a minute" loading="lazy"><figcaption>Floating for a minute</figcaption></figure><figure><img src="img/cs-roof.jpg" alt="A rooftop over the city" loading="lazy"><figcaption>A rooftop over the city</figcaption></figure><figure><img src="img/cs-ask.jpg" alt="The question" loading="lazy"><figcaption>The question</figcaption></figure><figure><img src="img/cs-aurora.jpg" alt="And further still" loading="lazy"><figcaption>And further still</figcaption></figure></div></div></section>
+<section><div class="w"><span class="lab">Where it stands</span><h2>The brand is ready, <b>the show is next</b></h2><div class="body" style="max-width:62ch;margin-top:20px"><p>The show has not launched, so there are no views to report yet. What exists is <mark>the idea, the name, the look, the website and this opening</mark>.</p><p>It is a good example of how I start something from nothing: find one image people will remember, then build everything else around it.</p></div></div></section>
+<section><div class="w two"><div><span class="lab">What it shows</span><h2>Why it <b>matters</b></h2></div><ul class="sk"><li>I can take an idea from a sentence to a full identity.</li><li>I can explain a concept with no words at all.</li><li>I can keep characters and objects the same across many scenes.</li></ul></div></section>
+<section><div class="w"><span class="lab">More case studies</span><div class="more"><a href="cairo-amman-bank.html"><em>Banking · Jan – Jun 2026</em><b>Cairo Amman Bank</b></a><a href="arabian-odyssey.html"><em>Social experiment · Amman</em><b>Arabian Odyssey</b></a><a href="wadi-rum.html"><em>Campaign &amp; creative</em><b>Wadi Rum Film Camp</b></a></div></div></section>
+<section class="end"><div class="w"><span class="lab" style="color:#ffffff80">Next</span><h2>Need an opening like this?</h2><div class="b"><a href="../#contact">Get in touch</a><a class="alt" href="../#work">See more work</a></div></div></section>
+</body></html>
