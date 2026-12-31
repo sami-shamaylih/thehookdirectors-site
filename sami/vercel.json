@@ -27,5 +27,12 @@
     }
    ]
   }
+ ],
+ "redirects": [
+  {
+   "source": "/cases/yallatte.html",
+   "destination": "/",
+   "permanent": false
+  }
  ]
 }

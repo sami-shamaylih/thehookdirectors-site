@@ -1,9 +1,4 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>YALLATTE · Concept case study · Sami Shamaylih</title>
 
-
-<style>
 :root{--ink:#0c0c0d;--soft:#6b6b70;--line:#e7e7e4;--tint:#f5f5f2;--acc:#c6f432;--D:"Inter Tight",Inter,system-ui,sans-serif;--M:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 body{background:#fff;color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -81,34 +76,4 @@ ul.sk{list-style:none;margin-top:8px}ul.sk li{padding:14px 0;border-top:1px soli
 .mp .sub{color:#ffffffa6;margin-top:12px;max-width:56ch}
 .note{margin-top:30px;border:1px dashed #bdbdb8;border-radius:18px;padding:20px 22px;max-width:72ch}.note em{display:inline-block;font:500 11px var(--M);font-style:normal;background:var(--acc);padding:4px 10px;border-radius:999px;text-transform:uppercase;margin-bottom:10px}.note p{color:#2e2e32;font-size:16px}
 @media(max-width:860px){.yh .w,.bw{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,1fr)}.mx{grid-template-columns:1fr}.sws{grid-template-columns:repeat(2,1fr)}.sws div{height:96px}.bw>img{max-width:340px;margin:0 auto}}
-</style><meta name="theme-color" content="#050608"><style>:root{--b:#5f7a35}</style><link rel="stylesheet" href="glass.css"></head><body>
-<nav><div class="w"><a href="../#films">← Sami Shamaylih</a><a class="cv" href="../Sami_Shamaylih_CV.pdf" target="_blank" rel="noopener">CV</a></div></nav>
-<header class="yh"><div class="w"><h1 class="nm" style="--one:3.863;--two:3.863"><span>YALLATTE</span></h1><div><span class="lab">Concept case study · Self-initiated · Fictional brand</span><div class="tl">Yalla, cool down.</div>
-<p class="in">An iced pistachio latte brand for people who think in two languages, launched with one 19-second vertical film.</p>
-<div class="tags"><span>Brand idea</span><span>Creative strategy</span><span>Direction</span><span>AI production</span><span>Edit</span></div></div>
-<div class="ph"><video controls playsinline preload="metadata" poster="img/yl-can.jpg" src="../media/f-yalla.mp4"></video><small>▶ 0:19 · sound on</small></div></div></header>
-<section><div class="w two"><div><span class="lab">The insight</span><h2>You can't move <b>the traffic</b></h2></div><div class="body"><p>A summer afternoon in Amman: windows full of cars, sun on the dashboard, nowhere to go. <mark>The situation won't change in the next ten minutes. Your mood can.</mark></p>
-<div class="facts"><div><em>Audience</em><strong>Bilingual Arabs, 18–30, urban, switching between Arabic and English all day</strong></div><div><em>Moment</em><strong>Stuck, hot and impatient on the daily drive</strong></div><div><em>Role of the drink</em><strong>A cold reset you can reach from the driver's seat</strong></div><div><em>Tone</em><strong>Playful, confident, local without clichés</strong></div></div></div></div></section>
-<section style="background:var(--tint)"><div class="w"><span class="lab">The single-minded idea</span><div class="big">When the city heats up, <b>YALLATTE</b> is the switch.</div></div></section>
-<section><div class="w"><span class="lab">The film</span><h2>One seat, <b>one mood change</b></h2><div class="board">
-<figure><img src="img/yl-heat.jpg" alt="Heat" loading="lazy"><em>The problem</em><b>Heat</b><small>No voiceover needed. A wiped forehead and a wall of cars say it.</small></figure>
-<figure><img src="img/yl-open.jpg" alt="The crack" loading="lazy"><em>The turn</em><b>The crack</b><small>The product enters as an action, held close, label forward.</small></figure>
-<figure><img src="img/yl-sip.jpg" alt="The sip" loading="lazy"><em>The payoff</em><b>The sip</b><small>Eyes closed. The one beat that gets room to breathe.</small></figure>
-<figure><img src="img/yl-cool.jpg" alt="Shades on" loading="lazy"><em>The new mood</em><b>Shades on</b><small>Same traffic, different person.</small></figure></div></div></section>
-<section><div class="w"><span class="lab">The brand world</span><h2>A name you'd <b>actually say</b></h2><div class="bw"><img src="img/yl-pack.jpg" alt="YALLATTE can" loading="lazy"><div>
-<div class="sws"><div style="background:#cfe3b4">Pistachio<br>the flavour</div><div style="background:#c4161c;color:#fff">Cherry red<br>the voice</div><div style="background:#8a4a22;color:#fff">Coffee tan<br>the warmth</div><div style="background:#f6f0df">Cream<br>the cool</div></div>
-<div class="tw"><p><b>Yalla + latte.</b> Half Arabic, half English, like the audience.</p><p><b>Bubble lettering</b> stacked for a slim can, readable at thumbnail size.</p><p><b>A coffee bean in shades and a keffiyeh</b> gives the brand a face, and sets up the sunglasses moment in the film.</p></div></div></div></div></section>
-<section style="background:var(--tint)"><div class="w"><span class="lab">Production</span><h2>From idea to <b>finished film</b></h2><div class="steps">
-<div class="st" style="background:#fff"><i>01</i><h3>Brand first</h3><p>Name, can design and character locked before any video, so the product had one fixed identity.</p></div>
-<div class="st" style="background:#fff"><i>02</i><h3>Product visuals</h3><p>Pack shots generated in ChatGPT and used as the visual reference.</p></div>
-<div class="st" style="background:#fff"><i>03</i><h3>Directed in short beats</h3><p>Video generated in Google Gemini, with each clip given clear actions and camera direction.</p></div>
-<div class="st" style="background:#fff"><i>04</i><h3>Cut and finish</h3><p>Clips joined into one vertical spot, ending on a pack shot with the line.</p></div></div></div></section>
-<section class="mp"><div class="w"><span class="lab">If this went live</span><h2>Three hooks, <b>one test</b></h2><p class="sub">A launch test plan for Instagram Reels, TikTok and Snapchat. This is a plan, not results: the ad has not run.</p><div class="mx">
-<div><img src="img/yl-heat.jpg" alt="" loading="lazy" style="object-position:50% 25%"><div class="t"><em>Hook A</em><b>Open on the pain</b><p>Traffic and heat first. Tests whether recognition stops the scroll.</p></div></div>
-<div><img src="img/yl-open.jpg" alt="" loading="lazy" style="object-position:50% 45%"><div class="t"><em>Hook B</em><b>Open on the crack</b><p>The can opening, sound up front. Tests sensory pull.</p></div></div>
-<div><img src="img/yl-can.jpg" alt="" loading="lazy" style="object-position:50% 55%"><div class="t"><em>Hook C</em><b>Open on the pack</b><p>Product and line first. Tests brand recall over story.</p></div></div></div>
-<div class="plg"><div class="pl"><em>What I'd measure</em><div><b>3-second view rate</b> to pick the hook, <b>hold rate</b> to judge the story, <b>click-through rate</b> to judge intent.</div></div><div class="pl"><em>How I'd decide</em><div>Same audience and budget per hook. Keep the winner, then test a second line in Arabic against the English one.</div></div></div></div></section>
-<section><div class="w two"><div><span class="lab">What I learned</span><h2>Direction beats <b>description</b></h2></div><div class="body"><p>Packing many ideas into one prompt confused the model. <mark>Short beats with one clear action each held up far better.</mark> Hands, small objects and label text still need a close eye and finishing work.</p>
-<div class="note"><em>First cut · v1</em><p>This is a first draft, shown as one. In the next pass I'd tighten the pull-tab action and the moment he picks up his sunglasses, and cut the three hook versions for testing.</p></div></div></div></section>
-<section class="end"><div class="w"><span class="lab" style="color:#ffffff80">Next</span><h2>Got a product that needs a moment?</h2><div class="b"><a href="../#contact">Get in touch</a><a class="alt" href="../#films">See more video</a></div></div></section>
-</body></html>
+:root{--b:#5f7a35}

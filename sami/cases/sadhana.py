@@ -1,7 +1,7 @@
 # builds cases/sadhana.html (same look as the other case studies)
 import pathlib, re
 H = pathlib.Path(__file__).parent
-css = "".join(re.findall(r"<style>(.*?)</style>", (H/"yallatte.html").read_text(), re.S))
+css = (H/"_base.css").read_text()
 APP = "https://quiet-lamp-wine.vercel.app/"
 css += """
 :root{--pi:#14162b;--ch:#8a5a24;--cd:#f6f2ec}

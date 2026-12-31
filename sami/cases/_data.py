@@ -68,12 +68,12 @@ STARTUP = dict(slug="startup-project", title="The Startup Project", kicker="Comm
  rtext="<p>The launch phase brought in <mark>190+ founder and volunteer sign-ups</mark> and proved real demand for community-led startup content in the region.</p>",
  shows=["I can launch something from nothing and get people to commit.", "I design separate paths for separate audiences.", "I test the message, not just the ad."])
 
-KULUUD = dict(slug="kuluud-pharmacy", title="Kuluud Pharmacy", kicker="Pharmacy · Qatar",
- h1="Kuluud <b>Pharmacy</b>",
+KULUD = dict(slug="kuluud-pharmacy", title="Kulud Pharmacy", kicker="Pharmacy · Qatar",
+ h1="Kulud <b>Pharmacy</b>",
  lede="Growing app adoption for a large pharmacy chain in Qatar by building trust first and asking for the download second.",
  tags=["Content strategy", "Paid social", "App landing flows", "Messaging"], hero="ku-2.jpg",
  nums=[("Qatar", "market"), ("3", "stages: learn → trust → act"), ("App", "adoption goal"), ("Health", "regulated category")],
- brief="<p>Kuluud is a large pharmacy chain in Qatar. It wanted more awareness and <mark>more people using its mobile app</mark>.</p><p>I led the content strategy, planning and messaging across paid, organic and the app landing flows.</p>",
+ brief="<p>Kulud is a large pharmacy chain in Qatar. It wanted more awareness and <mark>more people using its mobile app</mark>.</p><p>I led the content strategy, planning and messaging across paid, organic and the app landing flows.</p>",
  facts=[("Market", "Qatar"), ("Channels", "Paid & organic social, app landing flows"), ("Goal", "Awareness and app adoption"), ("Role", "Strategy, planning, messaging")],
  challenge="<p>Health is a trust-sensitive, regulated category. Most pharmacy content either <mark>shouts product claims or pushes the download too early</mark>, and people scroll past.</p>",
  steps=[("Educate first", "Education and reassurance first, then the app."),

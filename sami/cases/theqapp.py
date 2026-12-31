@@ -1,7 +1,7 @@
 # builds cases/theqapp.html (same look as the other concept case studies)
 import pathlib, re, html
 H = pathlib.Path(__file__).parent
-css = "".join(re.findall(r"<style>(.*?)</style>", (H/"yallatte.html").read_text(), re.S))
+css = (H/"_base.css").read_text()
 css += """
 :root{--pi:#fbeceb;--ch:#e8364f;--cd:#14162b}
 .ad3{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,5vw,72px);align-items:start;margin-top:36px}
